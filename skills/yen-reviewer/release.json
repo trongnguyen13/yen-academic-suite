@@ -1,6 +1,6 @@
 {
-  "suite": "0.7.2",
-  "phase": "8.2.2",
+  "suite": "0.8.5",
+  "phase": "8.5",
   "contracts": {
     "review": "0.1",
     "literature": "0.5",
@@ -11,7 +11,7 @@
   },
   "skills": {
     "yen-assistant": {
-      "version": "0.7.2",
+      "version": "0.8.5",
       "depends": [
         "yen-writing",
         "yen-verifier",

@@ -1,11 +1,15 @@
 ---
 name: yen-assistant
-description: Điều phối Yen Academic Suite khi được gọi, khi cần chọn giữa tìm tài liệu, xác định vấn đề nghiên cứu, thiết kế, thống kê, giảng dạy, kiểm chứng, nhận xét và viết bài, hoặc thử luồng giả lập Phase 7.1. Dùng cho yêu cầu học thuật nhiều bước và tiếp tục một đề tài đã có phạm vi xác nhận. Ưu tiên yen-writing cho yêu cầu viết trực tiếp. Không dùng để khởi tạo hồ sơ hoặc phỏng vấn onboarding.
+description: Điều phối Yen Academic Suite khi được gọi, khi cần chọn giữa tìm tài liệu, xác định vấn đề nghiên cứu, thiết kế, thống kê, giảng dạy, kiểm chứng, nhận xét và viết bài, hoặc thử luồng giả lập Phase 7.1. Dùng cho yêu cầu học thuật nhiều bước và tiếp tục một đề tài đã có phạm vi xác nhận. Ưu tiên yen-writing cho yêu cầu viết trực tiếp. Hỗ trợ kiểm tra cập nhật, sao lưu, khôi phục bộ skill, xuất và nhập hồ sơ cá nhân. Không dùng để khởi tạo hồ sơ hoặc phỏng vấn onboarding.
 ---
 
-# Yen Assistant · 0.7.2
+# Yen Assistant · 0.8.5
 
 Đầu mối điều phối của Yen Academic Suite. Xác định sản phẩm người dùng thực sự cần. Chọn một luồng, nêu giới hạn có ảnh hưởng, rồi làm việc trong phạm vi được giao. Không chỉ kể tên các skill.
+
+## Bảo trì và chuyển máy
+
+Khi kiểm tra phiên bản, nâng cấp hoặc khôi phục **bộ skill**, xem thiết lập đã lưu hay chuyển hồ sơ, đọc [Bảo trì](references/bao-tri.md). Phân biệt với khôi phục **bản thảo** của Yen Writing. Chỉ chạy thao tác đã được yêu cầu. Không bắt đầu onboarding.
 
 ## Chọn luồng
 

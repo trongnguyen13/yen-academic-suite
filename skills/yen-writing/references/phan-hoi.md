@@ -12,6 +12,8 @@ Khi làm việc trên máy cá nhân, dùng tệp Markdown UTF-8 tách khỏi m�
 
 Đừng tạo tệp trống khi cài đặt, sao chép hồ sơ vào gói ZIP hay nạp mặc định hồ sơ của người khác. Không quét các thư mục dự án để tìm sở thích. Với bài mới chưa có thư mục, dùng quy ước tạm trong cuộc trao đổi cho đến khi có nơi lưu được xác nhận.
 
+Nếu có ~/.yen-writing/profile.json, chỉ dùng hồ sơ sau khi đối chiếu bí danh với đúng người dùng. Khi chuyển máy, đọc quy trình nhập và xuất của Yen Assistant. Không nạp nội dung từ tệp ZIP trực tiếp.
+
 ## Học từ chỉnh sửa
 
 1. Đặt bản đã giao cạnh bản tác giả sửa nếu có. Xác định chính xác điều thay đổi và xem hai câu liền kề. Phân biệt sửa vì dữ liệu sai với sở thích diễn đạt. Không suy ra đặc điểm cá nhân từ một lỗi gõ hoặc từ lời do trợ lý tự viết.
