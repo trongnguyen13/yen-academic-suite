@@ -341,6 +341,35 @@ def manage_consent(action, req, folder):
     return dict(action=action, saved=True, sections=record["sections"])
 
 
+def style_warnings(folder,req,raw):
+    # Only after style access was granted. Do not project sample metadata into prompts.
+    if folder.name!="profile" or "Mẫu " not in raw or not req.get("genre") or not req.get("part"):
+        return []
+    try:
+        catalog=read_file(checked_directory(folder.parent/"samples")/"catalog.json",4*1024**2)
+        if not catalog:return []
+        data=json.loads(catalog)
+        if data["owner"]!=binding(folder):return ["Cần chính chủ kiểm tra liên kết thư viện."]
+        alerts=[]
+        for row in raw.splitlines():
+            fields=[x.strip() for x in row.strip("| ").split("|")]
+            if len(fields)!=5 or not fields[2].startswith("Mẫu "):continue
+            for part in set((req["part"],"whole")):
+                if not project("style",row,"writing",set(),(req["genre"],part)):continue
+                if part!="whole" and project("style",row,"writing",set(),(req["genre"],"whole")):continue
+                group=[v for v in data["items"].values() if v["genre"]==req["genre"] and
+                       v["part"]==part and v["use"]=="learn"]
+                if any("positive" not in v for v in group):
+                    alerts.append(fields[0]+" · Cần cập nhật phân tích cũ để kiểm lại căn cứ.")
+                    continue
+                hits=sum(fields[2][4:] in v["positive"] for v in group)
+                if hits<3 or 3*hits<2*len(group):
+                    alerts.append(f"{fields[0]} · {hits}/{len(group)}. Đề nghị chính chủ xem lại, giữ nguyên quy ước đã duyệt.")
+        return alerts
+    except (OSError,RuntimeError,TypeError,KeyError,ValueError,AttributeError):
+        return ["Chưa kiểm tra được căn cứ của quy ước."]
+
+
 def context(entry, req, folder=None):
     check(set(req) <= {"task", "access", "alias", "known", "audience", "purpose", "skip", "genre", "part"})
     task = req.get("task", entry)
@@ -389,6 +418,9 @@ def context(entry, req, folder=None):
                 hints = project(section, raw.decode("utf-8-sig"), task, known, (req.get("genre"),req.get("part")))
                 if hints:
                     result["hints"][section] = hints
+                    if section=="style" and task=="writing":
+                        warnings=style_warnings(folder,req,raw.decode("utf-8-sig"))
+                        if warnings:result["style_warnings"]=warnings
         result["state"] = "local" if result["hints"] else "no_matching_hints"
     except (OSError, ValueError, RuntimeError, TypeError):
         result.update(state="unavailable", hints={})

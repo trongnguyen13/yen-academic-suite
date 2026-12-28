@@ -2,6 +2,20 @@
 
 Từ 0.13.0, bạn có thể cập nhật hồ sơ văn phong trên máy riêng mà không cài lại bộ skill. Bạn quyết định lưu từng quy ước. Hệ thống đối chiếu cách viết bằng các dấu hiệu mô tả và nhận xét của người đọc. Không huấn luyện lại mô hình.
 
+## Dùng bản 0.13.1
+
+Nếu đã lưu mẫu bằng 0.13.0, các quy ước đã duyệt vẫn được giữ. Để đối chiếu gần trùng, khi chính chủ yêu cầu và có tệp phù hợp, hãy nhờ trợ lý làm từng bước.
+
+> $yen-assistant Hãy cho tôi biết những mã mẫu nào cần phân tích lại. Tôi sẽ tự chọn đúng tệp gốc. Cho tôi xem trước từng thay đổi, không giữ bản chữ và không tự thay quy ước.
+
+Mỗi công trình chỉ tính một lần. Chọn một bản đại diện, dành riêng trọn một bài khác để thử. Nếu trợ lý báo gần trùng, hãy xem lại hai tệp trên máy. Tín hiệu thống kê có thể nhầm văn bản giống nhau do cùng thể lệ, bỏ sót trích đoạn ngắn hoặc phần diễn đạt lại. Không đổi mã để bỏ qua cảnh báo. Nếu thiếu tệp cũ, đừng dùng mẫu đó để xác nhận độ độc lập. Hãy giữ hồ sơ và xem lại cùng chính chủ.
+
+> $yen-writing Hãy cho tôi xem hai cách mở đầu, đánh dấu chỗ nào dùng câu dài, chỗ nào nhắc lại thuật ngữ để phát triển lập luận. Kiểm tra lại câu hỏi nghiên cứu, số liệu và nguồn sau khi sửa. Báo riêng những điều còn chưa rõ.
+
+Khi viết thử, chỉ nhận chỉ dẫn áp dụng cho đúng phần và thể loại. Có thể yêu cầu so sánh ẩn phương án trên nhiều đề, mỗi phương án sinh ít nhất ba lần. Xem từng đoạn và nhận xét trước khi cho biết muốn giữ, sửa, bỏ hay chưa chắc. Lựa chọn cuối của từng phiên bản được hiển thị riêng với lịch sử. Khi mẫu mới làm yếu căn cứ, trợ lý báo để bạn quyết định. Công cụ tự động có thể bỏ sót sự thay đổi chủ thể hoặc phạm vi trong câu. Luôn đọc lại và kiểm chứng riêng. Ví dụ, có lịch họp chưa đủ để kết luận cuộc họp đã diễn ra. Có biên bản cũng chưa đủ để khẳng định biên bản ghi đầy đủ mọi hoạt động.
+
+Nếu đã chuyển sang thư mục mới, hoàn nguyên rồi chuyển lại và gặp lỗi liên kết, hãy yêu cầu trợ lý **xem trước việc liên kết lại thư viện với bản sao trên cùng máy**. Chỉ duyệt sau khi xem mã bản sao và số mẫu. Nếu thao tác ghi văn phong bị ngắt, yêu cầu kiểm tra giao dịch dở dang. Không xóa tệp hoặc sửa mã chủ sở hữu bằng tay.
+
 ## 1. Chọn đúng văn bản
 
 - Nếu chỉ muốn tham khảo trong cuộc trò chuyện, hãy nói **“Chỉ dùng các đoạn này cho công việc hôm nay, không lưu mẫu hoặc cập nhật hồ sơ.”**
@@ -50,7 +64,7 @@ Hoàn tác chỉ dành cho thay đổi văn phong của quy trình bài mẫu. K
 | Vị trí dưới `~/.yen-academic` | Dữ liệu |
 |---|---|
 | `samples/catalog.json` | Mã mẫu, công trình, loại nguồn, phạm vi, mục đích, dấu đối chiếu và phản hồi đã duyệt |
-| `samples/analysis` | Số đo và vị trí câu trong văn bản sau lọc |
+| `samples/analysis` | Số đo, vị trí câu sau lọc và dấu băm cục bộ của cụm chữ dùng để so trùng |
 | `samples/originals` | Chỉ có khi bạn yêu cầu giữ bản chữ đã lọc. Tệp Word gốc vẫn ở chỗ cũ |
 | `profile/van-phong.md` | Quy ước đã duyệt dùng cho công việc tiếp theo |
 | `backups/profile-history` | Bản trước thay đổi, phạm vi, mã minh chứng và chênh lệch |

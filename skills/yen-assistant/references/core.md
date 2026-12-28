@@ -1,4 +1,4 @@
-# Core 0.13.0 · hướng dẫn chạy
+# Core 0.13.1 · hướng dẫn chạy
 
 Bản cài chứa `scripts/yen.py`, `scripts/yencore.py`, ba lược đồ và các mẫu giả lập. Trong cây nguồn của bộ phát triển, dùng `core/scripts/yen.py` từ gốc dự án. Thay `<cli>` bằng đường dẫn tuyệt đối tới tệp tương ứng. Dùng Python 3.9+ và jsonschema hỗ trợ Draft 2020-12 cho phần hợp đồng. Không cài gói tự động hoặc lược bỏ kiểm tra nếu thiếu. Không cần mạng. Không dùng tệp hay thông tin thật làm dữ liệu mô phỏng.
 
@@ -38,7 +38,7 @@ python -B "<cli>" --root "<thư mục thử>" --project DEMO01 --rev 6 receive
 
 Trong bộ mẫu, D01 và D02 là hai bản trọn vẹn. Chuyển bản sẽ bắt đầu lại cả bốn vai trò vì không có bản kê phần sửa. Lịch sử phiếu cũ vẫn còn để chống trùng. Dùng vùng thử mới cho 0.6.0, giữ riêng trạng thái mô phỏng 0.2.0, 0.3.0, 0.4.0 và 0.5.0 với công cụ tương ứng.
 
-Lệnh `route` mô tả kế hoạch chuẩn 2.6.14. Dùng `route write --writing 2.5` để thử đường quay lui. Kế hoạch không chứng minh đã cài skill hay đã có phê duyệt. Kiểm tra các tệp của bản cài trước khi thực hiện.
+Lệnh `route` mô tả kế hoạch chuẩn 2.6.15. Dùng `route write --writing 2.5` để thử đường quay lui. Kế hoạch không chứng minh đã cài skill hay đã có phê duyệt. Kiểm tra các tệp của bản cài trước khi thực hiện.
 
 ## Tài liệu và nghiên cứu
 

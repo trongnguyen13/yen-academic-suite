@@ -10,17 +10,18 @@ from zipfile import BadZipFile
 from xml.etree.ElementTree import ParseError
 
 import personalize as pp
+from style_guard import sketch, overlaps, check
 from maintenance import exclusive, safe, sha
 from portable import encode, exclusive_write
 from style_signals import GENRES, PARTS, RULES, compare, extract, fingerprint, measure, need
 
-READ = {"list","inspect","compare","history","diff","validate"}
-WRITE = {"add","forget","apply","restore","rate"}
+READ = {"guard","list","inspect","compare","history","diff","validate"}
+WRITE = {"rebind","recover","refresh","add","forget","apply","restore","rate"}
 BLOCKED = {"coauthor","edited","ai","unknown"}
-KEYS = {"list":set(), "inspect":{"id"}, "compare":{"genre","part"}, "add":{"id","work","genre","part","source","file","retain","use"},
+KEYS = {"rebind":set(),"recover":set(),"refresh":{"id","file"},"guard":{"source","draft","anchors","ratio"},"list":set(), "inspect":{"id"}, "compare":{"genre","part"}, "add":{"id","work","genre","part","source","file","retain","use"},
         "forget":{"id"}, "apply":{"genre","part","code","wording","replace"},
         "restore":{"version"}, "history":set(), "diff":{"version"},
-        "validate":{"id","draft"}, "rate":{"id","draft","rating"}}
+        "validate":{"id","draft"}, "rate":{"id","draft","rating","reason"}}
 SCOPE = "Chỉ khi phù hợp với yêu cầu và thể lệ."
 MAX_CATALOG = 4*1024**2
 
@@ -31,7 +32,7 @@ def ident(value):
     return value
 
 
-def one_file(name):
+def one_file(name,rejected=None):
     need(isinstance(name,str) and name)
     f=Path(name).absolute()
     need(not str(f).startswith(("//","\\\\")) and f.suffix.lower() in (".txt",".md",".docx"),
@@ -42,7 +43,7 @@ def one_file(name):
     with f.open("rb") as stream:
         data=stream.read(16*1024**2+1)
     need(data and len(data)<=16*1024**2,"Không đọc được tệp.")
-    return extract(data,f.suffix.lower())
+    return extract(data,f.suffix.lower(),rejected)
 
 
 def replace_file(path,data,before,limit=pp.MAX):
@@ -76,6 +77,10 @@ def differences(before,after):
     return {k:{"old":a.get(k),"new":b.get(k)} for k in sorted(a.keys()|b.keys()) if a.get(k)!=b.get(k)}
 
 
+def public_stats(stats):
+    return {k:v for k,v in stats.items() if k!="spans"}
+
+
 def overview(stats):
     return {k:stats[k] for k in ("sentences","units","median","counts")}
 
@@ -94,7 +99,8 @@ class Library:
         self.history=pp.checked_directory(pp.checked_directory(self.app/"backups")/"profile-history")
         self.raw=pp.read_file(self.index,MAX_CATALOG)
         self.db=json.loads(self.raw) if self.raw else dict(schema=1,owner=self.binding,items={},ratings=[])
-        need(self.db["schema"]==1 and self.db["owner"]==self.binding,
+        self.rebinding=req["action"]=="rebind"
+        need(self.db["schema"]==1 and (self.db["owner"]==self.binding or self.rebinding),
              "Thư viện gắn với hồ sơ khác. Không tự nhận thư viện.")
         self.items=self.db["items"]
         for k,v in self.items.items():
@@ -103,9 +109,91 @@ class Library:
             need(v["genre"] in GENRES and v["part"] in PARTS and v["source"] in BLOCKED|{"author","excerpt"}
                  and v["use"] in ("learn","holdout","excluded"))
         self.token=[self.binding,sha(self.raw)]
+        self.pending=self.history/"pending.record"
+        if self.pending.exists() and req["action"] not in ("recover","rebind"):
+            raise ValueError("Cần kiểm tra giao dịch dở dang bằng recover.")
+        self.lineage=self.db.get("lineage",self.db["owner"])
 
-    def file(self,k,original=False):
-        return pp.checked_directory(self.root/("originals" if original else "analysis"))/(ident(k)+(".txt" if original else ".json"))
+    def rebind(self,r):
+        # Proof must come from the same archived file on this machine, not an alias alone.
+        import platform
+        from profile_migration import snapshot
+        need(self.db["owner"]!=self.binding and self.raw,"Thư viện đã liên kết hoặc chưa có dữ liệu.")
+        files=snapshot(self.profile,r["alias"],False)
+        for old in self.history.parent.glob("before-restore-*"):
+            if not re.fullmatch("before-restore-[a-f0-9]{64}",old.name):continue
+            pp.checked_directory(old)
+            marker=old/"profile.json"
+            if not safe(marker).is_file():continue
+            raw=pp.read_file(marker,4096)
+            stat=marker.stat()
+            proof=pp.digest([str(self.profile),platform.node(),stat.st_dev,stat.st_ino,json.loads(raw)])
+            if proof==self.db["owner"]:
+                need(snapshot(old,r["alias"],False)==files,"Bản sao không khớp hồ sơ.")
+                self.token.append([proof,old.name,{k:sha(v) for k,v in files.items()}])
+                for k,v in self.items.items():
+                    if v["use"]!="excluded":self.read_stats(k)
+                self.db.update(owner=self.binding,lineage=self.lineage)
+                return dict(relink=True,items=len(self.items),archive=old.name,profile_unchanged=True),self.save
+        raise ValueError("Không tìm được bằng chứng liên kết của chính chủ. Giữ nguyên thư viện.")
+
+    def recover(self,r):
+        data=pp.read_file(self.pending,MAX_CATALOG)
+        need(data,"Không có giao dịch chờ.")
+        record=json.loads(data)
+        need(record["owner"]==self.lineage)
+        current=sha(pp.read_file(self.style))
+        done=current==record["after_hash"]
+        need(done or current==sha(record["before"].encode()),"Tệp đã đổi. Cần kiểm tra thủ công.")
+        version=sha(data)
+        dest=self.version_path(version)
+        need(not dest.exists())
+        def write():
+            need(pp.read_file(self.pending,MAX_CATALOG)==data and sha(pp.read_file(self.style))==current)
+            if done:self.pending.rename(dest)
+            else:self.pending.unlink()
+        return dict(version=version,operation="finish" if done else "cancel",profile_unchanged=True),write
+
+    def near(self,signature,skip=None):
+        matches=[]
+        missing=[]
+        for k,v in self.items.items():
+            if k==skip or v["use"]=="excluded":continue
+            item=self.read_stats(k)
+            if "spans" not in item:missing.append(k)
+            elif overlaps(signature,item["spans"]):matches.append(k)
+        return matches,missing
+
+    def refresh(self,r):
+        k=ident(r["id"])
+        v=self.items[k]
+        old=self.read_stats(k)
+        text=one_file(r["file"])
+        need("spans" not in old and sha(text.encode())==v["text"],"Cần bản cũ trùng nội dung đã lưu.")
+        stats=measure(text,v["part"])
+        stats["spans"]=sketch(text)
+        payload=encode(stats)
+        matches,_=self.near(stats["spans"],k)
+        need(not matches,"Trùng gần với "+", ".join(matches)+". Hãy đối chiếu trước khi giữ một bản.")
+        path=self.file(k)
+        previous=pp.read_file(path)
+        dest=self.file(k).with_name(k+"-931.json")
+        need(not safe(dest).exists())
+        v.update(analysis=sha(payload),revision=931,positive=[c for c,n in stats["counts"].items() if n])
+        self.token.append(v)
+        def write():
+            exclusive_write(dest,payload)
+            try:self.save()
+            except BaseException:
+                if pp.read_file(self.index,MAX_CATALOG)==self.raw:dest.unlink()
+                raise
+            if pp.read_file(path)==previous:path.unlink()
+        return dict(id=k,updated=True,stats=public_stats(stats)),write
+
+
+    def file(self,k,original=False,removed=None):
+        extra="-931" if (removed or self.items.get(k,{})).get("revision")==931 else ""
+        return pp.checked_directory(self.root/("originals" if original else "analysis"))/(ident(k)+(".txt" if original else extra+".json"))
 
     def read_stats(self,k):
         v=self.items[k]
@@ -120,7 +208,7 @@ class Library:
 
     def add(self,r):
         k,work=ident(r["id"]),ident(r["work"])
-        need(k not in self.items and len(self.items)<500,"Mã đã có hoặc thư viện đã đầy.")
+        need(k not in self.items and k not in self.db.get("retired",[]) and len(self.items)<500,"Mã đã có hoặc thư viện đã đầy.")
         source=r["source"]
         need(source in BLOCKED|{"author","excerpt"} and r["genre"] in GENRES and r["part"] in PARTS)
         v={x:r[x] for x in ("work","source","genre","part")}
@@ -130,13 +218,19 @@ class Library:
             self.items[k]=v
             return dict(id=k,**v),self.save
         need(r["use"] in ("learn","holdout") and type(r["retain"]) is bool)
-        text=one_file(r["file"])
+        rejected=[]
+        text=one_file(r["file"],rejected)
         fp=fingerprint(text)
         for item in self.items.values():
             if item["use"]!="excluded":
                 need(item["work"]!=work and item["fingerprint"]!=fp,"Trùng công trình hoặc văn bản. Mỗi công trình chỉ có một mẫu.")
         stats=measure(text,v["part"])
+        stats["spans"]=sketch(text)
+        matches,missing=self.near(stats["spans"])
+        need(not matches,"Trùng gần với "+", ".join(matches)+". Đối chiếu bản gốc, chỉ giữ một bản của công trình.")
+        need(not missing,"Cần chạy refresh cho mẫu cũ "+", ".join(missing)+" trước khi so trùng.")
         payload=encode(stats)
+        v["positive"]=[c for c,n in stats["counts"].items() if n]
         v.update(use=r["use"],retain=r["retain"],fingerprint=fp,analysis=sha(payload),text=sha(text.encode()))
         self.items[k]=v
         self.token.append(v)
@@ -160,11 +254,12 @@ class Library:
                             path.unlink()
                 raise
         return dict(id=k,work=work,use=v["use"],source=source,genre=v["genre"],part=v["part"],
-                    normalized_copy=v["retain"],stats=stats),write
+                    normalized_copy=v["retain"],stats=public_stats(stats),filtered=rejected),write
 
     def forget(self,r):
         k=ident(r["id"])
         v=self.items.pop(k)
+        self.db.setdefault("retired",[]).append(k)
         files=[]
         if v["use"]!="excluded":
             self.read_removed(k,v,files)
@@ -180,7 +275,7 @@ class Library:
         for original,key in [(False,"analysis"),(True,"text")]:
             if original and not v["retain"]:
                 continue
-            path=self.file(k,original)
+            path=self.file(k,original,v)
             blob=pp.read_file(path,MAX_CATALOG)
             if blob:
                 need(sha(blob)==v[key],"Tệp đã đổi. Không xóa.")
@@ -189,7 +284,7 @@ class Library:
 
     def inspect(self,r):
         k=ident(r["id"])
-        return dict(id=k,stats=self.read_stats(k)),None
+        return dict(id=k,stats=public_stats(self.read_stats(k))),None
 
     def cohort(self,r):
         genre,part=r["genre"],r["part"]
@@ -197,6 +292,8 @@ class Library:
         records={k:self.read_stats(k) for k,v in sorted(self.items.items())
                  if v["use"]=="learn" and v["genre"]==genre and v["part"]==part}
         return dict(genre=genre,part=part,works=len(records),excluded_from_group=len(self.items)-len(records),
+                    structure={k:x.get("structure") for k,x in records.items()},
+                    refresh_required=[k for k,x in records.items() if "spans" not in x],
                     signals=compare(records))
 
     def version_path(self,version):
@@ -207,11 +304,12 @@ class Library:
         raw=pp.read_file(self.version_path(version),MAX_CATALOG)
         need(raw and sha(raw)==version,"Không xác minh được phiên bản.")
         obj=json.loads(raw)
-        need(obj["owner"]==self.binding)
+        need(obj["owner"]==self.lineage)
         return obj
 
     def evolve(self,r,old):
         cohort=self.cohort(r)
+        need(not cohort["refresh_required"],"Cần cập nhật phân tích cũ bằng refresh.")
         code=r["code"]
         signal=cohort["signals"][code]
         need(signal["proposal"],"Chưa có đủ căn cứ lặp lại để đề nghị lưu.")
@@ -226,7 +324,7 @@ class Library:
         replacing=key in active
         need(not replacing or r.get("replace")==key,"Đã có quy ước. Xem đối chiếu và xác nhận đúng mã cần thay.")
         need(replacing or "replace" not in r)
-        need(not any(rule.casefold()==v[0].casefold() for v in active.values()),"Quy ước đã có.")
+        need(not any(rule.casefold()==v[0].casefold() and scope==v[1] for v in active.values()),"Quy ước đã có.")
         row=" | ".join([key,date.today().isoformat(),"Mẫu "+code,rule,scope])
         if replacing:
             lines=old.decode("utf8").splitlines(keepends=True)
@@ -251,7 +349,7 @@ class Library:
             evidence={"restore":r["version"]}
         need(new!=old and len(new)<=pp.MAX)
         sequence=sum(1 for _ in self.history.glob("*.json"))+1
-        obj=dict(owner=self.binding,action=action,sequence=sequence,date=date.today().isoformat(),before=old.decode("utf8"),
+        obj=dict(owner=self.lineage,action=action,sequence=sequence,date=date.today().isoformat(),before=old.decode("utf8"),
                  after_hash=sha(new),changes=differences(old,new),evidence=evidence)
         snapshot=encode(obj)
         version=sha(snapshot)
@@ -259,15 +357,21 @@ class Library:
         self.token.append(version)
         def write():
             self.history.mkdir(mode=0o700,parents=True,exist_ok=True)
-            if not dest.exists():
-                exclusive_write(dest,snapshot)
-            need(pp.read_file(dest,MAX_CATALOG)==snapshot)
-            if new:
-                replace_file(self.style,new,old)
-            else:
-                need(pp.read_file(self.style)==old)
-                self.style.unlink()
-            need(pp.read_file(self.style)==new)
+            need(not dest.exists() and not self.pending.exists())
+            exclusive_write(self.pending,snapshot)
+            try:
+                need(pp.read_file(self.pending,MAX_CATALOG)==snapshot)
+                if new:
+                    replace_file(self.style,new,old)
+                else:
+                    need(pp.read_file(self.style)==old)
+                    self.style.unlink()
+                need(pp.read_file(self.style)==new)
+                self.pending.rename(dest)
+            except BaseException:
+                if pp.read_file(self.style)==old and pp.read_file(self.pending,MAX_CATALOG)==snapshot:
+                    self.pending.unlink()
+                raise
         return dict(version=version,changes=obj["changes"],evidence=evidence,style_only=True),write
 
     def validate(self,r):
@@ -277,28 +381,47 @@ class Library:
         text=one_file(r["draft"])
         fp=fingerprint(text)
         need(all(x.get("fingerprint")!=fp for x in self.items.values()),"Bản thử trùng mẫu.")
+        matches,missing=self.near(sketch(text))
         original=self.read_stats(k)
         draft=measure(text,v["part"])
-        result=dict(id=k,part=v["part"],genre=v["genre"],reference=overview(original),draft=overview(draft),
+        result=dict(near_duplicates=matches,refresh_required=missing,blocked=bool(matches or missing),
+                    comparison=dict(reference=original.get("structure"),draft=draft["structure"]),id=k,part=v["part"],genre=v["genre"],reference=overview(original),draft=overview(draft),
                     median_delta=draft["median"]-original["median"],
                     rates_per_10={code:[round(10*x["counts"][code]/x["sentences"],2) for x in (original,draft)]
                                   for code in original["counts"]},requires_author=True)
         if r["action"]=="validate":
             return result,None
-        need(r["rating"] in ("matches","revise","uncertain"))
-        vote=dict(id=k,draft=fp,style=sha(pp.read_file(self.style)),rating=r["rating"])
-        need(vote not in self.db["ratings"])
+        need(not result["blocked"],"Bản thử gần trùng hoặc chưa đủ dữ liệu đối chiếu.")
+        need(r["rating"] in ("matches","revise","uncertain","drop"))
+        reason=r.get("reason","unspecified")
+        need(reason in ("unspecified","meaning","rhythm","repetition","argument","scope","naturalness","evidence"))
+        vote=dict(id=k,draft=fp,style=sha(pp.read_file(self.style)),rating=r["rating"],reason=reason)
+        previous=next((v for v in reversed(self.db["ratings"]) if all(v[x]==vote[x] for x in ("id","draft","style"))),None)
+        need(not previous or (previous["rating"],previous.get("reason","unspecified"))!=(vote["rating"],reason))
+        vote["date"]=date.today().isoformat()
         self.db["ratings"].append(vote)
         self.token.append(vote)
-        return dict(result,rating=r["rating"],profile_unchanged=True),self.save
+        return dict(result,rating=r["rating"],reason=reason,prior=previous,profile_unchanged=True),self.save
 
     def plan(self,r):
         a=r["action"]
+        if a=="guard":
+            anchors=r.get("anchors",[])
+            need(isinstance(anchors,list) and all(isinstance(x,str) and x.strip() for x in anchors))
+            dropped=[]
+            report=check(one_file(r["source"],dropped),one_file(r["draft"],dropped),anchors,r.get("ratio"))
+            if dropped:
+                report["flags"].append("filtered_content")
+                report["hold_for_revision"]=True
+            return report,None
         if a=="list":
+            votes=self.db["ratings"]
+            last={(x["id"],x["draft"],x["style"]):i for i,x in enumerate(votes)}
+            timeline=[dict(x,sequence=i+1,current=last[x["id"],x["draft"],x["style"]]==i) for i,x in enumerate(votes)]
             return dict(items={k:{n:v[n] for n in ("work","genre","part","use","source","retain")}
                                for k,v in self.items.items()},feedback=[dict(id=v["id"],rating=v["rating"])
-                               for v in self.db["ratings"]]),None
-        if a in ("add","forget","inspect"):
+                               for v in timeline if v["current"]],feedback_history=timeline),None
+        if a in ("add","forget","inspect","rebind","recover","refresh"):
             return getattr(self,a)(r)
         if a=="compare":
             return dict(self.cohort(r),existing=profile_rules(pp.read_file(self.style))),None

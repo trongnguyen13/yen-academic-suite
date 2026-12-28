@@ -3,13 +3,15 @@ name: yen-assistant
 description: Phân tích bài mẫu của tác giả, đối chiếu văn phong, duyệt từng quy ước và khôi phục phiên bản văn phong. Điều phối Yen Academic Suite khi được gọi, khi cần chọn giữa tìm tài liệu, xác định vấn đề nghiên cứu, thiết kế, thống kê, giảng dạy, kiểm chứng, nhận xét và viết bài, hoặc thử luồng giả lập Phase 7.1. Dùng cho yêu cầu học thuật nhiều bước và tiếp tục một đề tài đã có phạm vi xác nhận. Ưu tiên yen-writing cho yêu cầu viết trực tiếp. Quản lý hồ sơ đề tài, ma trận nhất quán, truy nguồn và đánh giá tác động thay đổi. Hỗ trợ kiểm tra cập nhật, sao lưu, khôi phục bộ skill, xuất, nhập, kiểm tra, kích hoạt và tắt Personal Profile trên máy riêng. Hỗ trợ chuyển hồ sơ cũ, sao lưu và khôi phục vị trí lưu hồ sơ. Không dùng để khởi tạo hồ sơ hoặc phỏng vấn onboarding.
 ---
 
-# Yen Assistant · 0.13.0
+# Yen Assistant · 0.13.1
 
 **Phạm vi cá nhân hóa.** Dùng đúng phần việc đích trước mỗi bước. Nếu chỉ định tuyến, không mở hồ sơ. Chỉ đọc chỉ tiêu tự khai khi được yêu cầu lập kế hoạch. Đừng chuyển nguyên hồ sơ cho các skill khác. Khi người dùng sửa lặp lại, dùng quy trình xem trước phản hồi trong hướng dẫn cá nhân hóa. Khi cần cá nhân hóa, kể cả gọi trực tiếp, đọc `references/ca-nhan.md` và chạy `scripts/personalize.py context` với access auto trước khi hỏi. Tài khoản chung, người khác, mô phỏng hoặc yêu cầu bỏ qua hồ sơ thì chỉ dùng hội thoại, không dò hồ sơ. Báo ngắn phần thực sự đã áp dụng. Để công cụ chọn đúng vị trí hồ sơ. Nếu xung đột, không trộn hai thư mục. Không tự lưu phản hồi.
 
 Đầu mối điều phối của Yen Academic Suite. Xác định sản phẩm người dùng thực sự cần. Chọn một luồng, nêu giới hạn có ảnh hưởng, rồi làm việc trong phạm vi được giao. Không chỉ kể tên các skill.
 
-## Học từ bài mẫu · 9.3
+## Học từ bài mẫu · 9.3.1
+
+Khi dùng quy ước từ bài mẫu, đọc references/bai-mau.md. Nêu style_warnings riêng cho tác giả. Không ép số câu hay vị trí câu hỏi. Giữ câu dài rõ chủ thể và lặp có dụng ý khi lần sau thêm đối tượng, căn cứ hoặc điều kiện. Trước và sau biên tập, đối chiếu điều thực hiện với trách nhiệm được giao, câu hỏi mở với câu hỏi đóng, chủ thể, mức chắc chắn và số liệu. Dùng guard khi có hai bản được phép, chuyển riêng dữ kiện và bản mới cho kiểm chứng. Xử lý từng cảnh báo trước khi giao. Thử ẩn phương án chỉ là đánh giá, không thay bốn lượt phản biện.
 
 Khi nhận bài để học văn phong, đọc `references/bai-mau.md`. Dùng scripts/samples.py của yen-assistant. Không tự thu thập bài hoặc cập nhật toàn bộ hồ sơ. Chỉ phân tích mẫu thì không mở phỏng vấn viết. Viết thử cần xác nhận riêng theo quy trình viết. Khi dùng context cho writing, truyền genre và part đã xác định để chọn đúng quy ước. Không đưa mẫu hoặc kết quả cá nhân hóa cho người kiểm chứng và phản biện.
 
@@ -48,8 +50,8 @@ Với CSV, Excel hoặc yêu cầu chuyển khảo sát thành bài, đọc [quy
 
 Khi gọi qua `$yen-assistant`, giữ vai trò đầu mối trong cùng phiên. Gọi trực tiếp `$yen-writing` thì Yen Writing giữ vai trò đó. Không gọi vòng và không mở chuỗi thứ hai. Dùng đường dẫn tính từ nơi cài từng skill.
 
-1. Với việc viết, sửa, khôi phục hoặc xử lý yêu cầu kết hợp có viết, đọc `../yen-writing/SKILL.md`. Bản 2.6.14 dùng quy trình và công cụ chọn mô-đun trong `references/dieu-phoi.md` của Yen Writing. Thực hiện phần viết theo hướng dẫn đó. Đầu mối áp dụng Yen Verifier, xử lý từng phiếu Yen Reviewer và quyết định giao theo điều kiện của Yen Writing. Không chạy thêm vòng phản biện ngoài quy trình này. Nếu đã kiểm trước khi viết thì chỉ dùng lại bằng chứng còn hiệu lực, phải đối chiếu lại đúng bản mới.
-2. Khi chỉ kiểm chứng hoặc phản biện, dùng Yen Verifier 0.13.0 hoặc Yen Reviewer 0.13.0 cùng cấp. Nếu có Yen Writing 2.6.14, dùng `scripts/resolve.py` của nó để nhận diện bộ hướng dẫn khớp phiên bản, kể cả dự phòng. Chỉ làm một lần. Nếu thiếu phiên độc lập, nêu giới hạn và số lượt hợp lệ, không tự duyệt.
+1. Với việc viết, sửa, khôi phục hoặc xử lý yêu cầu kết hợp có viết, đọc `../yen-writing/SKILL.md`. Bản 2.6.15 dùng quy trình và công cụ chọn mô-đun trong `references/dieu-phoi.md` của Yen Writing. Thực hiện phần viết theo hướng dẫn đó. Đầu mối áp dụng Yen Verifier, xử lý từng phiếu Yen Reviewer và quyết định giao theo điều kiện của Yen Writing. Không chạy thêm vòng phản biện ngoài quy trình này. Nếu đã kiểm trước khi viết thì chỉ dùng lại bằng chứng còn hiệu lực, phải đối chiếu lại đúng bản mới.
+2. Khi chỉ kiểm chứng hoặc phản biện, dùng Yen Verifier 0.13.1 hoặc Yen Reviewer 0.13.1 cùng cấp. Nếu có Yen Writing 2.6.15, dùng `scripts/resolve.py` của nó để nhận diện bộ hướng dẫn khớp phiên bản, kể cả dự phòng. Chỉ làm một lần. Nếu thiếu phiên độc lập, nêu giới hạn và số lượt hợp lệ, không tự duyệt.
 3. Khi chỉ có Yen Writing 2.5, áp dụng nguyên quy trình 2.5 cho phần viết, không đồng thời chuyển các bước bên trong sang skill mới. Có thể dùng 2.5 cho công việc riêng mà bản đó hỗ trợ khi thiếu skill tương ứng. Nếu không đủ thành phần, báo rõ phần bị chặn, không tự hạ tiêu chuẩn.
 4. Đọc [quyền và điểm dừng](references/quyen.md) trước quyết định học thuật. Riêng khi cần viết, rà khoảng 10 nội dung phỏng vấn, chỉ hỏi phần còn thiếu và chờ chính tác giả xác nhận bản tóm tắt mới nhất trước khi viết. Nếu đã có xác nhận rõ ràng trong cùng ngữ cảnh, đúng người, đúng đề tài, đúng phiên bản và phạm vi, tiếp tục từ bước đã chốt. Đổi phạm vi thì hỏi phần thay đổi và xác nhận lại. Người bảo trì không duyệt thay tác giả. Không mở onboarding, không nạp hồ sơ khi chưa rõ quyền.
 5. Trong phản biện, mỗi lượt mở một phiên mới không kế thừa hội thoại. Chỉ gửi tư liệu tối thiểu cần cho vai trò, không gửi kết luận kiểm chứng, phiếu trước, lịch sử chat hoặc hồ sơ cá nhân.
