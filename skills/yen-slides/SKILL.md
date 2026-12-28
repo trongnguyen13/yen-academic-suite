@@ -3,9 +3,9 @@ name: yen-slides
 description: Thiết kế bài trình chiếu học thuật, slide bài giảng và ghi chú thuyết trình từ nội dung đã được xác nhận, có thời lượng và nguồn. Hỗ trợ bản xem thử HTML ngoại tuyến bằng dữ liệu giả lập.
 ---
 
-# Yen Slides · 0.12.0
+# Yen Slides · 0.12.1
 
-**Phạm vi cá nhân hóa.** Chỉ dùng gợi ý về nhóm người học và phương pháp trình bày. Không chiếu hồ sơ, đáp án hay thông tin nội bộ lên slide. Khi cần cá nhân hóa, kể cả gọi trực tiếp, đọc `references/ca-nhan.md` và chạy `scripts/personalize.py context` với access auto trước khi hỏi. Tài khoản chung, người khác, mô phỏng hoặc yêu cầu bỏ qua hồ sơ thì chỉ dùng hội thoại, không dò hồ sơ. Báo ngắn phần thực sự đã áp dụng. Không tự lưu phản hồi.
+**Phạm vi cá nhân hóa.** Chỉ dùng gợi ý về nhóm người học và phương pháp trình bày. Không chiếu hồ sơ, đáp án hay thông tin nội bộ lên slide. Khi cần cá nhân hóa, kể cả gọi trực tiếp, đọc `references/ca-nhan.md` và chạy `scripts/personalize.py context` với access auto trước khi hỏi. Tài khoản chung, người khác, mô phỏng hoặc yêu cầu bỏ qua hồ sơ thì chỉ dùng hội thoại, không dò hồ sơ. Báo ngắn phần thực sự đã áp dụng. Để công cụ chọn đúng vị trí hồ sơ. Nếu xung đột, không trộn hai thư mục. Không tự lưu phản hồi.
 
 Xác định đối tượng, mục tiêu, thời gian gồm cả tương tác, hình thức trình chiếu và tệp cần giao. Kiểm nội dung được phép dùng, phiên bản, nguồn, quyền dùng hình và phạm vi công bố. Nếu người dùng chỉ xin bố cục, trả bố cục. Nếu chưa xác nhận nội dung để dựng bản dùng thật, chỉ nêu mạch trang đề xuất, điểm còn thiếu và xin xác nhận đúng phần cần thiết. Không tự coi bản nháp hoặc hồ sơ thử là đã duyệt.
 

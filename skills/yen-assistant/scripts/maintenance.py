@@ -23,13 +23,14 @@ NOTICE = (
 def sha(data):
     return hashlib.sha256(data).hexdigest()
 
-def private_guides(original):
+def private_guides(original, modern=False):
+    notice = NOTICE.replace(".yen-academic", ".yen-academic\\runtime") if modern else NOTICE
     # The Windows runtime note changes only the guides. Keep resolver pins consistent.
     out = original.copy()
     for path in original:
         if path.endswith("/SKILL.md"):
             head, body = original[path].decode("utf8").replace("\r\n","\n").split("\n---\n", 1)
-            out[path] = (head + "\n---\n" + NOTICE + body).replace("\n","\r\n").encode()
+            out[path] = (head + "\n---\n" + notice + body).replace("\n","\r\n").encode()
     name = "yen-writing/modules.json"
     pins = json.loads(original[name])
     for skill, table in [("yen-writing", pins["required"])] + [
@@ -66,7 +67,8 @@ def fingerprints(data):
 
 
 def inventory(data):
-    return (json.dumps({"standard": fingerprints(data), "private": fingerprints(private_guides(data))},
+    return (json.dumps({"standard": fingerprints(data), "private": fingerprints(private_guides(data)),
+                        "runtime": fingerprints(private_guides(data, modern=True))},
                        sort_keys=True, indent=2) + "\n").encode()
 
 
@@ -127,7 +129,9 @@ def checked(data, legacy=None, partial=False):
     actual = fingerprints(data)
     present = {p.split("/")[0] for p in data}
     errors = []
-    for mode in ("standard", "private"):
+    for mode in ("standard", "private", "runtime"):
+        if mode == "runtime" and mode not in reference:
+            continue
         expected = reference[mode]
         required = present if partial else set(NAMES)
         require(all(n + "/SKILL.md" in expected for n in required), "Thiếu SKILL.md")
@@ -285,17 +289,17 @@ def deploy(root, data, exe=sys.executable, private=False, rollback=False, expect
             require(existing == {k.split("/")[0] for k in old}, "Có thư mục skill trống")
             if not rollback and len(existing) < len(NAMES):
                 # Only fill missing directories from an identical release.
-                options = [data, private_guides(data)]
+                options = [data, private_guides(data), private_guides(data, modern=True)]
                 matches = [d for d in options if old == {k:v for k,v in d.items() if k.split("/")[0] in existing}]
                 require(matches, "Bộ cài thiếu skill hoặc xung đột phiên bản")
-                private = private or matches[0] != data
+                private = "runtime" if matches[0] == options[2] else private or matches[0] != data
             else:
                 current, oldmode = checked(old, legacy)
                 if not rollback:
                     require(version(target) >= version(current), "Dùng rollback để hạ phiên bản")
-                    private = private or oldmode == "private"
+                    private = "runtime" if oldmode == "runtime" else private or oldmode == "private"
         if private and mode == "standard" and not rollback:
-            data = private_guides(data)
+            data = private_guides(data, modern=private == "runtime")
             checked(data, legacy)
         if old == data:
             smoke(root, exe)

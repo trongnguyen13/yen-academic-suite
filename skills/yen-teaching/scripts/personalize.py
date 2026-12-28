@@ -167,12 +167,34 @@ def project(section, text, skill, known):
 GRANT = ".local-consent.json"
 
 
+def checked_directory(folder):
+    check(folder.resolve() == folder and not folder.is_symlink()
+          and not getattr(folder, "is_junction", lambda: False)()
+          and (not folder.exists() or folder.is_dir()))
+    return folder
+
+
+def layout(home):
+    """Inspect directory metadata only. Never combine two locations."""
+    app = checked_directory(home / ".yen-academic")
+    new = checked_directory(app / "profile")
+    old = checked_directory(home / ".yen-writing")
+    check(not (old.exists() and new.exists()))
+    return old if old.exists() else new
+
+
+def grant_path(folder):
+    if folder.name == "profile" and folder.parent.name == ".yen-academic":
+        return checked_directory(folder.parent / "settings") / GRANT
+    return folder / GRANT
+
+
 def discover(folder):
     """Metadata only. No file contents, account identifiers or preference names."""
     try:
         check(folder.resolve() == folder and not folder.is_symlink())
         def present(name):
-            p = folder / name
+            p = grant_path(folder) if name == GRANT else folder / name
             check(p.resolve() == p and not p.is_symlink())
             if not p.exists():
                 return False
@@ -202,7 +224,7 @@ def binding(folder):
 
 
 def active_sections(folder):
-    raw = read_file(folder / GRANT, 4096)
+    raw = read_file(grant_path(folder), 4096)
     if not raw:
         return []
     record = json.loads(raw)
@@ -246,7 +268,7 @@ def health(folder, req, root):
                 ref = read_file(base / name)
                 check(ref and read_file(path / name) == ref)
             release = json.loads(read_file(path / "release.json"))
-            check(release["contracts"]["personalization"] == "1.1")
+            check(release["contracts"]["personalization"] == "1.2")
             header = read_file(path / "SKILL.md").decode("utf8")
             check("name: yen-" + task in header.split("---", 2)[1].splitlines()
                   and release["skills"]["yen-" + task]["version"] in header)
@@ -271,7 +293,8 @@ def manage_consent(action, req, folder):
     from maintenance import exclusive
     check(set(req) <= {"access", "alias", "private", "sections", "approve", "consent"}
           and owner(folder, req))
-    path = folder / GRANT
+    path = grant_path(folder)
+    check(action != "activate" or folder.name != ".yen-writing")
     def proposal():
         old = read_file(path, 4096)
         if action == "activate":
@@ -297,7 +320,9 @@ def manage_consent(action, req, folder):
         if action == "deactivate":
             path.unlink()
         else:
-            with tempfile.NamedTemporaryFile(dir=folder, delete=False) as tmp:
+            path.parent.mkdir(mode=0o700, exist_ok=True)
+            check(grant_path(folder) == path)
+            with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as tmp:
                 tmp.write(json.dumps(record).encode())
             temp = Path(tmp.name)
             try:
@@ -308,7 +333,7 @@ def manage_consent(action, req, folder):
     return dict(action=action, saved=True, sections=record["sections"])
 
 
-def context(entry, req, folder):
+def context(entry, req, folder=None):
     check(set(req) <= {"task", "access", "alias", "known", "audience", "purpose", "skip"})
     task = req.get("task", entry)
     check(task in ROUTES and (entry == "assistant" or task == entry))
@@ -336,9 +361,11 @@ def context(entry, req, folder):
         result["state"] = "isolated"
         return result
     selected = [s for s in sections if s not in skip]
-    if not selected:
+    if not selected or req.get("access") not in ("auto", "owner"):
         return result
     try:
+        if folder is None:
+            folder = layout(Path.home().resolve())
         if req.get("access") == "auto":
             check("alias" not in req)
             allowed = active_sections(folder)
@@ -434,24 +461,29 @@ def main():
     check(entry.startswith("yen-") and entry[4:] in ROUTES)
     request = json.loads(sys.stdin.buffer.read(32769).decode("utf-8-sig"))
     check(isinstance(request, dict))
-    folder = Path.home().resolve() / ".yen-writing"
+    home = Path.home().resolve()
     check(len(sys.argv) == 2)
     action = sys.argv[1]
     if action == "discover":
         check(entry not in ("yen-reviewer", "yen-verifier") and not request)
-        report = discover(folder)
+        try:
+            folder = layout(home)
+            report = dict(discover(folder), layout="old" if folder.name == ".yen-writing" else "current")
+        except (OSError, ValueError, RuntimeError):
+            report = dict(profile="unavailable", layout="conflict_or_unsafe", local_setting=False)
     elif action in ("activate", "deactivate", "health"):
         check(entry == "yen-assistant")
+        folder = layout(home)
         if action == "health":
             report = health(folder, request, Path(__file__).resolve().parents[2])
         else:
             report = manage_consent(action, request, folder)
     elif action == "feedback":
         check(entry == "yen-assistant")
-        report = feedback(request, folder)
+        report = feedback(request, layout(home))
     else:
         check(sys.argv[1:] == ["context"])
-        report = context(entry[4:], request, folder)
+        report = context(entry[4:], request)
     print(json.dumps(report, ensure_ascii=False, indent=2))
 
 

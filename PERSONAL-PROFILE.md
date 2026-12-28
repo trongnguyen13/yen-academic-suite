@@ -2,6 +2,66 @@
 
 Dùng hướng dẫn này khi chuyển sang máy mới hoặc khôi phục các thiết lập còn thiếu từ một bản xuất. Nếu chỉ nâng cấp bộ skill trên cùng máy và tài khoản, bạn không cần nhập lại.
 
+## Chuyển hồ sơ cũ trên cùng máy
+
+**Máy mới có tệp ZIP** — xem bước 1 bên dưới. Không cần tạo thư mục bằng tay.
+
+**Máy đã có hồ sơ ở `%USERPROFILE%\.yen-writing`** — sau khi cập nhật lên 0.12.1, các skill vẫn có thể đọc hồ sơ cũ theo quyền đã cấp. Bạn có thể chuyển sang vị trí mới trước khi nhập thêm thiết lập hoặc bật quyền mới. Cài đặt và cập nhật không tự chuyển hồ sơ.
+
+### Xem trước và chuyển
+
+Trên tài khoản cá nhân, đóng các phiên khác đang sửa hồ sơ. Mở Codex trong cuộc trò chuyện mới, thay `demo01` bằng bí danh của bạn và dán yêu cầu sau.
+
+```text
+$yen-assistant Đây là máy riêng của tôi, bí danh demo01. Hãy kiểm tra vị trí Personal Profile, cho tôi xem trước việc chuyển hồ sơ cũ sang .yen-academic/profile, tên các tệp, quyền đang bật và bản sao sẽ giữ. Chờ tôi xác nhận.
+```
+
+Nếu danh sách đúng và bạn muốn giữ các nhóm quyền đã bật trên máy này, trả lời **“Tôi xác nhận chuyển hồ sơ và giữ các quyền vừa xem. Hãy kiểm tra lại 12 skill và cho tôi mã bản sao.”** Nếu không muốn giữ quyền, hãy yêu cầu tắt trước rồi xem trước lại. Quyền chưa bật vẫn tắt.
+
+Lưu mã bản sao ở nơi riêng. Kiểm tra danh sách tệp và các nhóm đang bật sau khi chuyển. Không gửi hồ sơ, ảnh chụp thông tin riêng hoặc mã xác nhận lên GitHub.
+
+| Vị trí trong `%USERPROFILE%\.yen-academic` | Chức năng |
+|---|---|
+| `profile\` | Hồ sơ và các thiết lập cá nhân được chọn. |
+| `settings\` | Quyền tự động sử dụng hồ sơ trên máy này. Không xuất cùng ZIP. |
+| `backups\` | Bản gốc khi chuyển và bản trước khôi phục nếu có. |
+| `runtime\` | Python riêng khi máy mới cần cài. Máy đã có Python riêng tiếp tục dùng đường dẫn cũ. |
+
+Thư mục nào chưa cần thì chưa được tạo. Thư viện, bài viết và dữ liệu đề tài không được chuyển. Bản sao bộ skill khi nâng cấp vẫn nằm trong `.yen-maintenance` cạnh thư mục cài skill.
+
+### Khi cần quay lại
+
+Nếu muốn hạ bộ skill về 0.12.0, khôi phục đường dẫn hồ sơ **trước** khi hạ phiên bản. Bỏ qua thao tác này nếu hồ sơ vẫn nằm ở vị trí cũ. Thay bí danh và mã bản sao trong mẫu sau.
+
+```text
+$yen-assistant Tôi là chủ hồ sơ demo01. Tôi muốn đưa Personal Profile về vị trí cũ bằng mã bản sao MA_BAN_SAO. Hãy cho tôi xem trước việc tắt quyền nếu còn bật, rồi xem trước khôi phục. Chờ tôi xác nhận riêng từng bước.
+```
+
+Sau khi khôi phục, quyền tự động tắt. Bản gốc `profile-…` được giữ lại. Nếu có hồ sơ tại vị trí mới, công cụ còn lưu bản ngay trước khi khôi phục với tên `before-restore-…`. **Các bản trong backups chưa mã hóa**, có thể chứa cả thiết lập và thông tin quyền cũ. Chỉ lưu trên tài khoản riêng và kiểm tra các bản này khi muốn quên dữ liệu. Muốn chuyển máy, dùng chức năng xuất ZIP.
+
+- Nếu cả hai đường dẫn cùng tồn tại, dừng và kiểm tra với chính chủ. Không trộn hoặc chép đè.
+- Nếu hồ sơ mới đã được sửa, xuất riêng phần thay đổi để giữ an toàn. Công cụ sẽ từ chối ghi đè. Xuất ZIP không tự giải quyết xung đột.
+- Nếu bị ngắt trước khi vị trí mới sẵn sàng, hãy yêu cầu kiểm tra vị trí và dùng mã bản sao đã xem trước khi cần. Không tự đổi tên bản gốc.
+- Nếu chưa có bí danh, chỉ xác nhận nhận quyền sở hữu (`claim`) sau khi kiểm tra tất cả các mục thuộc về bạn.
+
+<details><summary>Lệnh PowerShell tùy chọn</summary>
+
+Dùng biến `$python` và `$tool` ở phần PowerShell cuối trang. Chạy từng lệnh khi cần. Chỉ chạy dòng có `--confirm` sau khi xem và đồng ý với kết quả của dòng liền trước.
+
+```powershell
+& $python -B -X utf8 $tool --alias $aliasName migrate
+& $python -B -X utf8 $tool --alias $aliasName migrate --confirm 'MA_XEM_TRUOC_CHUYEN'
+```
+
+Khi cần hoàn tác và đã tắt quyền sử dụng mặc định, dùng mã `backup` đã lưu.
+
+```powershell
+& $python -B -X utf8 $tool --alias $aliasName restore 'MA_BAN_SAO'
+& $python -B -X utf8 $tool --alias $aliasName restore 'MA_BAN_SAO' --confirm 'MA_XEM_TRUOC_KHOI_PHUC'
+```
+
+</details>
+
 ## 1. Chuẩn bị trên máy nhận
 
 - [Cài đủ 12 skill](INSTALL.md) rồi mở cuộc trò chuyện mới trong Codex trên **máy nhận**, bằng tài khoản cá nhân của bạn. Nếu dùng chung tài khoản với người khác, hãy chuyển sang tài khoản riêng trước.
@@ -41,11 +101,11 @@ Khi có mục mới, danh sách đúng và không có xung đột, trả lời t
 
 > Tôi xác nhận nhập các mục mới vừa xem. Sau khi nhập, hãy liệt kê tên các mục đã lưu và cho biết mục nào được giữ nguyên. Không hiển thị nội dung riêng tư.
 
-Kết quả nhập thành công có `applied: true`. Kiểm tra danh sách `available` có đủ các mục đã chọn. Các thiết lập được lưu trong `%USERPROFILE%\.yen-writing` trên Windows, tách khỏi thư mục cài skill. Giữ bản ZIP dự phòng.
+Kết quả nhập thành công có `applied: true`. Kiểm tra danh sách `available` có đủ các mục đã chọn. Các thiết lập được lưu trong `%USERPROFILE%\.yen-academic\profile` trên Windows, tách khỏi thư mục cài skill. Giữ bản ZIP dự phòng.
 
 ## 4. Dùng hồ sơ trong những cuộc trò chuyện sau
 
-Từ phiên bản 0.12.0, ngay sau khi nhập thành công, `$yen-assistant` kiểm tra các mục trong gói vừa nhập và khả năng đọc hồ sơ của 12 skill. Nếu đã có hồ sơ trên máy, có thể bắt đầu ngay tại đây. Không cần nhập lại.
+Từ phiên bản 0.12.0, ngay sau khi nhập thành công, `$yen-assistant` kiểm tra các mục trong gói vừa nhập và khả năng đọc hồ sơ của 12 skill. Nếu hồ sơ còn ở vị trí cũ, hãy xem phần chuyển hồ sơ ở đầu trang trước khi bật quyền. Không cần nhập lại.
 
 **Trên tài khoản máy tính chỉ mình bạn sử dụng**, thay `demo01` bằng bí danh thật, chọn các nhóm bạn muốn rồi dán mẫu sau vào Codex.
 
@@ -92,13 +152,14 @@ Khi có quyền còn hiệu lực, có thể gọi thẳng skill và không cầ
 
 ## Tùy chọn cho người dùng PowerShell
 
-Có thể bỏ qua phần này nếu bạn đã nhập bằng Codex. Ví dụ dưới đây dùng vị trí mặc định của bộ cài Windows 0.12.0. Mở PowerShell ở ngoài thư mục skill. Sửa hai dòng đầu. Nếu đã cài ở nơi khác, đặt `$tool` và `$python` theo đường dẫn thực tế.
+Có thể bỏ qua phần này nếu bạn đã nhập bằng Codex. Ví dụ dưới đây dùng vị trí mặc định của bộ cài Windows 0.12.1. Mở PowerShell ở ngoài thư mục skill. Sửa hai dòng đầu. Nếu đã cài ở nơi khác, đặt `$tool` và `$python` theo đường dẫn thực tế.
 
 ```powershell
 $zip = 'D:\HoSo\Yen-Personal-Profile.zip'
 $aliasName = 'demo01'
 $tool = Join-Path $HOME '.agents\skills\yen-assistant\scripts\portable.py'
-$python = Join-Path $HOME '.yen-academic\py31317-r1\python.exe'
+$python = Join-Path $HOME '.yen-academic\runtime\py31317-r1\python.exe'
+if (-not (Test-Path -LiteralPath $python)) { $python = Join-Path $HOME '.yen-academic\py31317-r1\python.exe' }
 if (-not (Test-Path -LiteralPath $python)) { $python = 'python' }
 
 Get-FileHash -LiteralPath $zip -Algorithm SHA256

@@ -1,4 +1,4 @@
-# Dùng hồ sơ theo nhiệm vụ · 9.2
+# Dùng hồ sơ theo nhiệm vụ · 9.2.1
 
 ## Chọn đúng người và phần việc
 
@@ -23,6 +23,10 @@ Ví dụ dùng dữ liệu giả. Nếu chỉ được dùng văn phong trong ph
 | writing | Văn phong, học thuật, bối cảnh nghiên cứu khi còn thiếu. Đối chiếu mạch lập luận, giữ câu dài và phép lặp có dụng ý. |
 | curriculum, teaching, assessment, slides | Gợi ý chuyên môn giảng dạy và nhóm người học. Không đưa thông tin riêng vào học liệu. |
 | verifier, reviewer | Không mở hồ sơ. Chỉ dùng đầu vào công việc đã rà và quy tắc nghề nghiệp chung. |
+
+## Vị trí lưu hồ sơ
+
+Hồ sơ mới ở `~/.yen-academic/profile`. Quyền riêng của máy ở `~/.yen-academic/settings`. Nếu chỉ còn `~/.yen-writing`, các skill vẫn dùng được tùy chọn đúng quyền ở vị trí cũ. Không tự chuyển, sao chép hoặc gộp. Khi chính chủ cần chuyển hoặc khôi phục vị trí, dùng quy trình bảo trì của yen-assistant. Nếu trạng thái unavailable, chỉ dùng hội thoại. Không quét bản sao lưu, dự án hoặc thư viện để tìm thêm thông tin. Khi chỉ kiểm chứng hoặc phản biện, bỏ qua cả bước phát hiện.
 
 ## Hỏi theo khoảng trống
 

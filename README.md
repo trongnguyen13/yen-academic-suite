@@ -10,7 +10,17 @@
 Hãy cài đủ 12 skill từ https://github.com/trongnguyen13/yen-academic-suite cho tài khoản của tôi trên máy này. Đọc INSTALL.md, kiểm tra Python và jsonschema, giữ nguyên các bản đã chỉnh sửa rồi chạy thử bằng dữ liệu giả lập. Báo số skill đã cài và kết quả kiểm tra.
 ```
 
-Nếu phiên chat chỉ truy cập được web, hãy mở Codex trên máy hoặc dùng [bộ cài Windows x64](https://github.com/trongnguyen13/yen-academic-suite/releases/download/v0.12.0/Yen-Academic-Suite-Windows.zip). Giải nén toàn bộ, mở `1-CAI-DAT.cmd`. Gói này có sẵn Python và thư viện cần thiết. [Xem hướng dẫn cài đặt](INSTALL.md).
+Nếu phiên chat chỉ truy cập được web, hãy mở Codex trên máy hoặc dùng [bộ cài Windows x64](https://github.com/trongnguyen13/yen-academic-suite/releases/download/v0.12.1/Yen-Academic-Suite-Windows.zip). Giải nén toàn bộ, mở `1-CAI-DAT.cmd`. Gói này có sẵn Python và thư viện cần thiết. [Xem hướng dẫn cài đặt](INSTALL.md).
+
+## Chuyển hồ sơ cũ trên cùng máy · Phase 9.2.1
+
+Hồ sơ mới được lưu ở `~/.yen-academic/profile`, quyền tự động ở `~/.yen-academic/settings`. Cập nhật bộ skill giữ nguyên hồ sơ cũ. Trên máy riêng, chính chủ có thể thay `demo01` trong mẫu sau để xem trước.
+
+```text
+$yen-assistant Đây là máy cá nhân của tôi, bí danh demo01. Hãy kiểm tra vị trí Personal Profile và cho tôi xem trước việc chuyển từ .yen-writing sang .yen-academic/profile, các quyền sẽ giữ cùng bản sao lưu. Chờ tôi xác nhận.
+```
+
+[Xem hướng dẫn chuyển và khôi phục](PERSONAL-PROFILE.md#chuyển-hồ-sơ-cũ-trên-cùng-máy). Nếu muốn hạ phiên bản sau khi chuyển, hãy khôi phục vị trí hồ sơ trước. Không dùng tài khoản chung để bật quyền tự động.
 
 ## Nhập Personal Profile trên máy mới
 
@@ -48,9 +58,9 @@ Một hồ sơ mô phỏng dùng chung cho 12 skill, nối bảng đọc, câu h
 
 ## Đang dùng bản cũ
 
-Từ 0.8.5, có thể yêu cầu $yen-assistant cập nhật lên 0.12.0. Hồ sơ cá nhân v2 tiếp tục dùng được.
+Từ 0.8.5, có thể yêu cầu $yen-assistant cập nhật lên 0.12.1. Hồ sơ cá nhân v2 tiếp tục dùng được.
 
-Từ 0.7.2, chạy [bộ cài Windows 0.12.0](https://github.com/trongnguyen13/yen-academic-suite/releases/tag/v0.12.0) một lần hoặc nhờ Codex thực hiện [quy trình nâng cấp](INSTALL.md#nâng-cấp). Sau đó có thể dùng các yêu cầu sau.
+Từ 0.7.2, chạy [bộ cài Windows 0.12.1](https://github.com/trongnguyen13/yen-academic-suite/releases/tag/v0.12.1) một lần hoặc nhờ Codex thực hiện [quy trình nâng cấp](INSTALL.md#nâng-cấp). Sau đó có thể dùng các yêu cầu sau.
 
 > $yen-assistant Kiểm tra cập nhật và cho tôi biết bản mới có gì thay đổi.
 
@@ -87,6 +97,6 @@ Trong lượt trò chuyện mới, gõ một yêu cầu như sau.
 
 ## Phạm vi
 
-Bản 0.12.0 gồm 12 thư mục skill và các công cụ đi kèm. Bản thảo gốc, hồ sơ người dùng, dữ liệu nghiên cứu và thư viện SQLite cá nhân được giữ ngoài kho. Không đưa thông tin định danh học sinh vào ví dụ thử.
+Bản 0.12.1 gồm 12 thư mục skill và các công cụ đi kèm. Bản thảo gốc, hồ sơ người dùng, dữ liệu nghiên cứu và thư viện SQLite cá nhân được giữ ngoài kho. Không đưa thông tin định danh học sinh vào ví dụ thử.
 
 Quyền sử dụng skill tùy môi trường. Xem [hướng dẫn về skill trên máy](https://learn.chatgpt.com/docs/build-skills) và [cách thêm skill trong ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt).

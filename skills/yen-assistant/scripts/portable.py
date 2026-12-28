@@ -42,7 +42,7 @@ def local(folder, alias, selected=None, names_only=False):
     validate_alias(alias)
     owner = safe(folder / OWNER)
     if owner.exists():
-        require(owner.is_file() and owner.stat().st_size < 4096 and
+        require(owner.is_file() and owner.stat().st_nlink == 1 and owner.stat().st_size < 4096 and
                 json.loads(owner.read_bytes()) == {"schema": 2, "alias": alias},
                 "Hồ sơ trên máy thuộc người khác hoặc sai định dạng")
     result = {}
@@ -54,7 +54,7 @@ def local(folder, alias, selected=None, names_only=False):
             if names_only:
                 result[key] = None
                 continue
-            require(file.is_file() and file.stat().st_size <= MAX, "Cần kiểm tra " + filename)
+            require(file.is_file() and file.stat().st_nlink == 1 and file.stat().st_size <= MAX, "Cần kiểm tra " + filename)
             result[key] = content(file.read_bytes())
     return result
 
@@ -174,8 +174,24 @@ def main():
     load = sub.add_parser("import")
     load.add_argument("zip", type=Path)
     load.add_argument("--confirm")
+    sub.add_parser("migrate").add_argument("--confirm")
+    restore = sub.add_parser("restore")
+    restore.add_argument("backup")
+    restore.add_argument("--confirm")
     args = p.parse_args()
-    folder = Path.home().resolve() / ".yen-writing"
+    import personalize
+    home = Path.home().resolve()
+    if args.action in ("migrate", "restore"):
+        from profile_migration import change
+        result = change(home, args.alias, args.action, args.confirm, getattr(args, "backup", None))
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        return
+    try:
+        folder = personalize.layout(home)
+    except (ValueError, RuntimeError, OSError):
+        raise ValueError("Có hai vị trí hồ sơ hoặc đường dẫn không an toàn. Không trộn hai hồ sơ.") from None
+    if args.action == "import" and folder.name == ".yen-writing":
+        raise ValueError("Phát hiện hồ sơ cũ. Xem trước migrate trước khi nhập bổ sung.")
     if args.action == "list":
         result = {"available": sorted(local(folder, args.alias, names_only=True))}
     elif args.action == "claim":
@@ -186,7 +202,6 @@ def main():
         result = transfer(folder, args.alias, args.zip.absolute(), args.confirm)
         if result["applied"]:
             try:
-                import personalize
                 sections = [s for s, name in personalize.FILES.items()
                             if name in [FIELDS[k] for k in result["new"] + result["identical"]]]
                 result["health"] = personalize.health(folder, dict(access="owner", alias=args.alias,

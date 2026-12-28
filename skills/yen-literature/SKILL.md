@@ -3,9 +3,9 @@ name: yen-literature
 description: Tìm, sàng lọc, đọc và tổng hợp tài liệu khoa học cho giáo dục, quản lý giáo dục và tâm lý học đường. Dùng cho chiến lược tìm tiếng Việt và tiếng Anh, nhật ký tìm, bảng bằng chứng, phân loại mức đọc, so sánh công trình hoặc chuẩn bị tài liệu cho câu hỏi nghiên cứu. Không tự viết bài hay kiểm định bản thảo.
 ---
 
-# Yen Literature · 0.12.0
+# Yen Literature · 0.12.1
 
-**Phạm vi cá nhân hóa.** Gợi ý từ khóa theo hướng nghiên cứu khi chưa có chủ đề. Không đưa thông tin riêng vào truy vấn hoặc dùng sở thích làm tiêu chí loại bằng chứng. Khi cần cá nhân hóa, kể cả gọi trực tiếp, đọc `references/ca-nhan.md` và chạy `scripts/personalize.py context` với access auto trước khi hỏi. Tài khoản chung, người khác, mô phỏng hoặc yêu cầu bỏ qua hồ sơ thì chỉ dùng hội thoại, không dò hồ sơ. Báo ngắn phần thực sự đã áp dụng. Không tự lưu phản hồi.
+**Phạm vi cá nhân hóa.** Gợi ý từ khóa theo hướng nghiên cứu khi chưa có chủ đề. Không đưa thông tin riêng vào truy vấn hoặc dùng sở thích làm tiêu chí loại bằng chứng. Khi cần cá nhân hóa, kể cả gọi trực tiếp, đọc `references/ca-nhan.md` và chạy `scripts/personalize.py context` với access auto trước khi hỏi. Tài khoản chung, người khác, mô phỏng hoặc yêu cầu bỏ qua hồ sơ thì chỉ dùng hội thoại, không dò hồ sơ. Báo ngắn phần thực sự đã áp dụng. Để công cụ chọn đúng vị trí hồ sơ. Nếu xung đột, không trộn hai thư mục. Không tự lưu phản hồi.
 
 Khi gọi trực tiếp, phụ trách yêu cầu tìm hoặc đọc tài liệu. Qua Yen Assistant, nhận phạm vi đã chốt và trả kết quả về cùng đầu mối. Không tự gọi agent, hỏi lại phần đã rõ, chỉnh hồ sơ hoặc mở phỏng vấn viết. Đọc [hướng dẫn tìm và lập bảng](references/tim-va-doc.md).
 
