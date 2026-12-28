@@ -1,17 +1,19 @@
-# Dùng hồ sơ theo nhiệm vụ · 8.6
+# Dùng hồ sơ theo nhiệm vụ · 9.2
 
 ## Chọn đúng người và phần việc
 
 1. Xác định phần việc thực tế trước khi nạp. Lệnh bảo trì, thao tác hồ sơ, khôi phục tệp và việc không cần sở thích bỏ qua bước này. Khi chỉ kiểm chứng, nhận xét hoặc phản biện, kể cả qua Yen Writing, **không đọc hồ sơ**. Không chuyển gói cá nhân hóa, tên tác giả, mã hồ sơ, tín hiệu mong muốn hoặc phiếu trước vào phiên đọc. Chỉ chuyển bản đã ẩn danh và bằng chứng được phép. Quy tắc liêm chính và kiểm chứng luôn áp dụng.
-2. Chỉ dùng hồ sơ trên máy riêng của đúng chủ hồ sơ, với bí danh đã được chủ hồ sơ cung cấp và có quyền dùng cho công việc này. Không tự lấy bí danh từ tệp, tên máy hay nhan đề skill. Chưa rõ chủ, đổi người, dùng chung tài khoản, bảo trì hoặc mô phỏng thông thường thì dùng thông tin cuộc trò chuyện, không mở hồ sơ. Khi cần cá nhân hóa mà thiếu thông tin, hỏi ngắn về bí danh và phạm vi. Không mở lại phỏng vấn ban đầu. Bí danh chỉ giúp tránh nhầm, không phải mật khẩu.
-3. Khi có quyền và cần cá nhân hóa, dùng lệnh dưới đây của bản đã cài. Thay đường dẫn bằng đường dẫn tuyệt đối. Dữ liệu đầu vào là một JSON UTF-8 qua stdin. Không điền văn bản, tư liệu hay tên người vào trường mã. Không đưa dữ liệu lên mạng. Không lưu nhật ký đầu vào hoặc đầu ra.
+2. Nếu có dấu hiệu tài khoản dùng chung, đổi người, mượn máy, nghi ngờ quyền, mô phỏng, bảo trì hoặc được yêu cầu bỏ qua hồ sơ, không dò hay nạp thiết lập. Chỉ làm việc với hội thoại. Khi chuyển người hoặc thu hồi quyền, bỏ cả gợi ý cũ. Không dùng access auto để thử quyền của người khác.
+3. Với phần việc cần cá nhân hóa trên tài khoản cá nhân, kể cả cuộc trò chuyện mới, chạy context với {"access":"auto"} và các mã nhiệm vụ cần thiết. Công cụ tự dò quyền đã cấp riêng trên máy. Chỉ dùng những nhóm được phép. Không yêu cầu lại bí danh khi quyền còn hiệu lực. Nếu thiếu quyền, tiếp tục bằng hội thoại. Khi người dùng muốn dùng hồ sơ mà chưa kích hoạt, hỏi bí danh và phạm vi cho lượt này hoặc đề nghị kích hoạt qua yen-assistant. Không tự suy ra bí danh. Dùng access owner chỉ khi đúng chủ đã cấp quyền riêng cho lượt này, loại nhóm ngoài phạm vi bằng skip. Quyền đọc không cấp quyền ghi.
+4. Mỗi lần đổi nhiệm vụ hãy lọc lại. Trong câu trả lời riêng, nêu ngắn gọn tác động thực tế, ví dụ “Tôi giữ phép lặp thuật ngữ theo tùy chọn văn phong.” Phân biệt các nhóm được cung cấp trong personalization.provided và phần thật sự đã dùng. Không đưa lời báo này vào sản phẩm. Nếu hồ sơ không áp dụng được khi người dùng yêu cầu, báo lý do, tiếp tục phần độc lập. Không in bí danh, nội dung hồ sơ hay mã duyệt.
+5. Khi có quyền và cần cá nhân hóa, dùng lệnh dưới đây của bản đã cài. Thay đường dẫn bằng đường dẫn tuyệt đối. Dữ liệu đầu vào là một JSON UTF-8 qua stdin. Không điền văn bản, tư liệu hay tên người vào trường mã. Không đưa dữ liệu lên mạng. Không lưu nhật ký đầu vào hoặc đầu ra.
 
 ```text
 python -B -X utf8 scripts/personalize.py context
-{"access":"owner","alias":"DEMO","task":"teaching","known":["topic","duration"],"audience":"managers"}
+{"access":"auto","task":"teaching","known":["topic","duration"],"audience":"managers"}
 ```
 
-Ví dụ dùng dữ liệu giả. Thay DEMO bằng bí danh đúng đã được phép. Nếu thiếu quyền, không chạy hoặc dùng `{"access":"none"}`. Với tài khoản chung, dùng `"access":"shared"` và không truyền bí danh. Nếu gọi trực tiếp, bỏ task để tự nhận diện theo thư mục. Qua trợ lý, task là tên skill đích bỏ tiền tố yen-. Gọi một lần cho từng phần việc thực sự cần, không gộp mọi mục vào một gói. Nếu đổi phần việc, lọc lại. Khi tác giả giới hạn quyền, dùng skip để bỏ mọi mục không được phép (style, academic, research, teaching, planning). Không đọc thủ công phần bị loại.
+Ví dụ dùng dữ liệu giả. Nếu chỉ được dùng văn phong trong phiên này, ví dụ {"access":"owner","alias":"DEMO","task":"writing","skip":["research","academic"]}. Nếu thiếu quyền, không chạy hoặc dùng `{"access":"none"}`. Với tài khoản chung, dùng `"access":"shared"` và không truyền bí danh. Nếu gọi trực tiếp, bỏ task để tự nhận diện theo thư mục. Qua trợ lý, task là tên skill đích bỏ tiền tố yen-. Gọi một lần cho từng phần việc thực sự cần, không gộp mọi mục vào một gói. Nếu đổi phần việc, lọc lại. Khi tác giả giới hạn quyền, dùng skip để bỏ mọi mục không được phép (style, academic, research, teaching, planning). Không đọc thủ công phần bị loại.
 
 | Phần việc | Phạm vi tối đa |
 |---|---|
@@ -42,9 +44,13 @@ Khi có nhiều lần sửa độc lập, gán mã E1, E2… cho từng lần, c
 
 | Mã quy ước | Khi quan sát thấy |
 |---|---|
+| report_base, compare_roles | Thêm số người trả lời hợp lệ cạnh tỷ lệ hoặc phân công riêng cho hai nhóm trong lớp hỗn hợp |
 | keep_terms, keep_sentence | Tác giả khôi phục thuật ngữ lặp hoặc nối lại các vế của một lập luận |
 | evidence_table | Bổ sung bảng đối chiếu nhận định với vị trí nguồn |
 | limits_first, compare_designs | Đưa giới hạn dữ liệu lên trước hoặc so thiết kế theo cùng tiêu chí |
 | case_first, individual_exit | Mở bài bằng tình huống hoặc chốt hoạt động bằng sản phẩm cá nhân |
 
 Xem lại nghĩa và điều kiện áp dụng. Bỏ đề xuất đã có ý tương đương. Chỉ đề nghị lưu nếu không làm giảm chuẩn học thuật. Nêu nguyên văn quy ước, phạm vi và tệp đích. Tôn trọng từ chối, không cản trở phần việc khác. **Chỉ khi chính chủ đồng ý rõ ràng** gửi lại cùng dữ liệu kèm `"consent":true` và `"approve":"mã preview của đúng một quy ước"`. Không dùng mã khi đích đã đổi. Đối chiếu kết quả saved, báo mục đã lưu. Không tự thay đổi quy tắc đã có hoặc áp dụng phản hồi khác mã. Các quy tắc đã duyệt đi theo đúng mục khi xuất hồ sơ. Khi chỉnh hoặc quên, áp dụng quy trình hồ sơ của Yen Writing và nhắc xử lý các bản xuất đã mang đi.
+
+
+Sau khi ghi, kiểm tra saved và verified. Quy tắc mới thuộc nhóm đang bật sẽ được xét ở nhiệm vụ phù hợp tiếp theo. Nhóm chưa bật vẫn tắt. Không tự bật nhóm khi học từ phản hồi, không giữ lịch sử ngầm giữa các phiên. Phản hồi dùng access owner riêng, không dùng auto.

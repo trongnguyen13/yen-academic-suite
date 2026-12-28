@@ -49,6 +49,8 @@ AUDIENCE = {
 # A fixed vocabulary prevents manuscript snippets, personal names, instructions
 # and decisions about scientific evidence from being learned as preferences.
 RULES = {
+    "report_base": ("academic", "Ghi số người trả lời hợp lệ bên cạnh từng tỷ lệ trong bảng."),
+    "compare_roles": ("teaching", "Tách nhiệm vụ của sinh viên và cán bộ quản lý khi dạy lớp hỗn hợp."),
     "keep_terms": ("style", "Giữ thuật ngữ chuyên môn lặp có chủ đích khi biên tập."),
     "keep_sentence": ("style", "Giữ các vế cùng một lập luận trong một câu nếu quan hệ vẫn rõ."),
     "evidence_table": ("academic", "Kèm bảng đối chiếu nhận định, nguồn và vị trí bằng chứng."),
@@ -162,6 +164,150 @@ def project(section, text, skill, known):
     return result
 
 
+GRANT = ".local-consent.json"
+
+
+def discover(folder):
+    """Metadata only. No file contents, account identifiers or preference names."""
+    try:
+        check(folder.resolve() == folder and not folder.is_symlink())
+        def present(name):
+            p = folder / name
+            check(p.resolve() == p and not p.is_symlink())
+            if not p.exists():
+                return False
+            check(p.is_file() and p.stat().st_nlink == 1)
+            return True
+        state = "registered" if present("profile.json") else (
+            "legacy" if any(present(k) for k in FILES.values()) else "missing")
+        return {"profile": state, "local_setting": present(GRANT)}
+    except (ValueError, RuntimeError, OSError):
+        return {"profile": "unavailable", "local_setting": False}
+
+
+def digest(value):
+    import hashlib
+    return hashlib.sha256(json.dumps(value, sort_keys=True).encode()).hexdigest()
+
+
+def binding(folder):
+    # A local consent marker, not authentication. Excluded from portable exports.
+    import platform
+    path = folder / "profile.json"
+    data = json.loads(read_file(path, 4096))
+    check(isinstance(data, dict) and set(data) == {"schema", "alias"} and data["schema"] == 2
+          and isinstance(data["alias"], str) and re.fullmatch(r"[\w-]{1,64}", data["alias"]))
+    stat = path.stat()
+    return digest([str(folder), platform.node(), stat.st_dev, stat.st_ino, data])
+
+
+def active_sections(folder):
+    raw = read_file(folder / GRANT, 4096)
+    if not raw:
+        return []
+    record = json.loads(raw)
+    check(isinstance(record, dict) and set(record) == {"version", "binding", "sections"}
+          and record["version"] == 1 and record["binding"] == binding(folder))
+    sections = record["sections"]
+    check(isinstance(sections, list) and sections and all(s in FILES for s in sections)
+          and sections == sorted(set(sections)))
+    return sections
+
+
+def inspect_section(folder, section):
+    try:
+        raw = read_file(folder / FILES[section])
+        if not raw:
+            return "missing"
+        data = raw.decode("utf-8-sig")
+        tasks = ["assistant"] if section == "planning" else [
+            t for t, (sections, _) in ROUTES.items() if section in sections]
+        return "ready" if any(project(section, data, t, set()) for t in tasks) else "unrecognized"
+    except (OSError, RuntimeError, ValueError):
+        return "invalid"
+
+
+def health(folder, req, root):
+    check(set(req) == {"access", "alias", "sections"} and owner(folder, req))
+    sections = req["sections"]
+    check(isinstance(sections, list) and all(s in FILES for s in sections))
+    report = {s: inspect_section(folder, s) for s in sections}
+    try:
+        active = active_sections(folder)
+        mode = "active" if active else "off"
+    except (OSError, RuntimeError, ValueError, TypeError):
+        mode, active = "invalid", []
+    rows = {}
+    base = root / "yen-assistant"
+    for task, (allowed, _) in ROUTES.items():
+        path = root / ("yen-" + task)
+        try:
+            for name in ("release.json", "scripts/personalize.py", "references/ca-nhan.md"):
+                ref = read_file(base / name)
+                check(ref and read_file(path / name) == ref)
+            release = json.loads(read_file(path / "release.json"))
+            check(release["contracts"]["personalization"] == "1.1")
+            header = read_file(path / "SKILL.md").decode("utf8")
+            check("name: yen-" + task in header.split("---", 2)[1].splitlines()
+                  and release["skills"]["yen-" + task]["version"] in header)
+            if task in ("verifier", "reviewer"):
+                check(context(task, {"access":"auto"}, folder)["state"] == "isolated")
+                rows[task] = {"status": "isolated"}
+                continue
+            if task == "assistant":
+                allowed = ("planning",)
+            matching = [s for s in allowed if report.get(s) == "ready"
+                        and project(s, read_file(folder / FILES[s]).decode("utf-8-sig"), task, set())]
+            rows[task] = {"status": "compatible", "usable": matching,
+                          "automatic": [s for s in matching if s in active]}
+        except (OSError, ValueError, RuntimeError, KeyError, IndexError, TypeError):
+            rows[task] = {"status": "incompatible"}
+    return dict(sections=report, activation=mode, skills=rows,
+                compatible=sum(v["status"] != "incompatible" for v in rows.values()))
+
+
+def manage_consent(action, req, folder):
+    import tempfile
+    from maintenance import exclusive
+    check(set(req) <= {"access", "alias", "private", "sections", "approve", "consent"}
+          and owner(folder, req))
+    path = folder / GRANT
+    def proposal():
+        old = read_file(path, 4096)
+        if action == "activate":
+            sections = req.get("sections")
+            check(req.get("private") is True and isinstance(sections, list) and sections
+                  and all(s in FILES for s in sections) and len(set(sections)) == len(sections))
+            sections = sorted(sections)
+            check(all(inspect_section(folder, s) == "ready" for s in sections))
+        else:
+            check(action == "deactivate" and old and "sections" not in req)
+            sections = []
+        record = dict(version=1, binding=binding(folder), sections=sections)
+        token = digest([action, record, old.hex(),
+                        [digest(read_file(folder / FILES[s]).hex()) for s in sections]])
+        return record, token
+    record, token = proposal()
+    if "approve" not in req and "consent" not in req:
+        return dict(action=action, preview=token, replaces_all=True,
+                    sections=record["sections"], saved=False)
+    check(req.get("consent") is True and req.get("approve") == token)
+    with exclusive(folder):
+        check(owner(folder, req) and proposal() == (record, token))
+        if action == "deactivate":
+            path.unlink()
+        else:
+            with tempfile.NamedTemporaryFile(dir=folder, delete=False) as tmp:
+                tmp.write(json.dumps(record).encode())
+            temp = Path(tmp.name)
+            try:
+                check(proposal() == (record, token))
+                temp.replace(path)
+            finally:
+                temp.unlink(missing_ok=True)
+    return dict(action=action, saved=True, sections=record["sections"])
+
+
 def context(entry, req, folder):
     check(set(req) <= {"task", "access", "alias", "known", "audience", "purpose", "skip"})
     task = req.get("task", entry)
@@ -193,7 +339,13 @@ def context(entry, req, folder):
     if not selected:
         return result
     try:
-        if not owner(folder, req):
+        if req.get("access") == "auto":
+            check("alias" not in req)
+            allowed = active_sections(folder)
+            selected = [s for s in selected if s in allowed]
+            if not selected:
+                return result
+        elif not owner(folder, req):
             return result
         for section in selected:
             raw = read_file(folder / FILES[section])
@@ -202,8 +354,12 @@ def context(entry, req, folder):
                 if hints:
                     result["hints"][section] = hints
         result["state"] = "local" if result["hints"] else "no_matching_hints"
-    except (OSError, ValueError, RuntimeError):
+    except (OSError, ValueError, RuntimeError, TypeError):
         result.update(state="unavailable", hints={})
+    if result["hints"]:
+        result["personalization"] = {
+            "source": "device" if req["access"] == "auto" else "session",
+            "provided": {section: sorted(hints) for section, hints in result["hints"].items()}}
     return result
 
 
@@ -268,7 +424,9 @@ def feedback(req, folder):
         finally:
             if tmp.exists():
                 tmp.unlink()
-    return {"saved": True, "code": row["code"], "file": path.name}
+    check(stored_rule(read_file(path).decode("utf-8-sig"), row["code"]) == "approved")
+    return {"saved": True, "code": row["code"], "file": path.name, "section": row["section"],
+            "verified": True}
 
 
 def main():
@@ -277,7 +435,18 @@ def main():
     request = json.loads(sys.stdin.buffer.read(32769).decode("utf-8-sig"))
     check(isinstance(request, dict))
     folder = Path.home().resolve() / ".yen-writing"
-    if sys.argv[1:] == ["feedback"]:
+    check(len(sys.argv) == 2)
+    action = sys.argv[1]
+    if action == "discover":
+        check(entry not in ("yen-reviewer", "yen-verifier") and not request)
+        report = discover(folder)
+    elif action in ("activate", "deactivate", "health"):
+        check(entry == "yen-assistant")
+        if action == "health":
+            report = health(folder, request, Path(__file__).resolve().parents[2])
+        else:
+            report = manage_consent(action, request, folder)
+    elif action == "feedback":
         check(entry == "yen-assistant")
         report = feedback(request, folder)
     else:

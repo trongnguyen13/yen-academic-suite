@@ -28,3 +28,13 @@ Chỉ làm theo yêu cầu rõ của chính chủ. Xác nhận bí danh, ngườ
 | onboarding-summary.md | tom-tat.md nếu đã có và được phép |
 
 Không tự tạo tệp onboarding. Quy ước riêng từng đề tài, bản thảo, cơ sở dữ liệu, lịch sử chat, đường dẫn máy và thông tin đăng nhập nằm ngoài phạm vi xuất. Không đưa các dữ liệu này vào văn bản sở thích.
+
+## Kích hoạt Personal Profile trên máy riêng · 9.2
+
+Dùng scripts/personalize.py của yen-assistant với một lệnh bên dưới, truyền JSON UTF-8 qua stdin. Các ví dụ dùng bí danh giả DEMO. Không tự đoán bí danh. Không chạy trên tài khoản dùng chung hoặc thay chủ hồ sơ. Chỉ dẫn sử dụng theo nhiệm vụ ở references/ca-nhan.md.
+
+1. Khi cần biết có hồ sơ hay chưa, dùng `discover` với `{}`. Chỉ kiểm tra dấu hiệu tệp. registered là có tệp khai báo, legacy cần claim, missing là chưa có, unavailable là không thể kiểm tra. local_setting không chứng minh quyền còn hợp lệ.
+2. Sau khi nhập thành công, đọc health ngay trong kết quả. Khi được yêu cầu kiểm tra riêng, dùng `health` với `{"access":"owner","alias":"DEMO","sections":["style","teaching"]}`, chỉ liệt kê mục được phép. Báo số skill tương thích, hai skill cách ly, nhóm nhận diện được, thiếu, sai định dạng hoặc chưa đọc được, trạng thái quyền. Phân biệt phần có thể dùng (usable) với phần đã bật (automatic). Đây là kiểm tra tương thích và cấu trúc, không chứng nhận chất lượng hồ sơ. Nếu kiểm tra lỗi sau nhập, không nhập lại khi applied đã là true.
+3. Nhập ZIP không tự cấp quyền. Khi chính chủ muốn bật, xác nhận tài khoản cá nhân và giải thích các nhóm được chọn sẽ áp dụng cho cả những lần cập nhật trong nhóm sau này. Năm nhóm là style (văn phong), academic (học thuật), research (nghiên cứu), teaching (giảng dạy), planning (chỉ tiêu khi lập kế hoạch). Chỉ chọn nhóm có nội dung nhận diện được. Dùng `activate` với `{"access":"owner","alias":"DEMO","private":true,"sections":["style","teaching"]}`. Xem trước danh sách mới, nói rõ thay toàn bộ phạm vi cũ trên máy này. Muốn đổi phạm vi, làm lại với đầy đủ nhóm muốn giữ.
+4. Tắt lâu dài bằng `deactivate` với `{"access":"owner","alias":"DEMO"}`. Tắt chỉ gỡ quyền trên máy. Muốn bỏ qua một lần, ngừng dùng ngay trong lượt, không cần lệnh. Nhắc chủ tắt trước khi cho người khác dùng tài khoản.
+5. Với activate hoặc deactivate, chỉ sau khi chính chủ duyệt đúng bản xem trước, gửi lại cùng lệnh và dữ liệu thêm `"consent":true,"approve":"mã preview vừa nhận"`. Kiểm saved. Không xác nhận hộ. Khi lỗi, giữ nguyên và xem trước lại. Tệp .local-consent.json trong ~/.yen-writing chỉ thuộc máy này, không xuất, chép hoặc đưa lên mạng. Tính năng này dựa trên tài khoản cá nhân và xác nhận của người dùng, không xác thực người đang ngồi trước máy. Không thay thế xác nhận bài viết, phê duyệt nghiên cứu hoặc quyền lưu phản hồi.

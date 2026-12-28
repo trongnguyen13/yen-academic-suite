@@ -184,6 +184,15 @@ def main():
         result = export(folder, args.alias, args.zip.absolute(), args.include)
     else:
         result = transfer(folder, args.alias, args.zip.absolute(), args.confirm)
+        if result["applied"]:
+            try:
+                import personalize
+                sections = [s for s, name in personalize.FILES.items()
+                            if name in [FIELDS[k] for k in result["new"] + result["identical"]]]
+                result["health"] = personalize.health(folder, dict(access="owner", alias=args.alias,
+                    sections=sections), Path(__file__).resolve().parents[2])
+            except (ValueError, OSError, RuntimeError, ImportError, KeyError, TypeError):
+                result["health"] = {"status": "unavailable"}
     print(json.dumps(result, ensure_ascii=False, indent=2))
 
 

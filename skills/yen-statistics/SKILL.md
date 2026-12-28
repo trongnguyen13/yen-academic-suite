@@ -3,9 +3,9 @@ name: yen-statistics
 description: Kiểm dữ liệu khảo sát giáo dục, chọn cách phân tích, tính tỷ lệ và thống kê mô tả, đọc bảng kết quả, xem xét điều kiện kiểm định và giới hạn diễn giải. Dùng khi cần truy một con số về bảng, câu hỏi, mẫu số hoặc quy tắc tính. Không dùng để tự sửa số liệu, suy chẩn đoán hoặc viết thay phần kết quả.
 ---
 
-# Yen Statistics · 0.11.1
+# Yen Statistics · 0.12.0
 
-**Phạm vi cá nhân hóa.** Chỉ dùng quy tắc về dữ liệu và trình bày. Không suy đoán cách mã hóa, phần mềm hay kết quả từ sở thích. Khi cần cá nhân hóa, đọc `references/ca-nhan.md` và dùng `scripts/personalize.py context` trước khi hỏi. Nếu chưa rõ chủ hồ sơ hoặc dùng chung tài khoản, chỉ dùng thông tin cuộc trò chuyện. Không tự lưu phản hồi.
+**Phạm vi cá nhân hóa.** Chỉ dùng quy tắc về dữ liệu và trình bày. Không suy đoán cách mã hóa, phần mềm hay kết quả từ sở thích. Khi cần cá nhân hóa, kể cả gọi trực tiếp, đọc `references/ca-nhan.md` và chạy `scripts/personalize.py context` với access auto trước khi hỏi. Tài khoản chung, người khác, mô phỏng hoặc yêu cầu bỏ qua hồ sơ thì chỉ dùng hội thoại, không dò hồ sơ. Báo ngắn phần thực sự đã áp dụng. Không tự lưu phản hồi.
 
 Gọi trực tiếp thì phụ trách phân tích trong phạm vi được giao. Qua trợ lý thì trả kết quả cho cùng đầu mối. Đọc [cách phân tích](references/phan-tich.md). Không tự gọi agent, không mở phỏng vấn viết khi chỉ phân tích. Không nhận diện người tham gia hoặc chuyển bảng nội bộ ra dịch vụ ngoài.
 

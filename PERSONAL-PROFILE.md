@@ -43,9 +43,44 @@ Khi có mục mới, danh sách đúng và không có xung đột, trả lời t
 
 Kết quả nhập thành công có `applied: true`. Kiểm tra danh sách `available` có đủ các mục đã chọn. Các thiết lập được lưu trong `%USERPROFILE%\.yen-writing` trên Windows, tách khỏi thư mục cài skill. Giữ bản ZIP dự phòng.
 
-Trong lần sử dụng tiếp theo, nêu bí danh và phạm vi được phép dùng. Có thể thử yêu cầu sau.
+## 4. Dùng hồ sơ trong những cuộc trò chuyện sau
 
-> $yen-assistant Đây là tài khoản cá nhân của tôi, bí danh demo01. Hãy dùng riêng tùy chọn giảng dạy đã lưu để lập đề cương một buổi học 45 phút về quản lý nhà trường.
+Từ phiên bản 0.12.0, ngay sau khi nhập thành công, `$yen-assistant` kiểm tra các mục trong gói vừa nhập và khả năng đọc hồ sơ của 12 skill. Nếu đã có hồ sơ trên máy, có thể bắt đầu ngay tại đây. Không cần nhập lại.
+
+**Trên tài khoản máy tính chỉ mình bạn sử dụng**, thay `demo01` bằng bí danh thật, chọn các nhóm bạn muốn rồi dán mẫu sau vào Codex.
+
+```text
+$yen-assistant Đây là tài khoản cá nhân trên máy riêng của tôi. Bí danh của tôi là demo01. Hãy kiểm tra Personal Profile và cho tôi xem trước việc dùng mặc định các nhóm văn phong, học thuật, nghiên cứu và giảng dạy trên máy này. Chờ tôi xác nhận trước khi bật.
+```
+
+Đọc danh sách, kiểm tra cả những nhóm cũ bạn muốn giữ. Mỗi lần thay đổi, danh sách mới thay thế toàn bộ lựa chọn trước đó. Chỉ khi đúng ý, trả lời **“Tôi xác nhận bật các nhóm vừa xem trên máy này.”** Nếu chỉ cần dùng một lần, nói rõ “chỉ dùng cho yêu cầu này” và không bật mặc định.
+
+| Nhóm có thể chọn | Khi nào được dùng? |
+|---|---|
+| Văn phong | Khi viết, sửa câu, giữ cách lập luận và phép lặp có dụng ý. |
+| Học thuật | Khi viết, đọc nguồn, nghiên cứu, thiết kế và xử lý số liệu. Các yêu cầu về tính trung thực luôn áp dụng. |
+| Nghiên cứu | Gợi ý hướng, địa bàn hoặc phương pháp còn để ngỏ. Tác giả vẫn quyết định mẫu và thiết kế. |
+| Giảng dạy | Khi lập đề cương, chuẩn bị buổi học, bài đánh giá hoặc bản chiếu. |
+| Chỉ tiêu | Chỉ khi nhờ trợ lý lập kế hoạch năm. Số liệu tự khai cần được đối chiếu trước khi dùng. |
+
+### Đọc kết quả kiểm tra
+
+- **Tương thích 12/12** cho biết các thành phần cá nhân hóa đã khớp. Hai skill kiểm chứng và phản biện phải ở trạng thái `isolated`. Việc dùng hồ sơ khi viết không thay đổi tính độc lập của hai bước này.
+- **Có thể dùng** (`usable`) cho biết mục có cấu trúc mà skill đọc được. **Đã bật** (`automatic`) là phần được dùng mặc định nếu phù hợp với yêu cầu. `off` nghĩa là chưa cấp quyền trên máy này. Kết quả kiểm tra chỉ bao gồm các mục đã chọn.
+- Nếu thiếu mục (`missing`), có thể nhập bổ sung. Nếu mục chưa nhận diện được (`unrecognized`) hoặc tệp lỗi (`invalid`), giữ bản gốc, yêu cầu kiểm tra đúng mục rồi xem lại trước khi sửa. Không ghi đè toàn bộ hồ sơ. Kiểm tra cấu trúc không đánh giá tính đúng đắn của từng sở thích.
+
+### Thử trong cuộc trò chuyện mới
+
+> $yen-teaching Gợi ý một hoạt động 15 phút cho cán bộ quản lý. Cho tôi biết đã áp dụng tùy chọn nào từ hồ sơ.
+
+Khi có quyền còn hiệu lực, có thể gọi thẳng skill và không cần nhắc lại bí danh. Yêu cầu cụ thể của bạn được ưu tiên. Nếu công việc không cần thiết lập nào, trợ lý vẫn làm việc với thông tin hiện có. Phần giải thích cá nhân hóa chỉ xuất hiện trong trao đổi riêng.
+
+- **Bỏ qua một lần** — “Với công việc này, chỉ dùng thông tin tôi gửi trong cuộc trò chuyện.”
+- **Đổi phạm vi** — Dùng lại mẫu ở bước 4 với đầy đủ nhóm muốn giữ.
+- **Tắt trên máy này** — “$yen-assistant Tôi là chủ hồ sơ demo01. Hãy cho tôi xem trước thao tác tắt sử dụng mặc định, giữ nguyên các thiết lập.” Sau khi xem, xác nhận tắt.
+- **Ghi nhớ góp ý** — Khi một sở thích lặp lại trong hai lần sửa độc lập, trợ lý có thể đề nghị một quy ước cụ thể. Bạn duyệt riêng từng quy ước. Các cập nhật thuộc nhóm đang bật có thể dùng trong những lần tiếp theo. Không lưu ngầm lịch sử sửa bài.
+
+**Quyền mặc định chỉ dành cho máy riêng.** Tệp ZIP không mang theo quyền này. Khi chuyển máy, cần bật lại. Chức năng này không nhận diện người đang ngồi trước máy. Nếu cho mượn tài khoản, tắt quyền trước và bắt đầu cuộc trò chuyện mới. Dùng tài khoản hệ điều hành riêng để bảo vệ tệp cá nhân.
 
 ## Nếu gặp lỗi
 
@@ -57,7 +92,7 @@ Trong lần sử dụng tiếp theo, nêu bí danh và phạm vi được phép 
 
 ## Tùy chọn cho người dùng PowerShell
 
-Có thể bỏ qua phần này nếu bạn đã nhập bằng Codex. Ví dụ dưới đây dùng vị trí mặc định của bộ cài Windows 0.11.1. Mở PowerShell ở ngoài thư mục skill. Sửa hai dòng đầu. Nếu đã cài ở nơi khác, đặt `$tool` và `$python` theo đường dẫn thực tế.
+Có thể bỏ qua phần này nếu bạn đã nhập bằng Codex. Ví dụ dưới đây dùng vị trí mặc định của bộ cài Windows 0.12.0. Mở PowerShell ở ngoài thư mục skill. Sửa hai dòng đầu. Nếu đã cài ở nơi khác, đặt `$tool` và `$python` theo đường dẫn thực tế.
 
 ```powershell
 $zip = 'D:\HoSo\Yen-Personal-Profile.zip'
