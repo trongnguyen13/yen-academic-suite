@@ -12,24 +12,17 @@ import survey_quality as quality
 import research,pilot,dossier_class as school
 
 need=core.require
-VERSION="1.0"
-def catalog(project):
-    passages=[("MOC","Điều kiện trả lời","B21 hỏi việc ghi kết quả. B22 hỏi đối chiếu với tiêu chí. Chỉ so trên cặp trả lời rõ."),
-              ("TC","Điều kiện xem lại","B03 ghi nhận việc xác định tiêu chí. Tách nhóm đã ghi và chưa đối chiếu trước khi xem B03.")]
-    return dict(mode="simulation",version="0.5",project=project,catalog="LAB90",
-        scope=dict(id="S90",question="Phân biệt ghi nhận và đối chiếu kết quả như thế nào?",population="giáo viên tiểu học",
-            context="trong tình huống mô phỏng về kế hoạch giáo dục cá nhân",years=[2025,2026],languages=["vi"],
-            topics=[dict(id=k,label=obs) for k,obs,_ in passages]),
-        queries=[dict(id="Q1",groups=[["phiếu minh họa"]])],
-        records=[dict(id="M"+str(i),study="W"+str(i),title="Phiếu minh họa · "+obs,year=2026,language="vi",
-            access="full",decision="include",note="Quy tắc giả lập, không phải tài liệu công bố.",
-            passages=[dict(topic=k,observation=obs,text=text,locator="Mục 1")]) for i,(k,obs,text) in enumerate(passages,1)])
+VERSION="1.1"
+def catalog(project,cfg=None):
+    cat=(cfg or pilot.profile(quality.DN))["catalog"]
+    return dict(cat,project=project)
 
-def reading(cat,project):
-    need(cat["project"]==project and cat["mode"]=="simulation","Khác kho hoặc đề tài.")
+def reading(cat,project,cfg=None):
+    default=catalog(project,cfg)
+    need(cat["project"]==project and cat["mode"]=="simulation" and cat["scope"]==default["scope"],"Khác kho, phạm vi hoặc đề tài.")
     log=research.lib.search(cat)
-    result=research.analyze(dict(mode="simulation",project=project,scope_id="S90",aim="describe",catalog=cat,report=log))
-    need({m["topic"] for m in result["matrix"]}=={"MOC","TC"} and all(m["full"] and not m["version_alerts"] for m in result["matrix"]),
+    result=research.analyze(dict(mode="simulation",project=project,scope_id=cat["scope"]["id"],aim="describe",catalog=cat,report=log))
+    need({m["topic"] for m in result["matrix"]}=={t["id"] for t in cat["scope"]["topics"]} and all(m["full"] and not m["version_alerts"] for m in result["matrix"]),
          "Thiếu tài liệu được đọc đầy đủ cho hai chủ đề hoặc có xung đột phiên bản.")
     return log,result
 
@@ -40,7 +33,7 @@ def load(path):
     p=Path(path).absolute()
     m=read_json(p)
     sig=m.pop("signature")
-    need(sa.digest(m)==sig and m["version"]==VERSION and m["mode"]=="simulation","Hồ sơ sai phiên bản hoặc thay đổi.")
+    need(sa.digest(m)==sig and m["version"] in ("1.0",VERSION) and m["mode"]=="simulation","Hồ sơ sai phiên bản hoặc thay đổi.")
     need(set(m["products"])==set(core.RELEASE["skills"]),"Thiếu sản phẩm.")
     for f,expected in m["files"].items():
         need(re.fullmatch(r"[a-zA-Z0-9_-]+(?:/[a-zA-Z0-9_-]+)?\.[a-z]+",f)
@@ -48,7 +41,7 @@ def load(path):
     m["signature"]=sig
     return m
 
-def dependencies(r,reading_hash):
+def dependencies(r,reading_hash,cfg,facts,bindings,exam):
     nodes={}
     def add(k,owner,parents,val):
         need(k not in nodes and all(p in nodes for p in parents),"Liên kết thiếu hoặc trùng.")
@@ -56,22 +49,27 @@ def dependencies(r,reading_hash):
     add("SCOPE","assistant",[],r["plan_hash"])
     add("CATALOG","literature",["SCOPE"],reading_hash)
     add("QUESTION","research",["CATALOG"],r["plan"]["question"])
-    add("DESIGN","methodology",["QUESTION"],r["collection"])
+    add("DESIGN","methodology",["QUESTION"],r.get("collection",r["plan"]["period"]))
     add("INPUT","statistics",["DESIGN"],r["data_hash"])
     add("WARN","methodology",["INPUT"],sa.digest(r["warnings"]))
-    fields=set("GV."+k for k in school.FIELDS.split())
+    fields={k for items in bindings.values() for k in items}
+    for text in cfg["summary"]:fields.update(school.TOKEN.findall(text))
     for spec in r["article"]["entries"].values():fields.update(spec["facts"])
     for f in sorted(fields):
         group,key,metric=(f.split(".")+[""])[:3]
-        cols={"GH21":["B21","B22"]+(["B03"] if metric.startswith("B03_") else []),"GH03":["B03","B04"],"GH05":["B05","B10"],
-              "A7":["A7_n","A7_x","A6"],"A6":["A6","A4"] if metric.startswith("role_") else ["A6"],
-              "B18":["B18","A6"] if metric=="A6_H" else ["B18"],"N":["ID"]}.get(key,[key])
+        cols=list(r["plan"]["pairs"].get(key,[]))
+        for prefix,columns in cfg["columns"].items():
+            if (key+"."+metric).startswith(prefix if "." in prefix else prefix+"."):cols.extend(columns)
+        if key in cfg["multiple"]:cols.extend(cfg["multiple"][key]["columns"])
+        if not cols:cols.append(r["plan"]["id"] if key=="N" else key)
+        for k in list(cols):
+            cols.extend(r["plan"]["variables"].get(k,{}).get("when",{}))
         parents=[]
         for col in cols:
             src="COL."+group+"."+col
             if src not in nodes:add(src,"statistics",["DESIGN"],group+" · "+col)
             parents.append(src)
-        add(f,"statistics",parents,r["facts"][f])
+        add(f,"statistics",parents,facts[f])
     claims=[]
     for name,spec in r["article"]["entries"].items():
         key="LINE_"+name
@@ -80,11 +78,12 @@ def dependencies(r,reading_hash):
     add("DRAFT","writing",claims+["WARN","INPUT"],r["article"]["sha256"])
     add("READ","reviewer",["DRAFT"],"pending")
     add("COURSE","curriculum",["DESIGN"],"45 min")
-    for n in range(1,6):
-        keys=["GV."+k for k in school.LINKS.get(n,[])]
-        add("A"+str(n),"teaching",["COURSE",*keys],n)
-        add("SLIDE"+str(n),"slides",["A"+str(n)],n)
-        if n in (2,3,5):add("Q"+str({2:1,3:2,5:3}[n]),"assessment",["A"+str(n)],n)
+    for a in cfg["classroom"]["teaching"]["activities"]:
+        key=a["id"]
+        add(key,"teaching",["COURSE",*bindings[key]],key)
+        add("SLIDE"+key[1:],"slides",[key],key)
+    for q in exam["questions"]:
+        add(q["id"],"assessment",[q["activity"],*bindings[q["id"]]],q["id"])
     return nodes
 
 def delta(nodes,prev):
@@ -100,25 +99,28 @@ def delta(nodes,prev):
 def make(a):
     plan=sa.design.load(a.plan)
     project=plan["project"]
-    need(plan["mode"]=="simulation" and plan["instrument"]==quality.DN and plan["product"]=="article",
-         "Hồ sơ thử chỉ nhận bài báo mô phỏng DN-GDCN 2.0.")
+    cfg=sa.profile(plan)
+    need(plan["mode"]=="simulation" and cfg and plan["product"]=="article" and
+         all(plan[k]==v for k,v in cfg["structure"].items()),"Cần cấu hình bài báo mô phỏng đúng công cụ và phạm vi.")
     prev=load(a.previous) if a.previous else None
     if prev:need((prev["project"],prev["plan_hash"])==(project,sa.digest(plan)),"Sai đề tài hoặc thiết kế.")
-    cat=read_json(a.catalog) if a.catalog else catalog(project)
-    log,res=reading(cat,project)
+    cat=read_json(a.catalog) if a.catalog else catalog(project,cfg)
+    log,res=reading(cat,project,cfg)
     files={}
     for pair in a.csv:
         g,sep,path=pair.partition("=")
         need(sep and g not in files,"CSV cần GROUP=PATH, không trùng nhóm.")
         files[g]=Path(path)
     checks=read_json(a.checks)
-    r=sa.analyze(plan,a.xlsx,files,a.article,a.checks,Path(a.previous).parent/"survey/report.json" if prev else None,roles=a.roles)
+    r=sa.analyze(plan,a.xlsx,files,a.article,a.checks,Path(a.previous).parent/"survey/report.json" if prev else None,roles=a.roles,data_json=a.data_json)
     need(not r["errors"],"Dừng trước bàn giao. Rà phiếu bằng pipeline · "+", ".join(sorted(set(i["reason"] for i in r["errors"]))))
     need(sa.digest(checks)==r["article"]["checks_hash"],"Bảng liên kết đã đổi.")
-    nodes=dependencies(r,sa.digest(cat))
+    facts=school.prepare(cfg,r)
+    lesson,course,teaching,exam,slides,bindings=school.build(project,"BR91",cfg,facts)
+    nodes=dependencies(r,sa.digest(cat),cfg,facts,bindings,exam)
     diff=delta(nodes,prev)
-    vals={k:r["facts"]["GV."+k] for k in school.FIELDS.split()}
-    lesson,course,teaching,exam,slides=school.build(project,"BR90",vals)
+    pilot_sheet=pilot.checklist(project,plan["instrument"].replace(" ","-"))
+    if prev:need(prev.get("profile_hash")==sa.digest(cfg),"Cấu hình đã đổi. Lập mốc mới.")
     oldrev=prev["revision"] if prev else 0
     rev=oldrev+1
     header=f"{project} · bản {rev} · MÔ PHỎNG"
@@ -143,16 +145,15 @@ def make(a):
     product("literature","Bảng đọc có vị trí",["Toàn bộ tư liệu dưới đây là phiếu quy tắc giả lập, không dùng làm trích dẫn khoa học."]+
         [x["title"]+" · "+p["locator"]+" · "+p["text"] for x in cat["records"] if x["decision"]=="include" and x["id"] in {i for q in log["log"] for i in q["matches"]} for p in x["passages"]])
     save("research.json",res)
-    product("research","Câu hỏi và giới hạn",["Trong số phiếu giáo viên xác nhận đã ghi kết quả, có bao nhiêu phiếu cho biết đã đối chiếu với tiêu chí?",
+    product("research","Câu hỏi và giới hạn",[cfg["focus"],
         "Căn cứ minh họa chỉ định hướng cách đọc phiếu. Chưa chứng minh khoảng trống nghiên cứu."]+[m["label"]+" · "+m["limit"] for m in res["matrix"]])
-    save("pilot.json",pilot.checklist(project,"DN-GDCN-2.0"))
-    product("methodology","Phạm vi và kiểm tra công cụ",[plan["period"],"Đơn vị là phiếu, hai vai trò không ghép cặp.",
-        "B21 và B22 cùng rõ mới vào bảng chéo. Đọc B03 trong nhóm B21 đã ghi, B22 chưa đối chiếu.",
-        "Còn 15 mục thử công cụ cần minh chứng. Không coi dữ liệu giả lập là đánh giá độ tin cậy."]+
+    save("pilot.json",pilot_sheet)
+    product("methodology","Phạm vi và kiểm tra công cụ",[plan["period"],*cfg["method"],
+        f"Còn {len(pilot_sheet['items'])} mục thử công cụ cần minh chứng. Không coi dữ liệu giả lập là đánh giá độ tin cậy."]+
         [str(n)+" cảnh báo · "+quality.NOTES[k] for k,n in Counter(w["reason"] for w in r["warnings"]).items()])
-    product("statistics","Bảng phân tích theo nhóm",[
-        f"{g} · {v['size']} phiếu, A7 có {v['A7']['responses']} cặp đủ, trung vị {r['facts'][g+'.A7.median_pct']}, tỷ lệ theo lượt {r['facts'][g+'.A7.pooled']}."
-        for g,v in r["results"].items()]+[f"GV · Cả hai việc {vals['GH21.cell_Đ_Đ']}/{vals['GH21.n']}. Đã đối chiếu trong nhóm đã ghi có đủ cặp {vals['GH21.cell_Đ_Đ']}/{vals['GH21.row_Đ']}."],"survey/index.html")
+    product("statistics","Bảng phân tích theo nhóm",["Đã đọc · "+", ".join(r["formats"])]+[
+        f"{g} · {v['size']} phiếu"+(f", A7 có {v['A7']['responses']} cặp đủ, trung vị {facts[g+'.A7.median_pct']}, tỷ lệ theo lượt {facts[g+'.A7.pooled']}." if "A7" in v else ".")
+        for g,v in r["results"].items()]+[school.render(t,facts) for t in cfg["summary"]],"survey/index.html")
     product("writing","Phiếu giao viết và bản đối chiếu",["Giữ đúng đơn vị, thời điểm, giới hạn mô phỏng và cảnh báo. Chờ xác nhận trước khi sửa văn bản.",
         "Các dòng lệch · "+(", ".join(mismatches) or "Không có trong phạm vi đã khai.")],"survey/writer.md")
     product("verifier","Đối chiếu từng nhận định",[f"{len(checks['lines'])} dòng có mã. Phần còn lại cần người kiểm chứng.",
@@ -175,14 +176,26 @@ def make(a):
     data=dict(version=VERSION,mode="simulation",project=project,revision=rev,previous=prev["signature"] if prev else None,
               plan_hash=r["plan_hash"],nodes=nodes,products=products,delta=diff,unlinked=r["article"]["unlinked"],
               mismatch=mismatches,warnings=len(r["warnings"]),can_grade=False,can_publish=False,can_collect=False,can_save_final=False,valid_reviews=0)
+    data.update(title=cfg["title"],profile_hash=sa.digest(cfg),bindings=bindings,focus=bindings["A4"][1])
+    source_article=io.read_file(a.article)
+    need(io.sha(source_article)==r["article"]["sha256"],"Bản thảo thay đổi khi tạo hồ sơ.")
+    data["line_hashes"]=[io.sha(x.encode()) for x in source_article.decode("utf-8-sig").splitlines()]
+    content={**school.sections(slides),**{q["id"]:q for q in exam["questions"]},
+        **{a["id"]:[a,m] for a,m in zip(teaching["activities"],teaching["materials"])},
+        **{k:v["lines"] for k,v in products.items()},
+        **{"LINE_"+k:dict(text=data["line_hashes"][v["line"]-1] if v["line"]<=len(data["line_hashes"]) else None,expected=[facts[x] for x in v["facts"]],matched=v["matched"],line=v["line"]) for k,v in r["article"]["entries"].items()}}
+    save("content.json",content)
+    diff["actual"]=school.compare(read_json(Path(a.previous).parent/"content.json"),content) if prev else []
     write("index.html",page(data,a.annotate))
     data["files"]={f.relative_to(root).as_posix():io.sha(f.read_bytes()) for f in root.rglob("*") if f.is_file()}
+    data["changed_files"]=school.compare(prev["files"],data["files"]) if prev else []
     data["signature"]=sa.digest(data)
     save("dossier.json",data)
     return dict(project=project,mode="simulation",revision=rev,skills=len(products),impact=diff["impact"],
         mismatch=mismatches,can_publish=False,report=str(root/"index.html"))
 
 def configure(p):
+    p.add_argument("--json",dest="data_json",type=Path)
     p.add_argument("--plan",type=Path)
     p.add_argument("--xlsx",type=Path)
     p.add_argument("--csv",action="append",default=[])
@@ -209,19 +222,20 @@ def page(data,annotated):
 *{box-sizing:border-box}body{margin:0;background:#f4f4ef;color:#193e43;font:16px/1.6 'Segoe UI',sans-serif}main,header>div{max-width:1080px;padding:22px;margin:auto}header{background:#113f42;border-bottom:5px solid #dbad69;color:white}header small{color:#ffdb99}h1,h2{font:600 31px/1.3 Georgia,serif;margin:10px 0}h2{font-size:25px}section,details{background:white;border:1px solid #dbe2dc;margin:14px 0;padding:18px;border-radius:12px;overflow-wrap:anywhere}summary{cursor:pointer;font-weight:600}p{margin:9px 0}b,a{color:#01665c}a{font-weight:600;text-underline-offset:3px}summary b{display:inline-block;min-width:165px}small{letter-spacing:.07em;font-weight:600}.warn{background:#fff3dc;border-left:4px solid #ba7723;padding:14px}select{max-width:100%;font:inherit;padding:6px}li{margin-bottom:6px}
 @media(max-width:600px){main{padding:10px}summary b{display:block}section,details{padding:12px}h1{font-size:26px}}
 </style><header><div><small>YEN ACADEMIC SUITE · MÔ PHỎNG · NỘI BỘ</small>"""
-    out=[top,"<h1>Ghi nhận và đối chiếu kết quả thực hiện mục tiêu cá nhân</h1><p>"+header+" · 12 skill · 3 nhóm công việc</p></div></header><main>",
+    out=[top,"<h1>"+e(data["title"])+"</h1><p>"+header+" · 12 skill · 3 nhóm công việc</p></div></header><main>",
         '<section><h2>Những điểm cần xử lý</h2><p class="warn">'+str(data["warnings"])+' cảnh báo. '+str(len(data["mismatch"]))+' dòng chưa khớp trong các số đã liên kết. Chưa phản biện độc lập. Bản mô phỏng chưa được duyệt để sử dụng thực địa.</p>',
         '<p><a href="survey/index.html">Bảng phân tích</a> · <a href="alignment.json">Ma trận hoạt động</a> · <a href="pilot.json">Hồ sơ thử phiếu</a> · <a href="dossier.json">Dữ liệu truy vết</a></p>']
     if annotated:out.append('<a href="survey/article.html">Bản thảo và đối chiếu từng dòng</a>')
     out.append('</section><section><h2>So với bản trước</h2>')
     if not data["previous"]:out.append("<p>Bản đầu tiên của hồ sơ.</p>")
     else:
+        out.append("<p><b>Nội dung thay đổi</b> · "+e(" · ".join(change["actual"]) or "Không có")+"</p>")
         out.append("<p>Cần rà · "+e(" · ".join(changed) or "Không có thay đổi")+"</p><ul>")
         for k,v in change["changes"].items():
             if "." in k:out.append("<li><b>"+e(k)+"</b> · "+e(v["before"])+" → "+e(v["after"])+"</li>")
         out.append("</ul><p>Bản mới được tính lại riêng. Các dòng có số chưa gắn mã cần đọc lại dù bảng tổng giữ nguyên.</p>")
     out.append('</section><section><h2>Truy ngược và xem ảnh hưởng</h2><select id="which" aria-label="Chọn mục truy vết">')
-    keys=sorted(data["nodes"],key=lambda k:(k!="GV.GH21.B03_C",k))
+    keys=sorted(data["nodes"],key=lambda k:(k!=data["focus"],k))
     for k in keys:out.append('<option>'+e(k)+'</option>')
     out.append('</select><div id="links"></div></section><h2>12 sản phẩm theo vai trò</h2>')
     for i,(name,item) in enumerate(p.items()):
@@ -239,3 +253,31 @@ sel.onchange=()=>{let k=sel.value;box.replaceChildren();for(let text of [graph[k
 let p=document.createElement("p");p.textContent=text;box.appendChild(p)}};sel.onchange()
 </script></html>""")
     return "".join(out)
+
+def audit_options(p):
+    p.add_argument("file",type=Path)
+    for k in ("rubric","slides","student","article"):p.add_argument("--"+k,type=Path)
+
+def audit(a):
+    m=load(a.file)
+    root=a.file.parent
+    ref={}
+    candidate={}
+    for name,file in (("rubric","rubric.json"),("slides","slides.html"),("student","student.md")):
+        path=getattr(a,name)
+        if not path:continue
+        def read(f):
+            return read_json(f) if name=="rubric" else io.read_file(f).decode("utf-8-sig").replace("\r\n","\n")
+        ref[name]=read(root/file)
+        candidate[name]=read(path)
+    need(candidate or a.article,"Chọn tệp ngoài hồ sơ để đối chiếu.")
+    errors=school.inspect(ref,candidate)
+    if a.article:
+        raw=io.read_file(a.article)
+        if io.sha(raw)!=m["nodes"]["DRAFT"]["value"]:
+            before=m.get("line_hashes",[])
+            after=[io.sha(x.encode()) for x in raw.decode("utf-8-sig").splitlines()]
+            errors.extend(["L"+str(i+1) for i in range(max(len(before),len(after))) if before[i:i+1]!=after[i:i+1]] or ["DRAFT"])
+    return dict(project=m["project"],checked=list(candidate)+(["article"] if a.article else []),
+        changed=errors,mismatch=m["mismatch"],manual=m["unlinked"],can_publish=False,
+        stage="revise" if errors or m["mismatch"] else "manual_review")

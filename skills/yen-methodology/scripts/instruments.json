@@ -1,0 +1,1998 @@
+{
+  "DN-GDCN 2.0": {
+    "instrument": "DN-GDCN 2.0",
+    "structure": {
+      "groups": {
+        "GV": "GV",
+        "QL": "QL"
+      },
+      "variables": {
+        "A0": {
+          "label": "Tham gia",
+          "domain": "Điều kiện",
+          "kind": "filter",
+          "valid": [
+            "1"
+          ],
+          "positive": [
+            "1"
+          ],
+          "exclude": [],
+          "when": {}
+        },
+        "A1": {
+          "label": "Đúng đối tượng",
+          "domain": "Điều kiện",
+          "kind": "filter",
+          "valid": [
+            "1"
+          ],
+          "positive": [
+            "1"
+          ],
+          "exclude": [],
+          "when": {}
+        },
+        "A2": {
+          "label": "Đã có kế hoạch",
+          "domain": "Phạm vi",
+          "kind": "nominal",
+          "valid": [
+            "1",
+            "0",
+            "8"
+          ],
+          "positive": [
+            "1"
+          ],
+          "exclude": [],
+          "when": {}
+        },
+        "A3": {
+          "label": "Tiếp cận toàn bộ kế hoạch",
+          "domain": "Phạm vi",
+          "kind": "nominal",
+          "valid": [
+            "1",
+            "2",
+            "3",
+            "8"
+          ],
+          "positive": [
+            "1"
+          ],
+          "exclude": [],
+          "when": {
+            "A2": [
+              "1"
+            ]
+          }
+        },
+        "A4": {
+          "label": "Vai trò hoặc nguồn nhận xét",
+          "domain": "Phạm vi",
+          "kind": "filter",
+          "valid": [
+            "1",
+            "2",
+            "3",
+            "8"
+          ],
+          "positive": [
+            "1"
+          ],
+          "exclude": [],
+          "when": {
+            "A2": [
+              "1"
+            ]
+          }
+        },
+        "A5": {
+          "label": "Xác định được mục tiêu",
+          "domain": "Phạm vi",
+          "kind": "nominal",
+          "valid": [
+            "1",
+            "0",
+            "8"
+          ],
+          "positive": [
+            "1"
+          ],
+          "exclude": [],
+          "when": {
+            "A2": [
+              "1"
+            ]
+          }
+        },
+        "A6": {
+          "label": "Đã hoàn thành tất cả hoạt động đến hạn",
+          "domain": "Phạm vi",
+          "kind": "nominal",
+          "valid": [
+            "0",
+            "1",
+            "2"
+          ],
+          "positive": [
+            "2"
+          ],
+          "exclude": [
+            "H",
+            "K",
+            "8"
+          ],
+          "when": {
+            "A5": [
+              "1"
+            ]
+          }
+        },
+        "B01": {
+          "label": "Mức ban đầu",
+          "domain": "Mục tiêu",
+          "kind": "binary",
+          "valid": [
+            "Đ",
+            "C"
+          ],
+          "positive": [
+            "Đ"
+          ],
+          "exclude": [
+            "H",
+            "K",
+            "?"
+          ],
+          "when": {
+            "A5": [
+              "1"
+            ]
+          }
+        },
+        "B02": {
+          "label": "Nhu cầu trợ giúp",
+          "domain": "Mục tiêu",
+          "kind": "binary",
+          "valid": [
+            "Đ",
+            "C"
+          ],
+          "positive": [
+            "Đ"
+          ],
+          "exclude": [
+            "H",
+            "K",
+            "?"
+          ],
+          "when": {
+            "A5": [
+              "1"
+            ]
+          }
+        },
+        "B03": {
+          "label": "Tiêu chí đạt",
+          "domain": "Mục tiêu",
+          "kind": "binary",
+          "valid": [
+            "Đ",
+            "C"
+          ],
+          "positive": [
+            "Đ"
+          ],
+          "exclude": [
+            "H",
+            "K",
+            "?"
+          ],
+          "when": {
+            "A5": [
+              "1"
+            ]
+          }
+        },
+        "B04": {
+          "label": "Mốc rà soát",
+          "domain": "Mục tiêu",
+          "kind": "binary",
+          "valid": [
+            "Đ",
+            "C"
+          ],
+          "positive": [
+            "Đ"
+          ],
+          "exclude": [
+            "H",
+            "K",
+            "?"
+          ],
+          "when": {
+            "A5": [
+              "1"
+            ]
+          }
+        },
+        "B05": {
+          "label": "Giao nhiệm vụ",
+          "domain": "Tổ chức hoạt động",
+          "kind": "ordinal",
+          "valid": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "positive": [
+            "4",
+            "5"
+          ],
+          "exclude": [
+            "Đ",
+            "C",
+            "H",
+            "K",
+            "?"
+          ],
+          "when": {
+            "A5": [
+              "1"
+            ]
+          }
+        },
+        "B06": {
+          "label": "Hướng dẫn từng bước",
+          "domain": "Tổ chức hoạt động",
+          "kind": "ordinal",
+          "valid": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "positive": [
+            "4",
+            "5"
+          ],
+          "exclude": [
+            "Đ",
+            "C",
+            "H",
+            "K",
+            "?"
+          ],
+          "when": {
+            "A5": [
+              "1"
+            ]
+          }
+        },
+        "B07": {
+          "label": "Tham gia hoạt động chung",
+          "domain": "Tổ chức hoạt động",
+          "kind": "ordinal",
+          "valid": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "positive": [
+            "4",
+            "5"
+          ],
+          "exclude": [
+            "Đ",
+            "C",
+            "H",
+            "K",
+            "?"
+          ],
+          "when": {
+            "A5": [
+              "1"
+            ]
+          }
+        },
+        "B08": {
+          "label": "Điều chỉnh yêu cầu",
+          "domain": "Tổ chức hoạt động",
+          "kind": "ordinal",
+          "valid": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "positive": [
+            "4",
+            "5"
+          ],
+          "exclude": [
+            "Đ",
+            "C",
+            "H",
+            "K",
+            "?"
+          ],
+          "when": {
+            "A5": [
+              "1"
+            ]
+          }
+        },
+        "B09": {
+          "label": "Luyện tập",
+          "domain": "Tổ chức hoạt động",
+          "kind": "ordinal",
+          "valid": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "positive": [
+            "4",
+            "5"
+          ],
+          "exclude": [
+            "Đ",
+            "C",
+            "H",
+            "K",
+            "?"
+          ],
+          "when": {
+            "A5": [
+              "1"
+            ]
+          }
+        },
+        "B10": {
+          "label": "Dùng học liệu",
+          "domain": "Biện pháp hỗ trợ",
+          "kind": "ordinal",
+          "valid": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "positive": [
+            "4",
+            "5"
+          ],
+          "exclude": [
+            "Đ",
+            "C",
+            "H",
+            "K",
+            "?"
+          ],
+          "when": {
+            "A5": [
+              "1"
+            ]
+          }
+        },
+        "B11": {
+          "label": "Gợi ý bắt đầu",
+          "domain": "Biện pháp hỗ trợ",
+          "kind": "ordinal",
+          "valid": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "positive": [
+            "4",
+            "5"
+          ],
+          "exclude": [
+            "Đ",
+            "C",
+            "H",
+            "K",
+            "?"
+          ],
+          "when": {
+            "A5": [
+              "1"
+            ]
+          }
+        },
+        "B12": {
+          "label": "Chờ học sinh trả lời",
+          "domain": "Biện pháp hỗ trợ",
+          "kind": "ordinal",
+          "valid": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "positive": [
+            "4",
+            "5"
+          ],
+          "exclude": [
+            "Đ",
+            "C",
+            "H",
+            "K",
+            "?"
+          ],
+          "when": {
+            "A5": [
+              "1"
+            ]
+          }
+        },
+        "B13": {
+          "label": "Hỗ trợ trực quan",
+          "domain": "Biện pháp hỗ trợ",
+          "kind": "ordinal",
+          "valid": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "positive": [
+            "4",
+            "5"
+          ],
+          "exclude": [
+            "Đ",
+            "C",
+            "H",
+            "K",
+            "?"
+          ],
+          "when": {
+            "A5": [
+              "1"
+            ]
+          }
+        },
+        "B14": {
+          "label": "Phản hồi sau từng bước",
+          "domain": "Biện pháp hỗ trợ",
+          "kind": "ordinal",
+          "valid": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "positive": [
+            "4",
+            "5"
+          ],
+          "exclude": [
+            "Đ",
+            "C",
+            "H",
+            "K",
+            "?"
+          ],
+          "when": {
+            "A5": [
+              "1"
+            ]
+          }
+        },
+        "B15": {
+          "label": "Ý kiến gia đình",
+          "domain": "Phối hợp",
+          "kind": "binary",
+          "valid": [
+            "Đ",
+            "C"
+          ],
+          "positive": [
+            "Đ"
+          ],
+          "exclude": [
+            "H",
+            "K",
+            "?"
+          ],
+          "when": {
+            "A5": [
+              "1"
+            ]
+          }
+        },
+        "B16": {
+          "label": "Hỗ trợ tại nhà",
+          "domain": "Phối hợp",
+          "kind": "binary",
+          "valid": [
+            "Đ",
+            "C"
+          ],
+          "positive": [
+            "Đ"
+          ],
+          "exclude": [
+            "H",
+            "K",
+            "?"
+          ],
+          "when": {
+            "A5": [
+              "1"
+            ]
+          }
+        },
+        "B17": {
+          "label": "Phối hợp đồng nghiệp",
+          "domain": "Phối hợp",
+          "kind": "binary",
+          "valid": [
+            "Đ",
+            "C"
+          ],
+          "positive": [
+            "Đ"
+          ],
+          "exclude": [
+            "H",
+            "K",
+            "?"
+          ],
+          "when": {
+            "A5": [
+              "1"
+            ]
+          }
+        },
+        "B18": {
+          "label": "Phối hợp nhân viên hỗ trợ",
+          "domain": "Phối hợp",
+          "kind": "nominal",
+          "valid": [
+            "1",
+            "0",
+            "2"
+          ],
+          "positive": [
+            "1"
+          ],
+          "exclude": [
+            "H",
+            "K",
+            "8"
+          ],
+          "when": {
+            "A5": [
+              "1"
+            ]
+          }
+        },
+        "B19": {
+          "label": "Thông tin kết quả",
+          "domain": "Phối hợp",
+          "kind": "binary",
+          "valid": [
+            "Đ",
+            "C"
+          ],
+          "positive": [
+            "Đ"
+          ],
+          "exclude": [
+            "H",
+            "K",
+            "?"
+          ],
+          "when": {
+            "A5": [
+              "1"
+            ]
+          }
+        },
+        "B20": {
+          "label": "Ghi mức trợ giúp",
+          "domain": "Theo dõi và điều chỉnh",
+          "kind": "ordinal",
+          "valid": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "positive": [
+            "4",
+            "5"
+          ],
+          "exclude": [
+            "Đ",
+            "C",
+            "H",
+            "K",
+            "?"
+          ],
+          "when": {
+            "A5": [
+              "1"
+            ]
+          }
+        },
+        "B21": {
+          "label": "Ghi kết quả",
+          "domain": "Theo dõi và điều chỉnh",
+          "kind": "binary",
+          "valid": [
+            "Đ",
+            "C"
+          ],
+          "positive": [
+            "Đ"
+          ],
+          "exclude": [
+            "H",
+            "K",
+            "?"
+          ],
+          "when": {
+            "A5": [
+              "1"
+            ]
+          }
+        },
+        "B22": {
+          "label": "Đối chiếu tiêu chí",
+          "domain": "Theo dõi và điều chỉnh",
+          "kind": "binary",
+          "valid": [
+            "Đ",
+            "C"
+          ],
+          "positive": [
+            "Đ"
+          ],
+          "exclude": [
+            "H",
+            "K",
+            "?"
+          ],
+          "when": {
+            "A5": [
+              "1"
+            ]
+          }
+        },
+        "B23": {
+          "label": "Cần thay đổi",
+          "domain": "Theo dõi và điều chỉnh",
+          "kind": "binary",
+          "valid": [
+            "1",
+            "0"
+          ],
+          "positive": [
+            "1"
+          ],
+          "exclude": [
+            "8"
+          ],
+          "when": {
+            "A5": [
+              "1"
+            ],
+            "B22": [
+              "Đ"
+            ]
+          }
+        },
+        "B24": {
+          "label": "Áp dụng thay đổi",
+          "domain": "Theo dõi và điều chỉnh",
+          "kind": "binary",
+          "valid": [
+            "1",
+            "0"
+          ],
+          "positive": [
+            "1"
+          ],
+          "exclude": [
+            "8",
+            "H"
+          ],
+          "when": {
+            "A5": [
+              "1"
+            ],
+            "B23": [
+              "1"
+            ]
+          }
+        },
+        "B25": {
+          "label": "Kiểm tra lại",
+          "domain": "Theo dõi và điều chỉnh",
+          "kind": "binary",
+          "valid": [
+            "1",
+            "0"
+          ],
+          "positive": [
+            "1"
+          ],
+          "exclude": [
+            "8",
+            "H"
+          ],
+          "when": {
+            "A5": [
+              "1"
+            ],
+            "B24": [
+              "1"
+            ]
+          }
+        },
+        "C1": {
+          "label": "Thông báo phần việc",
+          "domain": "Điều kiện nhà trường",
+          "kind": "binary",
+          "valid": [
+            "Đ",
+            "C"
+          ],
+          "positive": [
+            "Đ"
+          ],
+          "exclude": [
+            "H",
+            "K",
+            "?"
+          ],
+          "when": {}
+        },
+        "C2": {
+          "label": "Hướng dẫn thực hiện",
+          "domain": "Điều kiện nhà trường",
+          "kind": "binary",
+          "valid": [
+            "Đ",
+            "C"
+          ],
+          "positive": [
+            "Đ"
+          ],
+          "exclude": [
+            "H",
+            "K",
+            "?"
+          ],
+          "when": {}
+        },
+        "C3": {
+          "label": "Thời gian trao đổi",
+          "domain": "Điều kiện nhà trường",
+          "kind": "binary",
+          "valid": [
+            "Đ",
+            "C"
+          ],
+          "positive": [
+            "Đ"
+          ],
+          "exclude": [
+            "H",
+            "K",
+            "?"
+          ],
+          "when": {}
+        },
+        "C4": {
+          "label": "Giao nhận học liệu",
+          "domain": "Điều kiện nhà trường",
+          "kind": "binary",
+          "valid": [
+            "Đ",
+            "C"
+          ],
+          "positive": [
+            "Đ"
+          ],
+          "exclude": [
+            "H",
+            "K",
+            "?"
+          ],
+          "when": {}
+        },
+        "C5": {
+          "label": "Góp ý kết quả",
+          "domain": "Điều kiện nhà trường",
+          "kind": "binary",
+          "valid": [
+            "Đ",
+            "C"
+          ],
+          "positive": [
+            "Đ"
+          ],
+          "exclude": [
+            "H",
+            "K",
+            "?"
+          ],
+          "when": {}
+        },
+        "C6": {
+          "label": "Theo dõi sau góp ý",
+          "domain": "Điều kiện nhà trường",
+          "kind": "binary",
+          "valid": [
+            "Đ",
+            "C"
+          ],
+          "positive": [
+            "Đ"
+          ],
+          "exclude": [
+            "H",
+            "K",
+            "?"
+          ],
+          "when": {}
+        },
+        "D1_01": {
+          "label": "Lựa chọn 1",
+          "domain": "Khó khăn theo vai trò",
+          "kind": "binary",
+          "valid": [
+            "1",
+            "0"
+          ],
+          "positive": [
+            "1"
+          ],
+          "exclude": [],
+          "when": {}
+        },
+        "D1_02": {
+          "label": "Lựa chọn 2",
+          "domain": "Khó khăn theo vai trò",
+          "kind": "binary",
+          "valid": [
+            "1",
+            "0"
+          ],
+          "positive": [
+            "1"
+          ],
+          "exclude": [],
+          "when": {}
+        },
+        "D1_03": {
+          "label": "Lựa chọn 3",
+          "domain": "Khó khăn theo vai trò",
+          "kind": "binary",
+          "valid": [
+            "1",
+            "0"
+          ],
+          "positive": [
+            "1"
+          ],
+          "exclude": [],
+          "when": {}
+        },
+        "D1_04": {
+          "label": "Lựa chọn 4",
+          "domain": "Khó khăn theo vai trò",
+          "kind": "binary",
+          "valid": [
+            "1",
+            "0"
+          ],
+          "positive": [
+            "1"
+          ],
+          "exclude": [],
+          "when": {}
+        },
+        "D1_05": {
+          "label": "Lựa chọn 5",
+          "domain": "Khó khăn theo vai trò",
+          "kind": "binary",
+          "valid": [
+            "1",
+            "0"
+          ],
+          "positive": [
+            "1"
+          ],
+          "exclude": [],
+          "when": {}
+        },
+        "D1_06": {
+          "label": "Lựa chọn 6",
+          "domain": "Khó khăn theo vai trò",
+          "kind": "binary",
+          "valid": [
+            "1",
+            "0"
+          ],
+          "positive": [
+            "1"
+          ],
+          "exclude": [],
+          "when": {}
+        },
+        "D1_07": {
+          "label": "Lựa chọn 7",
+          "domain": "Khó khăn theo vai trò",
+          "kind": "binary",
+          "valid": [
+            "1",
+            "0"
+          ],
+          "positive": [
+            "1"
+          ],
+          "exclude": [],
+          "when": {}
+        },
+        "D1_08": {
+          "label": "Lựa chọn 8",
+          "domain": "Khó khăn theo vai trò",
+          "kind": "binary",
+          "valid": [
+            "1",
+            "0"
+          ],
+          "positive": [
+            "1"
+          ],
+          "exclude": [],
+          "when": {}
+        },
+        "D1_09": {
+          "label": "Lựa chọn 9",
+          "domain": "Khó khăn theo vai trò",
+          "kind": "binary",
+          "valid": [
+            "1",
+            "0"
+          ],
+          "positive": [
+            "1"
+          ],
+          "exclude": [],
+          "when": {}
+        },
+        "D1_10": {
+          "label": "Lựa chọn 10",
+          "domain": "Khó khăn theo vai trò",
+          "kind": "binary",
+          "valid": [
+            "1",
+            "0"
+          ],
+          "positive": [
+            "1"
+          ],
+          "exclude": [],
+          "when": {}
+        },
+        "D1_11": {
+          "label": "Lựa chọn 11",
+          "domain": "Khó khăn theo vai trò",
+          "kind": "binary",
+          "valid": [
+            "1",
+            "0"
+          ],
+          "positive": [
+            "1"
+          ],
+          "exclude": [],
+          "when": {}
+        }
+      },
+      "pairs": {
+        "GH21": [
+          "B21",
+          "B22"
+        ]
+      },
+      "skip": "X",
+      "ignored": [
+        "HocKy",
+        "NamHoc",
+        "NgayDau",
+        "NgayKS",
+        "A7_n",
+        "A7_x",
+        "D1_khac",
+        "D2",
+        "A7_x/n"
+      ],
+      "id": "ID",
+      "period": "Từ đầu học kỳ đến ngày khảo sát",
+      "unit": "Phiếu, tách riêng từng vai trò",
+      "question": "Việc thực hiện kế hoạch giáo dục cá nhân được ghi nhận thế nào trên phiếu từng nhóm?",
+      "design": "cross_sectional",
+      "objective": "describe"
+    },
+    "catalog": {
+      "mode": "simulation",
+      "version": "0.5",
+      "catalog": "LAB90",
+      "scope": {
+        "id": "S90",
+        "question": "Phân biệt ghi nhận và đối chiếu kết quả như thế nào?",
+        "population": "giáo viên tiểu học",
+        "context": "trong tình huống mô phỏng về kế hoạch giáo dục cá nhân",
+        "years": [
+          2025,
+          2026
+        ],
+        "languages": [
+          "vi"
+        ],
+        "topics": [
+          {
+            "id": "MOC",
+            "label": "Điều kiện trả lời"
+          },
+          {
+            "id": "TC",
+            "label": "Điều kiện xem lại"
+          }
+        ]
+      },
+      "queries": [
+        {
+          "id": "Q1",
+          "groups": [
+            [
+              "phiếu minh họa"
+            ]
+          ]
+        }
+      ],
+      "records": [
+        {
+          "id": "M1",
+          "study": "W1",
+          "title": "Phiếu minh họa · Điều kiện trả lời",
+          "year": 2026,
+          "language": "vi",
+          "access": "full",
+          "decision": "include",
+          "note": "Quy tắc giả lập, không phải tài liệu công bố.",
+          "passages": [
+            {
+              "topic": "MOC",
+              "observation": "Điều kiện trả lời",
+              "text": "B21 hỏi việc ghi kết quả. B22 hỏi đối chiếu với tiêu chí. Chỉ so trên cặp trả lời rõ.",
+              "locator": "Mục 1"
+            }
+          ]
+        },
+        {
+          "id": "M2",
+          "study": "W2",
+          "title": "Phiếu minh họa · Điều kiện xem lại",
+          "year": 2026,
+          "language": "vi",
+          "access": "full",
+          "decision": "include",
+          "note": "Quy tắc giả lập, không phải tài liệu công bố.",
+          "passages": [
+            {
+              "topic": "TC",
+              "observation": "Điều kiện xem lại",
+              "text": "B03 ghi nhận việc xác định tiêu chí. Tách nhóm đã ghi và chưa đối chiếu trước khi xem B03.",
+              "locator": "Mục 1"
+            }
+          ]
+        }
+      ]
+    },
+    "classroom": {
+      "course": {
+        "mode": "simulation",
+        "version": "0.7.1",
+        "course": "QL90",
+        "title": "Đã ghi kết quả có nghĩa là đã đối chiếu mục tiêu?",
+        "status": "proposed",
+        "audience": "Sinh viên quản lý giáo dục và cán bộ quản lý trường tiểu học",
+        "prerequisites": "Biết tính phần trăm và đọc bảng tần số.",
+        "aim": "Đọc bảng chéo trên phiếu giáo viên và chọn thông tin cần hỏi lại trước khi nhận xét.",
+        "minutes": 45,
+        "outcomes": [
+          {
+            "id": "CD1",
+            "performance": "Phân biệt nhóm đã ghi với nhóm có đủ hai câu trả lời.",
+            "evidence": "Sơ đồ phân nhóm và lý do.",
+            "action": "DISTINGUISH"
+          },
+          {
+            "id": "CD2",
+            "performance": "Tính hai tỷ lệ cùng tử số trên hai nhóm tham chiếu.",
+            "evidence": "Hai phân số kèm diễn giải.",
+            "action": "CALCULATE"
+          },
+          {
+            "id": "CD3",
+            "performance": "Viết nhận xét theo phiếu và nêu một điều cần xác minh.",
+            "evidence": "Phiếu phản hồi cuối buổi.",
+            "action": "INTERPRET"
+          }
+        ],
+        "units": [
+          {
+            "id": "BH01",
+            "title": "Một mục tiêu cá nhân, hai thao tác đánh giá",
+            "minutes": 45,
+            "outcomes": [
+              "CD1",
+              "CD2",
+              "CD3"
+            ]
+          }
+        ]
+      },
+      "teaching": {
+        "mode": "simulation",
+        "version": "0.7.1",
+        "unit": "BH01",
+        "assumptions": "Giả định 24 học viên học trực tiếp, ghép 12 cặp. Mỗi người có phiếu và máy tính đơn giản.",
+        "alternative": "Nếu không dùng máy chiếu, phát bản chữ cỡ lớn. Có thể trả lời bằng lời và đọc lại bản ghi để xác nhận.",
+        "materials": [
+          {
+            "id": "M1",
+            "title": "Một chi tiết còn thiếu",
+            "kind": "synthetic",
+            "locator": "Bài tập mô phỏng · M1",
+            "content": "Giáo viên ghi rằng học sinh lấy đúng quyển vở sau khi được nhắc. Mục tiêu yêu cầu em tự lấy vở."
+          },
+          {
+            "id": "M2",
+            "title": "Chọn nhóm tham chiếu",
+            "kind": "synthetic",
+            "locator": "Bài tập mô phỏng · M2",
+            "content": "B21 có {{GV.B21.x}} phiếu ghi đã lưu kết quả. Trong đó {{GV.GH21.row_Đ}} phiếu trả lời rõ việc đối chiếu. Có {{GV.GH21.n}} phiếu trả lời rõ cả B21 và B22."
+          },
+          {
+            "id": "M3",
+            "title": "Một tử số, hai câu hỏi",
+            "kind": "synthetic",
+            "locator": "Bài tập mô phỏng · M3",
+            "content": "Có {{GV.GH21.cell_Đ_Đ}} phiếu ghi đã làm cả hai việc. Nhóm trả lời rõ cả hai câu có {{GV.GH21.n}} phiếu. Trong nhóm này, {{GV.GH21.row_Đ}} phiếu đã ghi kết quả."
+          },
+          {
+            "id": "M4",
+            "title": "Tìm điều cần hỏi lại",
+            "kind": "synthetic",
+            "locator": "Bài tập mô phỏng · M4",
+            "content": "Trong {{GV.GH21.cell_Đ_C}} phiếu đã ghi nhưng chưa đối chiếu, {{GV.GH21.B03_C}} phiếu chưa xác định tiêu chí ở B03 và {{GV.GH21.B03_Đ}} phiếu đã xác định. Các mã khác chiếm {{GV.GH21.other}} phiếu."
+          },
+          {
+            "id": "M5",
+            "title": "Phiếu cuối buổi",
+            "kind": "synthetic",
+            "locator": "Bài tập mô phỏng · M5",
+            "content": "Trong {{GV.GH21.row_Đ}} phiếu đã ghi và có đủ hai câu, {{GV.GH21.cell_Đ_C}} phiếu cho biết chưa đối chiếu với tiêu chí."
+          }
+        ],
+        "activities": [
+          {
+            "id": "A1",
+            "title": "Một chi tiết còn thiếu",
+            "minutes": 5,
+            "outcome": "CD1",
+            "teacher": "Mời hai người đóng vai giáo viên và hiệu trưởng.",
+            "prompt": "Ghi điều đã quan sát và điều cần đối chiếu thêm.",
+            "material": "M1",
+            "product": "P1"
+          },
+          {
+            "id": "A2",
+            "title": "Chọn nhóm tham chiếu",
+            "minutes": 8,
+            "outcome": "CD1",
+            "teacher": "Vẽ hai tập giao nhau. Giữ riêng câu trả lời chưa rõ.",
+            "prompt": "Phân biệt ba nhóm. Bao nhiêu phiếu đã ghi nhưng chưa trả lời rõ về đối chiếu?",
+            "material": "M2",
+            "product": "P2"
+          },
+          {
+            "id": "A3",
+            "title": "Một tử số, hai câu hỏi",
+            "minutes": 14,
+            "outcome": "CD2",
+            "teacher": "Giao hai cặp hai câu hỏi rồi đổi phiếu.",
+            "prompt": "Tính tỷ lệ cùng làm cả hai việc trong nhóm đủ cặp và tỷ lệ đã đối chiếu trong nhóm đã ghi có đủ cặp.",
+            "material": "M3",
+            "product": "P3"
+          },
+          {
+            "id": "A4",
+            "title": "Tìm điều cần hỏi lại",
+            "minutes": 10,
+            "outcome": "CD3",
+            "teacher": "Nhắc học viên tách số mã khác khỏi hai nhóm trả lời rõ.",
+            "prompt": "Có thể quy mọi trường hợp chưa đối chiếu cho thiếu tiêu chí không? Cần hỏi thêm điều gì?",
+            "material": "M4",
+            "product": "P4"
+          },
+          {
+            "id": "A5",
+            "title": "Phiếu cuối buổi",
+            "minutes": 8,
+            "outcome": "CD3",
+            "teacher": "Thu từng bài và xem người học có phân biệt phiếu với trường hay không.",
+            "prompt": "Viết nhận xét giới hạn trong nhóm phiếu này và đề xuất một câu hỏi cho tổ chuyên môn.",
+            "material": "M5",
+            "product": "P5"
+          }
+        ]
+      },
+      "exam": {
+        "mode": "simulation",
+        "version": "0.7.1",
+        "purpose": "formative",
+        "policy": "proposed",
+        "scale": 10,
+        "questions": [
+          {
+            "id": "Q1",
+            "activity": "A2",
+            "product": "P2",
+            "outcome": "CD1",
+            "prompt": "Phân biệt ba nhóm. Bao nhiêu phiếu đã ghi nhưng chưa trả lời rõ về đối chiếu?",
+            "key": "Còn {{GV.GH21.unknown}} phiếu đã ghi nhưng chưa có câu trả lời rõ về đối chiếu. Không quy nhóm này thành chưa thực hiện.",
+            "criteria": [
+              {
+                "id": "T1",
+                "focus": "Xác định nhóm",
+                "absent": "Thiếu hoặc sai nội dung.",
+                "partial": "Có căn cứ nhưng thiếu giải thích.",
+                "met": "Nêu đúng ba nhóm và không gộp câu chưa rõ."
+              }
+            ],
+            "action": "DISTINGUISH",
+            "material": "M2"
+          },
+          {
+            "id": "Q2",
+            "activity": "A3",
+            "product": "P3",
+            "outcome": "CD2",
+            "prompt": "Tính tỷ lệ cùng làm cả hai việc trong nhóm đủ cặp và tỷ lệ đã đối chiếu trong nhóm đã ghi có đủ cặp.",
+            "key": "Cả hai việc trên toàn bộ cặp là {{GV.GH21.cell_Đ_Đ}}/{{GV.GH21.n}}. Đã đối chiếu trong nhóm đã ghi đủ thông tin là {{GV.GH21.cell_Đ_Đ}}/{{GV.GH21.row_Đ}}.",
+            "criteria": [
+              {
+                "id": "T2",
+                "focus": "Tính toán",
+                "absent": "Thiếu hoặc sai nội dung.",
+                "partial": "Có căn cứ nhưng thiếu giải thích.",
+                "met": "Tính đúng từng phép chia hoặc giải thích khi không tính được."
+              },
+              {
+                "id": "T3",
+                "focus": "Đơn vị",
+                "absent": "Thiếu hoặc sai nội dung.",
+                "partial": "Có căn cứ nhưng thiếu giải thích.",
+                "met": "Nêu đúng hai nhóm tham chiếu."
+              }
+            ],
+            "action": "CALCULATE",
+            "material": "M3",
+            "denominators": [
+              "GV.GH21.n",
+              "GV.GH21.row_Đ"
+            ]
+          },
+          {
+            "id": "Q3",
+            "activity": "A5",
+            "product": "P5",
+            "outcome": "CD3",
+            "prompt": "Viết nhận xét giới hạn trong nhóm phiếu này và đề xuất một câu hỏi cho tổ chuyên môn.",
+            "key": "Có {{GV.GH21.cell_Đ_C}} trong {{GV.GH21.row_Đ}} phiếu thuộc nhóm đã ghi đủ thông tin cho biết chưa đối chiếu. Cần hỏi tiêu chí đã được thống nhất vào thời điểm nào.",
+            "criteria": [
+              {
+                "id": "T4",
+                "focus": "Phạm vi nhận xét",
+                "absent": "Thiếu hoặc sai nội dung.",
+                "partial": "Có căn cứ nhưng thiếu giải thích.",
+                "met": "Ghi đơn vị phiếu và điều kiện chọn."
+              },
+              {
+                "id": "T5",
+                "focus": "Giới hạn suy luận",
+                "absent": "Thiếu hoặc sai nội dung.",
+                "partial": "Có căn cứ nhưng thiếu giải thích.",
+                "met": "Đặt câu hỏi cụ thể, không suy ra nguyên nhân."
+              }
+            ],
+            "action": "INTERPRET",
+            "material": "M5"
+          }
+        ]
+      }
+    },
+    "columns": {
+      "GH21.B03": [
+        "B03"
+      ],
+      "GH21.other": [
+        "B03"
+      ],
+      "GH03": [
+        "B03",
+        "B04"
+      ],
+      "GH05": [
+        "B05",
+        "B10"
+      ],
+      "A7": [
+        "A7_n",
+        "A7_x",
+        "A6"
+      ],
+      "A6.role": [
+        "A4",
+        "A6"
+      ],
+      "B18.A6_H": [
+        "B18",
+        "A6"
+      ]
+    },
+    "multiple": {},
+    "pilot": {
+      "ALL.scope": "Lập ma trận câu hỏi nghiên cứu, khái niệm, hành vi, chỉ báo, đơn vị và mẫu số. Ghi chỗ chưa có minh chứng.",
+      "ALL.sample": "Xác định trường, cách chọn người và mục tiêu, phân tầng vai trò, trùng trường hợp, cụm trường, từ chối và căn cứ cỡ mẫu.",
+      "ALL.ethics": "Xác nhận thẩm quyền, tự nguyện, rút lui, bảo mật, quyền đọc, thời hạn xóa và xử lý ô nhỏ trước khi tiếp xúc.",
+      "ALL.content": "Ghi ý kiến độc lập về mức phù hợp và phần còn thiếu. Lưu bất đồng và quyết định theo phiên bản.",
+      "GV.counts": "Yêu cầu diễn đạt lại lượt A7 và dịp B20. Một buổi có nhiều lần trợ giúp được đếm ra sao? Ghi cách hiểu trước khi giải thích.",
+      "QL.counts": "Yêu cầu diễn đạt lại lượt A7 và dịp B20. Một buổi có nhiều lần trợ giúp được đếm ra sao? Ghi cách hiểu trước khi giải thích.",
+      "GV.branch": "Thử một dịp, hai dịp, ngoài nhánh và chưa rõ. Đi qua B22–25, hỏi căn cứ ghi kết quả, tiêu chí và thời hạn kiểm tra lại.",
+      "QL.branch": "Thử một dịp, hai dịp, ngoài nhánh và chưa rõ. Đi qua B22–25, hỏi căn cứ ghi kết quả, tiêu chí và thời hạn kiểm tra lại.",
+      "GV.support": "Khi A6 chưa đến hạn nhưng B18 đã phối hợp, hai câu có cùng hoạt động? Phân biệt chưa thực hiện với thiếu nhân viên.",
+      "QL.support": "Khi A6 chưa đến hạn nhưng B18 đã phối hợp, hai câu có cùng hoạt động? Phân biệt chưa thực hiện với thiếu nhân viên.",
+      "GV.source": "Hỏi căn cứ nhận xét A4. Phân biệt giáo viên tự báo việc đã làm với quản lý xem hồ sơ, dự giờ hoặc trao đổi.",
+      "QL.source": "Hỏi căn cứ nhận xét A4. Phân biệt giáo viên tự báo việc đã làm với quản lý xem hồ sơ, dự giờ hoặc trao đổi.",
+      "GV.stability": "Chốt trước thời điểm đo lại và điều kiện ổn định. Đối chiếu từng mã danh mục, mức có thứ tự và sai khác số đếm riêng. Nêu cách xử lý thiếu, tiêu chí sửa và bất định.",
+      "QL.stability": "Chốt trước thời điểm đo lại và điều kiện ổn định. Đối chiếu từng mã danh mục, mức có thứ tự và sai khác số đếm riêng. Nêu cách xử lý thiếu, tiêu chí sửa và bất định.",
+      "ALL.revision": "Tổng hợp hiểu sai, từ chối, bỏ trống, thời lượng và nhánh lỗi theo vai trò. Ghi thay đổi câu, thử lại mục bị sửa, khóa mã và bảng chấm."
+    },
+    "title": "Ghi nhận và đối chiếu kết quả thực hiện mục tiêu cá nhân",
+    "focus": "Trong số phiếu đã ghi kết quả và có đủ cặp, bao nhiêu phiếu cho biết đã đối chiếu với tiêu chí?",
+    "method": [
+      "Đơn vị là phiếu, hai vai trò không ghép cặp.",
+      "B21 và B22 cùng rõ mới vào bảng chéo. Đọc B03 trong nhóm B21 đã ghi, B22 chưa đối chiếu."
+    ],
+    "summary": [
+      "GV · Cả hai việc {{GV.GH21.cell_Đ_Đ}}/{{GV.GH21.n}}. Đối chiếu trong nhóm đã ghi đủ cặp {{GV.GH21.cell_Đ_Đ}}/{{GV.GH21.row_Đ}}."
+    ],
+    "balance": {
+      "GH21.unknown": [
+        "B21.x",
+        "GH21.row_Đ"
+      ],
+      "GH21.other": [
+        "GH21.cell_Đ_C",
+        "GH21.B03_C",
+        "GH21.B03_Đ"
+      ]
+    }
+  },
+  "ALGV01": {
+    "instrument": "ALGV01",
+    "structure": {
+      "groups": {
+        "GV": "GV"
+      },
+      "variables": {
+        "P1": {
+          "label": "Số tuần có áp lực",
+          "domain": "ALGV",
+          "kind": "nominal",
+          "valid": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "positive": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "exclude": [],
+          "when": {}
+        },
+        "L1": {
+          "label": "Khối lượng công việc",
+          "domain": "ALGV",
+          "kind": "ordinal",
+          "valid": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "positive": [
+            "4",
+            "5"
+          ],
+          "exclude": [],
+          "when": {
+            "P1": [
+              "1",
+              "2",
+              "3",
+              "4"
+            ]
+          }
+        },
+        "L2": {
+          "label": "Trao đổi với gia đình học sinh",
+          "domain": "ALGV",
+          "kind": "ordinal",
+          "valid": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "positive": [
+            "4",
+            "5"
+          ],
+          "exclude": [],
+          "when": {
+            "P1": [
+              "1",
+              "2",
+              "3",
+              "4"
+            ]
+          }
+        },
+        "L3": {
+          "label": "Xử lý tình huống trong lớp",
+          "domain": "ALGV",
+          "kind": "ordinal",
+          "valid": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "positive": [
+            "4",
+            "5"
+          ],
+          "exclude": [],
+          "when": {
+            "P1": [
+              "1",
+              "2",
+              "3",
+              "4"
+            ]
+          }
+        },
+        "PEER": {
+          "label": "Trao đổi với đồng nghiệp",
+          "domain": "ALGV",
+          "kind": "binary",
+          "valid": [
+            "1",
+            "0"
+          ],
+          "positive": [
+            "1"
+          ],
+          "exclude": [],
+          "when": {
+            "P1": [
+              "1",
+              "2",
+              "3",
+              "4"
+            ]
+          }
+        },
+        "PLAN": {
+          "label": "Sắp xếp lại công việc",
+          "domain": "ALGV",
+          "kind": "binary",
+          "valid": [
+            "1",
+            "0"
+          ],
+          "positive": [
+            "1"
+          ],
+          "exclude": [],
+          "when": {
+            "P1": [
+              "1",
+              "2",
+              "3",
+              "4"
+            ]
+          }
+        },
+        "REST": {
+          "label": "Tạm dừng để nghỉ",
+          "domain": "ALGV",
+          "kind": "binary",
+          "valid": [
+            "1",
+            "0"
+          ],
+          "positive": [
+            "1"
+          ],
+          "exclude": [],
+          "when": {
+            "P1": [
+              "1",
+              "2",
+              "3",
+              "4"
+            ]
+          }
+        },
+        "HELP": {
+          "label": "Đề nghị cán bộ quản lý hỗ trợ",
+          "domain": "ALGV",
+          "kind": "binary",
+          "valid": [
+            "1",
+            "0"
+          ],
+          "positive": [
+            "1"
+          ],
+          "exclude": [],
+          "when": {
+            "P1": [
+              "1",
+              "2",
+              "3",
+              "4"
+            ]
+          }
+        },
+        "NONE": {
+          "label": "Không dùng cách nào trong bốn cách trên",
+          "domain": "ALGV",
+          "kind": "binary",
+          "valid": [
+            "1",
+            "0"
+          ],
+          "positive": [
+            "1"
+          ],
+          "exclude": [],
+          "when": {
+            "P1": [
+              "1",
+              "2",
+              "3",
+              "4"
+            ]
+          }
+        }
+      },
+      "pairs": {
+        "JOINT": [
+          "L1",
+          "PEER"
+        ]
+      },
+      "skip": "X",
+      "ignored": [],
+      "id": "ID",
+      "period": "4 tuần làm việc gần nhất",
+      "unit": "Phiếu giáo viên tiểu học giả lập",
+      "question": "Giáo viên tiểu học gặp áp lực nghề nghiệp trong bao nhiêu tuần và đã ứng phó ra sao ở lần gần nhất?",
+      "design": "cross_sectional",
+      "objective": "describe"
+    },
+    "catalog": {
+      "mode": "simulation",
+      "version": "0.5",
+      "catalog": "LABAL90",
+      "scope": {
+        "id": "AL90",
+        "population": "giáo viên tiểu học",
+        "context": "trong 4 tuần làm việc gần nhất",
+        "years": [
+          2025,
+          2026
+        ],
+        "languages": [
+          "vi"
+        ],
+        "question": "Giáo viên tiểu học gặp áp lực nghề nghiệp trong bao nhiêu tuần và đã ứng phó ra sao ở lần gần nhất?",
+        "topics": [
+          {
+            "id": "PRESS",
+            "label": "áp lực nghề nghiệp"
+          },
+          {
+            "id": "COPE",
+            "label": "cách ứng phó trong lần gần nhất có áp lực nghề nghiệp"
+          }
+        ]
+      },
+      "queries": [
+        {
+          "id": "Q1",
+          "groups": [
+            [
+              "áp lực"
+            ]
+          ]
+        }
+      ],
+      "records": [
+        {
+          "id": "LAB1",
+          "study": "TEST1",
+          "title": "Mô phỏng áp lực · Phạm vi áp lực",
+          "year": 2026,
+          "language": "vi",
+          "access": "full",
+          "decision": "include",
+          "note": "Tư liệu tự tạo để thử quy trình, không trích dẫn.",
+          "passages": [
+            {
+              "topic": "PRESS",
+              "observation": "Phạm vi áp lực",
+              "locator": "Mục 1",
+              "text": "Đếm số tuần có ít nhất một lần thấy áp lực do công việc. Tách tần suất với cường độ từng nguồn."
+            }
+          ]
+        },
+        {
+          "id": "LAB2",
+          "study": "TEST2",
+          "title": "Mô phỏng áp lực · Phạm vi ứng phó",
+          "year": 2026,
+          "language": "vi",
+          "access": "full",
+          "decision": "include",
+          "note": "Tư liệu tự tạo để thử quy trình, không trích dẫn.",
+          "passages": [
+            {
+              "topic": "COPE",
+              "observation": "Phạm vi ứng phó",
+              "locator": "Mục 1",
+              "text": "Hỏi các cách đã dùng trong lần gần nhất. Một phiếu có thể có nhiều lựa chọn."
+            }
+          ]
+        },
+        {
+          "id": "LAB3",
+          "study": "TEST3",
+          "title": "Mô phỏng áp lực · Mới có nhan đề",
+          "year": 2026,
+          "language": "vi",
+          "access": "metadata",
+          "decision": "pending",
+          "note": "Tư liệu tự tạo để thử quy trình, không trích dẫn.",
+          "passages": []
+        },
+        {
+          "id": "LAB4",
+          "study": "TEST4",
+          "title": "Mô phỏng áp lực · Bản đã rút",
+          "year": 2026,
+          "language": "vi",
+          "access": "full",
+          "decision": "retracted",
+          "note": "Tư liệu tự tạo để thử quy trình, không trích dẫn.",
+          "passages": []
+        }
+      ]
+    },
+    "classroom": {
+      "course": {
+        "mode": "simulation",
+        "version": "0.7.1",
+        "course": "CT90",
+        "title": "Đọc số liệu về áp lực và cách ứng phó của giáo viên",
+        "status": "proposed",
+        "audience": "Sinh viên ngành Quản lý giáo dục",
+        "prerequisites": "Biết tính phần trăm và đọc bảng tần số.",
+        "aim": "Phân biệt người trả lời với lượt chọn và viết nhận xét có giới hạn.",
+        "minutes": 45,
+        "outcomes": [
+          {
+            "id": "CD1",
+            "performance": "Phân biệt người đủ điều kiện, người trả lời và lượt chọn.",
+            "evidence": "Sơ đồ nhóm phiếu.",
+            "action": "DISTINGUISH"
+          },
+          {
+            "id": "CD2",
+            "performance": "Tính tỷ lệ trên người trả lời và tỷ trọng trên lượt đánh dấu.",
+            "evidence": "Hai phép chia ghi đúng đơn vị.",
+            "action": "CALCULATE"
+          },
+          {
+            "id": "CD3",
+            "performance": "Diễn giải một lựa chọn ứng phó trong phạm vi tự báo cáo.",
+            "evidence": "Nhận xét kèm giới hạn.",
+            "action": "INTERPRET"
+          }
+        ],
+        "units": [
+          {
+            "id": "BH01",
+            "title": "Một phương án ứng phó, hai mẫu số",
+            "minutes": 45,
+            "outcomes": [
+              "CD1",
+              "CD2",
+              "CD3"
+            ]
+          }
+        ]
+      },
+      "teaching": {
+        "mode": "simulation",
+        "version": "0.7.1",
+        "unit": "BH01",
+        "assumptions": "Giả định 24 học viên học trực tiếp, ghép 12 cặp. Mỗi người có phiếu và máy tính đơn giản.",
+        "alternative": "Nếu không dùng máy chiếu, phát bản chữ cỡ lớn. Có thể trả lời bằng lời và đọc lại bản ghi để xác nhận.",
+        "materials": [
+          {
+            "id": "M1",
+            "title": "Một tình huống giả định",
+            "kind": "synthetic",
+            "locator": "Bài tập mô phỏng · M1",
+            "content": "Một giáo viên vừa điều chỉnh tiến độ soạn bài vừa hỏi đồng nghiệp cách tổ chức hoạt động nhóm khi công việc dồn lại."
+          },
+          {
+            "id": "M2",
+            "title": "Từ phiếu ban đầu đến mẫu số",
+            "kind": "synthetic",
+            "locator": "Bài tập mô phỏng · M2",
+            "content": "Trong {{GV.N}} phiếu mô phỏng, {{GV.P1.code_0}} phiếu ghi rõ không có tuần nào chịu áp lực, {{GV.P1.missing}} phiếu thiếu số tuần. Thêm {{GV.PEER.missing}} phiếu đi vào nhánh ứng phó nhưng bỏ trống."
+          },
+          {
+            "id": "M3",
+            "title": "Đồng nghiệp được chọn bao nhiêu lần?",
+            "kind": "synthetic",
+            "locator": "Bài tập mô phỏng · M3",
+            "content": "{{GV.PEER.n}} người trả lời tạo {{GV.C1.selections}} lượt đánh dấu. Có {{GV.PEER.x}} người chọn trao đổi với đồng nghiệp. Tổng lượt bao gồm {{GV.NONE.x}} dấu ở mục không dùng cách nào trong danh sách."
+          },
+          {
+            "id": "M4",
+            "title": "Đọc hai câu trên cùng phiếu",
+            "kind": "synthetic",
+            "locator": "Bài tập mô phỏng · M4",
+            "content": "Có {{GV.JOINT.n}} phiếu trả lời rõ cả hai câu. Trong đó {{GV.JOINT.cell_4_1}} phiếu vừa đánh dấu mức 4 về khối lượng công việc vừa chọn đồng nghiệp."
+          },
+          {
+            "id": "M5",
+            "title": "Điều chưa được đo",
+            "kind": "synthetic",
+            "locator": "Bài tập mô phỏng · M5",
+            "content": "{{GV.PEER.x}} trong {{GV.PEER.n}} phiếu hợp lệ ghi có trao đổi với đồng nghiệp. Phiếu hỏi cách đã dùng trong lần gần nhất có áp lực."
+          }
+        ],
+        "activities": [
+          {
+            "id": "A1",
+            "title": "Một tình huống giả định",
+            "minutes": 5,
+            "outcome": "CD1",
+            "teacher": "Mời từng cặp đánh dấu hai hành động được mô tả.",
+            "prompt": "Một người có thể đóng góp mấy lượt chọn trong ví dụ này?",
+            "material": "M1",
+            "product": "P1"
+          },
+          {
+            "id": "A2",
+            "title": "Từ phiếu ban đầu đến mẫu số",
+            "minutes": 8,
+            "outcome": "CD1",
+            "teacher": "Vẽ ba ô loại trừ riêng biệt. Chưa đưa đáp số.",
+            "prompt": "Phân biệt ba nhóm bị loại và giải thích vì sao chọn mẫu số khi tính tỷ lệ ứng phó theo người.",
+            "material": "M2",
+            "product": "P2"
+          },
+          {
+            "id": "A3",
+            "title": "Đồng nghiệp được chọn bao nhiêu lần?",
+            "minutes": 14,
+            "outcome": "CD2",
+            "teacher": "Yêu cầu hai nhóm đặt tên cho mẫu số trước khi chia.",
+            "prompt": "Tính tỷ lệ người chọn đồng nghiệp và tỷ trọng của phương án này trong tổng lượt đánh dấu.",
+            "material": "M3",
+            "product": "P3"
+          },
+          {
+            "id": "A4",
+            "title": "Đọc hai câu trên cùng phiếu",
+            "minutes": 10,
+            "outcome": "CD3",
+            "teacher": "Nhấn mạnh hai cửa sổ quan sát và cách dùng từ.",
+            "prompt": "Có thể xác định lần hỏi đồng nghiệp là để xử lý đúng nguồn áp lực này không? Vì sao?",
+            "material": "M4",
+            "product": "P4"
+          },
+          {
+            "id": "A5",
+            "title": "Điều chưa được đo",
+            "minutes": 8,
+            "outcome": "CD3",
+            "teacher": "Yêu cầu người học phân biệt lựa chọn với hiệu quả.",
+            "prompt": "Viết một nhận xét mô tả và cho biết thông tin nào còn thiếu để đánh giá hiệu quả ứng phó.",
+            "material": "M5",
+            "product": "P5"
+          }
+        ]
+      },
+      "exam": {
+        "mode": "simulation",
+        "version": "0.7.1",
+        "purpose": "formative",
+        "policy": "proposed",
+        "scale": 10,
+        "questions": [
+          {
+            "id": "Q1",
+            "activity": "A2",
+            "product": "P2",
+            "outcome": "CD1",
+            "prompt": "Phân biệt ba nhóm bị loại và giải thích vì sao chọn mẫu số khi tính tỷ lệ ứng phó theo người.",
+            "key": "Số phiếu đủ điều kiện là {{GV.N}} − {{GV.P1.code_0}} − {{GV.P1.missing}} = {{GV.P1.x}}. Trừ {{GV.PEER.missing}} phiếu bỏ trống còn {{GV.PEER.n}} phiếu hợp lệ.",
+            "criteria": [
+              {
+                "id": "T1",
+                "focus": "Xác định nhóm",
+                "absent": "Thiếu hoặc sai.",
+                "partial": "Có căn cứ nhưng chưa đủ.",
+                "met": "Phân biệt đủ ba nhóm trước khi xác định mẫu số."
+              }
+            ],
+            "action": "DISTINGUISH",
+            "material": "M2"
+          },
+          {
+            "id": "Q2",
+            "activity": "A3",
+            "product": "P3",
+            "outcome": "CD2",
+            "prompt": "Tính tỷ lệ người chọn đồng nghiệp và tỷ trọng của phương án này trong tổng lượt đánh dấu.",
+            "key": "Theo người có {{GV.PEER.x}}/{{GV.PEER.n}} = {{GV.PEER.pct}}. Theo lượt đánh dấu có {{GV.PEER.x}}/{{GV.C1.selections}} = {{GV.C1.PEER_pct}}.",
+            "criteria": [
+              {
+                "id": "T2",
+                "focus": "Tính toán",
+                "absent": "Thiếu hoặc sai.",
+                "partial": "Có căn cứ nhưng chưa đủ.",
+                "met": "Tính đúng hai tỷ lệ và làm tròn."
+              },
+              {
+                "id": "T3",
+                "focus": "Đơn vị",
+                "absent": "Thiếu hoặc sai.",
+                "partial": "Có căn cứ nhưng chưa đủ.",
+                "met": "Ghi rõ đơn vị người và lượt đánh dấu."
+              }
+            ],
+            "action": "CALCULATE",
+            "material": "M3",
+            "denominators": [
+              "GV.PEER.n",
+              "GV.C1.selections"
+            ]
+          },
+          {
+            "id": "Q3",
+            "activity": "A5",
+            "product": "P5",
+            "outcome": "CD3",
+            "prompt": "Viết một nhận xét mô tả và cho biết thông tin nào còn thiếu để đánh giá hiệu quả ứng phó.",
+            "key": "Trong {{GV.PEER.n}} phiếu trả lời hợp lệ có {{GV.PEER.x}} phiếu chọn trao đổi với đồng nghiệp. Chưa đo sự thay đổi áp lực sau khi ứng phó.",
+            "criteria": [
+              {
+                "id": "T4",
+                "focus": "Phạm vi nhận xét",
+                "absent": "Thiếu hoặc sai.",
+                "partial": "Có căn cứ nhưng chưa đủ.",
+                "met": "Giữ đúng phạm vi phiếu tự báo cáo."
+              },
+              {
+                "id": "T5",
+                "focus": "Giới hạn suy luận",
+                "absent": "Thiếu hoặc sai.",
+                "partial": "Có căn cứ nhưng chưa đủ.",
+                "met": "Chưa thể khẳng định hiệu quả khi thiếu kết quả sau ứng phó."
+              }
+            ],
+            "action": "INTERPRET",
+            "material": "M5"
+          }
+        ]
+      }
+    },
+    "columns": {},
+    "multiple": {
+      "C1": {
+        "columns": [
+          "PEER",
+          "PLAN",
+          "REST",
+          "HELP",
+          "NONE"
+        ],
+        "exclusive": "NONE",
+        "gate": "P1"
+      }
+    },
+    "pilot": {
+      "ALL.scope": "Lập ma trận câu hỏi nghiên cứu, khái niệm, hành vi, chỉ báo, đơn vị và mẫu số. Ghi chỗ chưa có minh chứng.",
+      "ALL.sample": "Xác định trường, cách chọn người và mục tiêu, phân tầng vai trò, trùng trường hợp, cụm trường, từ chối và căn cứ cỡ mẫu.",
+      "ALL.ethics": "Xác nhận thẩm quyền, tự nguyện, rút lui, bảo mật, quyền đọc, thời hạn xóa và xử lý ô nhỏ trước khi tiếp xúc.",
+      "ALL.content": "Ghi ý kiến độc lập về mức phù hợp và phần còn thiếu. Lưu bất đồng và quyết định theo phiên bản.",
+      "GV.stability": "Chốt trước thời điểm đo lại và điều kiện ổn định. Đối chiếu từng mã danh mục, mức có thứ tự và sai khác số đếm riêng. Nêu cách xử lý thiếu, tiêu chí sửa và bất định.",
+      "ALL.revision": "Tổng hợp hiểu sai, từ chối, bỏ trống, thời lượng và nhánh lỗi theo vai trò. Ghi thay đổi câu, thử lại mục bị sửa, khóa mã và bảng chấm.",
+      "GV.P1": "Cho giáo viên chỉ bốn tuần làm việc gần nhất. Phân biệt số tuần có áp lực với số lần trong một tuần và với mức độ áp lực.",
+      "GV.branch": "Thử P1 bằng 0, bỏ trống và bằng 1. Phân biệt ngoài nhánh, chưa rõ điều kiện và bỏ trống C1.",
+      "GV.L1": "Đề nghị diễn đạt lại năm mức của L1–L3. Xác minh nguồn áp lực và thời gian hồi tưởng, không cộng điểm ba nguồn.",
+      "GV.C1": "Hỏi về lần gần nhất. Thử chọn nhiều cách, NONE đứng riêng và trường hợp chưa trả lời. Không hiểu NONE là không hề ứng phó.",
+      "GV.unit": "Đề nghị phân biệt số người chọn với tổng lượt đánh dấu, kể cả NONE. Không suy ra hiệu quả của chiến lược từ số lượt.",
+      "GV.safety": "Thử quyền bỏ qua câu nhạy cảm và cách báo cáo nhóm nhỏ. Không chuyển phiếu cá nhân cho người quản lý."
+    },
+    "title": "Áp lực nghề nghiệp và chiến lược ứng phó của giáo viên",
+    "focus": "Giáo viên tiểu học gặp áp lực nghề nghiệp trong bao nhiêu tuần và đã ứng phó ra sao ở lần gần nhất?",
+    "method": [
+      "P1 ghi số tuần có áp lực. L1–L3 mô tả từng nguồn. C1 hỏi các cách đã dùng ở lần gần nhất.",
+      "Không cộng các mức thành điểm. Một người có thể chọn nhiều cách. Không suy luận về hiệu quả hoặc nguyên nhân."
+    ],
+    "native_design": "e657469038644befb4985d4d394cc58fea3a416e30d9395a041393bcc139f5f5",
+    "summary": [
+      "Trong {{GV.N}} phiếu, có {{GV.P1.x}} phiếu đủ điều kiện. {{GV.P1.code_0}} phiếu ghi 0 tuần, {{GV.P1.missing}} phiếu thiếu số tuần và {{GV.PEER.missing}} phiếu đủ điều kiện bỏ trống C1.",
+      "Trao đổi với đồng nghiệp · {{GV.PEER.ratio}} phiếu ({{GV.PEER.pct}}), {{GV.C1.PEER_ratio}} lượt ({{GV.C1.PEER_pct}}), kể cả {{GV.NONE.x}} lượt NONE trong tổng số."
+    ]
+  }
+}

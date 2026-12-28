@@ -135,6 +135,9 @@ def unlinked(lines,checks):
 
 def brief(r):
     lines=[]
+    for g,data in r.get("results",{}).items():
+        for k,m in data.get("multiple",{}).items():
+            lines.append(f"{g} · {k} có {m['people']} phiếu hợp lệ, {m['selections']} lượt đánh dấu kể cả {m['exclusive']}. Thiếu điều kiện {m['gate_missing']}, đủ điều kiện nhưng bỏ trống {m['eligible_missing']}. Không đồng nhất người với lượt.")
     if "collection" in r:
         c=r["collection"]
         lines+=[f"Kỳ {c['semester']} năm học {c['year']}, khung dự kiến từ {c['start']} đến {c['end']}. Đã kiểm tra 56 cột, bỏ qua văn bản tự do và công thức.",

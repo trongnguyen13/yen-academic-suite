@@ -3,7 +3,7 @@ name: yen-research
 description: Xác định vấn đề, giới hạn khoảng trống, câu hỏi, mục tiêu và đóng góp dự kiến cho nghiên cứu giáo dục và tâm lý học đường. Dùng để chuyển từ đề tài hoặc bảng đọc sang các lựa chọn nghiên cứu, kiểm sự phù hợp giữa câu hỏi và dữ liệu. Không dùng để tự viết bài, bịa tính mới hoặc quyết định thay tác giả.
 ---
 
-# Yen Research · 0.10.0
+# Yen Research · 0.11.0
 
 **Phạm vi cá nhân hóa.** Dùng hướng nghiên cứu để đề xuất phương án. Không suy tính mới, khả năng tiếp cận hay kết quả từ hồ sơ. Khi cần cá nhân hóa, đọc `references/ca-nhan.md` và dùng `scripts/personalize.py context` trước khi hỏi. Nếu chưa rõ chủ hồ sơ hoặc dùng chung tài khoản, chỉ dùng thông tin cuộc trò chuyện. Không tự lưu phản hồi.
 
@@ -31,6 +31,8 @@ Ghép tên, mục tiêu, câu hỏi và cơ sở lý luận với mã nguồn. X
 
 Trước thử công cụ DN-GDCN, cùng Yen Methodology dùng scripts/pilot.py --study DN200 --instrument DN-GDCN-2.0 để tạo danh mục 15 mục. Thay mã đề tài và phiên bản đúng thực tế. Phỏng vấn nhận thức riêng từng vai trò, ghi cách hiểu trước khi gợi ý, thử lại sau sửa. Lưu hồ sơ bằng mã, không nhập thông tin nhận diện. Dùng thêm --check đường_dẫn_JSON để tìm mục còn thiếu. pending là chưa thực hiện, revise là cần sửa, documented cần mã minh chứng. Đọc minh chứng và quyết định bằng con người. Công cụ không cấp quyền thu thập.
 
-## Hồ sơ liên kết 9.0
+## Hồ sơ liên kết 9.1
 
 Kiểm câu hỏi của hồ sơ, danh mục, phiên bản và mức đọc. Khi chỉ có các phiếu quy tắc, mô tả phạm vi, không khẳng định khoảng trống khoa học. Bàn giao QUESTION và việc còn cần chứng minh.
+
+Kiểm tra phạm vi, đơn vị, khoảng hồi tưởng và chủ đề theo cấu hình trước khi chuyển câu hỏi.

@@ -3,7 +3,7 @@ name: yen-verifier
 description: Kiểm chứng độc lập tài liệu tham khảo, trích dẫn, diễn giải, số liệu và bảng thống kê trong bài nghiên cứu giáo dục. Dùng khi cần báo cáo đối chiếu nguồn, kiểm tra tỷ lệ hoặc xác minh một nhận định. Không tự biên tập bản thảo.
 ---
 
-# Yen Verifier · 0.10.0
+# Yen Verifier · 0.11.0
 
 **Phạm vi cá nhân hóa.** Không mở hồ sơ cá nhân dù gọi riêng hay qua trợ lý. Chỉ đối chiếu với nguồn được phép và quy tắc kiểm chứng chung.
 
@@ -33,6 +33,8 @@ Với báo cáo chuyển cho Yen Writing, mỗi mã nhận định phải có k�
 
 Đọc đúng bản report.json của lần tính. Kiểm số trong câu bằng facts và điều kiện đồng thời trên cùng phiếu, kể cả GH05, GH21.B03 và A7. Kiểm cả số lặp, số viết bằng chữ, mẫu số, quan hệ giữa các câu và các dòng unlinked. Nếu dữ liệu thay đổi, rà delta.manual_lines, cảnh báo và các nhận định chưa khai ngay cả khi bảng tổng giữ nguyên. Không ký duyệt theo nhãn khớp.
 
-## Hồ sơ liên kết 9.0
+## Hồ sơ liên kết 9.1
 
 Truy LINE_ về đúng nhóm, cột, mốc và phép tính. So đúng điều kiện của từng phát biểu, đánh dấu điểm chưa liên kết, thu hồi kết quả phụ thuộc khi mẫu số hoặc bản nguồn thay đổi.
+
+Kiểm tra từng dòng có mã và chạy audit-materials trên bản sao bài, trang chiếu và đáp án. Báo riêng số ngoài mã.

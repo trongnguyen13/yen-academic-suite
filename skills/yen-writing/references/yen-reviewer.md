@@ -1,4 +1,4 @@
-# Yen Reviewer · 0.10.0
+# Yen Reviewer · 0.11.0
 
 **Phạm vi cá nhân hóa.** Không bao giờ mở hồ sơ khi phản biện. Người điều phối phải sàng lọc cả chỉ dẫn và tư liệu bằng screen trước khi giao, đọc thủ công để phát hiện phần bị bỏ sót. Khi thấy cảnh báo, dừng ở vị trí được nêu, không tự sửa bản gốc. Người đọc chỉ dùng gói đã làm sạch.
 
@@ -47,6 +47,8 @@ Với bản viết từ kết quả khảo sát, kiểm người và lượt, nh
 
 Với bản khảo sát, người đọc độc lập chỉ dùng bản sạch và phạm vi vai trò được giao. Rà sự phù hợp giữa mẫu, đơn vị, phân bố, mẫu số, tỷ lệ theo lượt, số thiếu và diễn giải. Chỉ ra câu có thể gây hiểu sai hoặc cần thêm căn cứ. Không nhận phiếu kiểm chứng, báo cáo kỹ thuật hay kết luận của người đọc khác.
 
-## Hồ sơ liên kết 9.0
+## Hồ sơ liên kết 9.1
 
 READ là việc chờ đọc. Hồ sơ liên kết là tài liệu nội bộ của đầu mối, không chuyển cho phiên đọc độc lập. Không dùng dấu kết quả mô phỏng để tính lượt phản biện.
+
+Đọc lại những dòng đổi và ảnh hưởng gián tiếp. Kết quả so tệp không thay lượt phản biện độc lập.

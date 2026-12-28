@@ -1,6 +1,6 @@
 # Phản hồi và hồ sơ tác giả
 
-Khi làm việc với 0.10.0, áp dụng quy trình cá nhân hóa trước. Dùng kết quả đã lọc theo nhiệm vụ. Không mở lại tệp gốc để vượt phạm vi khi lệnh trả session_only, isolated hoặc unavailable. Khi ghi theo phản hồi lặp, dùng bản xem trước của Yen Assistant và chỉ ghi sau xác nhận. Yêu cầu chỉnh, xem hoặc quên quy ước cụ thể áp dụng quy trình riêng bên dưới.
+Khi làm việc với 0.11.0, áp dụng quy trình cá nhân hóa trước. Dùng kết quả đã lọc theo nhiệm vụ. Không mở lại tệp gốc để vượt phạm vi khi lệnh trả session_only, isolated hoặc unavailable. Khi ghi theo phản hồi lặp, dùng bản xem trước của Yen Assistant và chỉ ghi sau xác nhận. Yêu cầu chỉnh, xem hoặc quên quy ước cụ thể áp dụng quy trình riêng bên dưới.
 
 ## Ba phạm vi
 

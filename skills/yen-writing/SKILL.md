@@ -5,7 +5,7 @@ description: Soạn, biên tập và phản biện bài nghiên cứu, báo cáo
 
 # Yen Writing – Trợ lý viết học thuật
 
-Yen Academic Suite · Phiên bản 2.6.9 · Core 0.10.0 · Văn phong học thuật tiếng Việt
+Yen Academic Suite · Phiên bản 2.6.10 · Core 0.11.0 · Văn phong học thuật tiếng Việt
 
 **Phạm vi cá nhân hóa.** Chỉ dùng phần văn phong, học thuật và bối cảnh nghiên cứu liên quan đến bài. Kiểm chứng hoặc nhận xét riêng không nạp hồ sơ. Không đưa sở thích tác giả vào phiên phản biện. Khi cần cá nhân hóa, đọc `references/ca-nhan.md` và dùng `scripts/personalize.py context` trước khi hỏi. Nếu chưa rõ chủ hồ sơ hoặc dùng chung tài khoản, chỉ dùng thông tin cuộc trò chuyện. Không tự lưu phản hồi.
 
@@ -99,6 +99,8 @@ Khi nhận writer.md từ quy trình khảo sát, đọc report.json tương ứ
 
 Với bài khảo sát, đọc writer.md và phạm vi do đầu mối xác nhận. Ghi đơn vị, tiêu chí chọn mục tiêu, nguồn nhận xét, mẫu số, người thiếu dữ liệu, năm mức khi phù hợp, ô nhỏ và giả định độ nhạy. Cách ly nhận định còn vướng cảnh báo, để chỗ bổ sung. Gắn mã số lặp trong lời văn. Giữ câu dài và lặp từ có chủ đích của tác giả.
 
-## Hồ sơ liên kết 9.0
+## Hồ sơ liên kết 9.1
 
 Đối chiếu DRAFT với đúng bản dữ liệu và các dòng thay đổi. Giữ tách bản làm việc, bản đọc có chú thích và bản sạch. Không tự viết lại, chuyển sang giảng dạy hay phê duyệt từ sản phẩm mô phỏng.
+
+Đọc writer.md, kiểm số người và lượt tách biệt, không gán hiệu quả cho tần suất ứng phó.
