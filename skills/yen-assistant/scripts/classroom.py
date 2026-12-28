@@ -14,14 +14,9 @@ def assemble(course,lesson,questions,projection):
     t=teaching.evaluate(p)
     a=assessment.evaluate(dict(upstream=p,spec=questions))
     public=teaching.public_packet(t)
-    for q in a["instructor"]:
-        if len(q["key"])>12:
-            core.require(all(q["key"] not in row["prompt"] for row in a["learner"]),
-                         "Phát hiện lời giải trong câu hỏi công khai.")
     s=slides.evaluate(dict(upstream=public,spec=projection))
-    core.require(all(item["key"] not in " ".join(str(v) for v in page.values()) for page in s["pages"]
-                     for item in a["instructor"] if len(item["key"])>12),
-                 "Có lời giải trong bản chiếu. Cần kiểm thủ công.")
+    if s["pages"]:
+        assessment.guard_slides([q["key"] for q in a["instructor"]],s,slides.render(s))
     core.require(t["fingerprint"]==a["lesson"]==s["lesson"],"Không cùng bản bài dạy.")
     matrix=[]
     for row in t["matrix"]:

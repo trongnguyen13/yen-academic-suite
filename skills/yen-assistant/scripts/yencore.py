@@ -1,4 +1,4 @@
-"""Yen Academic Core 0.8.6. Local simulation only. No profile access."""
+"""Yen Academic Core 0.10.0. Local simulation only. No profile access."""
 import hashlib
 import json
 import os
@@ -53,6 +53,7 @@ INTENTS = {
     "methodology": ("design","Rà thiết kế, mẫu, chỉ báo và điều kiện thu thập."),
     "statistics": ("analysis","Kiểm dữ liệu, tính chỉ số và truy mẫu số."),
     "survey": ("survey","Kiểm thiết kế và quy tắc trước khi phân tích khảo sát."),
+    "survey_article": ("authoring","Đối chiếu dữ liệu, lập bảng, xác nhận phạm vi rồi viết, kiểm chứng và phản biện."),
     "write_results": ("authoring","Rà thiết kế và phân tích, chờ xác nhận trước khi viết kết quả."),
     "curriculum": ("curriculum","Đề xuất đề cương, chuẩn đầu ra và minh chứng."),
     "teaching": ("teaching","Lập kế hoạch bài học, hoạt động và học liệu."),
@@ -104,7 +105,7 @@ def plan(intent, entry="assistant", writing=WRITER):
         provider = SPECIALISTS[0 if intent=="verify" else 1]
         steps = [writer if writing!=WRITER and entry=="direct" else provider]
     elif flow in ("authoring","versions"):
-        steps = {"write_review":[literature,writer],"write_results":[method,stats,writer]}.get(intent,[writer])
+        steps = {"write_review":[literature,writer],"write_results":[method,stats,writer],"survey_article":[method,stats,writer]}.get(intent,[writer])
         if flow=="authoring" and writing==WRITER:
             steps.extend(SPECIALISTS)
     return {"owner": owner, "intent": intent, "flow": flow, "summary": label,

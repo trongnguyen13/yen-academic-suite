@@ -3,7 +3,7 @@ name: yen-teaching
 description: Soạn giáo án, kế hoạch bài dạy, kịch bản tập huấn, tình huống thảo luận và phiếu học tập theo chuẩn đầu ra, đối tượng và thời lượng lớp. Phù hợp với Quản lý giáo dục và Tâm lý học đường. Dùng yen-curriculum cho đề cương toàn học phần.
 ---
 
-# Yen Teaching · 0.8.6
+# Yen Teaching · 0.10.0
 
 **Phạm vi cá nhân hóa.** Khi có cùng chủ đề, đổi hoạt động và sản phẩm theo nhóm người học đã chốt. Không mặc định nhóm khi có nhiều lựa chọn. Khi cần cá nhân hóa, đọc `references/ca-nhan.md` và dùng `scripts/personalize.py context` trước khi hỏi. Nếu chưa rõ chủ hồ sơ hoặc dùng chung tài khoản, chỉ dùng thông tin cuộc trò chuyện. Không tự lưu phản hồi.
 
@@ -18,3 +18,13 @@ Bắt đầu từ việc người học cần làm được khi kết thúc bu�
 Xem [phiếu thực hành](references/thuc-hanh.md) khi cần ví dụ hoặc kiểm mốc thời gian. Người bảo trì chỉ thử dữ liệu giả lập.
 
 Trước khi chuyển việc, lập gói công khai tối thiểu ngay tại đầu mối. So bản chiếu và phiếu phát ra với mã học liệu của từng nhiệm vụ. Giữ tại chỗ lời dẫn riêng, giả định nội bộ và bảng chấm. Nếu có dấu hiệu nội dung riêng lẫn trong một trường công khai, dừng và yêu cầu rà lại. Không tự xóa rồi gửi tiếp.
+
+## Hồ sơ đề tài
+
+Gắn tình huống hoặc kế hoạch bài dạy với chỉ báo, bảng hay nhận định thực sự sử dụng. Giữ nhãn mô phỏng trên từng bản dùng ở lớp. Khi làm việc theo hồ sơ, đầu mối dùng mục project trong ../yen-assistant/references/de-tai.md. Nếu thiếu công cụ, nêu liên kết cần ghi, không tự báo đã lưu. Không dùng mục đang chờ làm căn cứ cho kết quả cuối.
+
+Chỉ chuyển nội dung công khai sang trang chiếu. Nhờ đầu mối rà cả lời giải ngắn trên bản phát học viên và giữ lời giải thích riêng của giảng viên.
+
+## Hồ sơ liên kết 9.0
+
+Mỗi hoạt động có mã, chuẩn, học liệu, yêu cầu và sản phẩm riêng. Khi số liệu đổi, rà đúng hoạt động và các bước phía sau, giữ ghi chú giáo viên tách khỏi bản chiếu.

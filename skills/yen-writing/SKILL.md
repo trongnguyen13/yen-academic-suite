@@ -1,11 +1,11 @@
 ---
 name: yen-writing
-description: Soạn, biên tập và phản biện bài nghiên cứu, báo cáo khoa học, đề cương về quản lý giáo dục và tâm lý học đường theo văn phong Lê Thị Hải Yến. Dùng khi rà tiếng Việt học thuật, văn dịch Anh – Việt, ngữ pháp, nhịp bài dài, so bản sửa với bản gốc, kiểm tra logic, nguồn, trích dẫn và số liệu, nhận xét bảng khảo sát, cập nhật quy ước viết hoặc khôi phục bản thảo Yen Writing. Không dùng cho công văn, truyền thông hay tư vấn tâm lý cá nhân.
+description: Soạn, biên tập và phản biện bài nghiên cứu, báo cáo khoa học, đề cương về quản lý giáo dục và tâm lý học đường theo văn phong học thuật của tác giả. Dùng khi rà tiếng Việt học thuật, văn dịch Anh – Việt, ngữ pháp, nhịp bài dài, so bản sửa với bản gốc, kiểm tra logic, nguồn, trích dẫn và số liệu, nhận xét bảng khảo sát, cập nhật quy ước viết hoặc khôi phục bản thảo Yen Writing. Không dùng cho công văn, truyền thông hay tư vấn tâm lý cá nhân.
 ---
 
 # Yen Writing – Trợ lý viết học thuật
 
-Yen Academic Suite · Phiên bản 2.6.4 · Core 0.8.6 · Văn phong Lê Thị Hải Yến
+Yen Academic Suite · Phiên bản 2.6.9 · Core 0.10.0 · Văn phong học thuật tiếng Việt
 
 **Phạm vi cá nhân hóa.** Chỉ dùng phần văn phong, học thuật và bối cảnh nghiên cứu liên quan đến bài. Kiểm chứng hoặc nhận xét riêng không nạp hồ sơ. Không đưa sở thích tác giả vào phiên phản biện. Khi cần cá nhân hóa, đọc `references/ca-nhan.md` và dùng `scripts/personalize.py context` trước khi hỏi. Nếu chưa rõ chủ hồ sơ hoặc dùng chung tài khoản, chỉ dùng thông tin cuộc trò chuyện. Không tự lưu phản hồi.
 
@@ -84,3 +84,21 @@ Trả bài bằng tiếng Việt trừ khi được yêu cầu khác. Luôn báo
 Khi lưu vào nhóm hoàn thiện, áp dụng bước kiểm hồ sơ trong hướng dẫn quản lý phiên bản. Xác nhận yêu cầu viết không thay cho quyền lưu. Thiếu hồ sơ, thiếu quyền hoặc đang mô phỏng thì dừng ở bản nháp.
 
 Khi chuyển từ nghiên cứu hoặc học liệu, kiểm lại phạm vi cho phép, nguồn còn hiệu lực và đơn vị trong từng câu. Tách việc so mã với kiểm nghĩa. Không dùng bài tập giả lập làm số liệu thật. Phiếu bị ảnh hưởng hoặc sai cấu trúc không được tính. Khi lưu giao, áp dụng bước đối chiếu báo cáo gắn đúng phiên bản trong hướng dẫn quản lý tệp.
+
+## Hồ sơ đề tài
+
+Truy bảng và nguồn trước khi dùng số liệu. Liên kết kết luận với biện pháp và tệp bản thảo. Báo mã bị đổi và bản mới. Giữ câu dài và lặp có chủ đích khi vẫn rõ nghĩa. Khi làm việc theo hồ sơ, đầu mối dùng mục project trong ../yen-assistant/references/de-tai.md. Nếu thiếu công cụ, nêu liên kết cần ghi, không tự báo đã lưu. Không dùng mục đang chờ làm căn cứ cho kết quả cuối.
+
+Với bản gắn hồ sơ, dùng nguyên gói project handoff và kiểm lại --research-root theo references/phien-ban.md. Không bỏ trường basis, không dùng phê duyệt cũ cho bản đã đổi.
+
+## Khảo sát và công trình khoa học
+
+Khi nhận writer.md từ quy trình khảo sát, đọc report.json tương ứng và kiểm mã phiên bản, phạm vi, lỗi, mẫu số, quyền. Phân biệt bài báo mô tả, tham luận và luận văn. Không tự thêm biện pháp vào bài mô tả. Phiếu chuẩn bị và bản đọc đánh dấu dòng không phải xác nhận của tác giả hoặc phiếu phê duyệt. Dừng viết khi chưa chốt phạm vi.
+
+## Khảo sát 8.9.1
+
+Với bài khảo sát, đọc writer.md và phạm vi do đầu mối xác nhận. Ghi đơn vị, tiêu chí chọn mục tiêu, nguồn nhận xét, mẫu số, người thiếu dữ liệu, năm mức khi phù hợp, ô nhỏ và giả định độ nhạy. Cách ly nhận định còn vướng cảnh báo, để chỗ bổ sung. Gắn mã số lặp trong lời văn. Giữ câu dài và lặp từ có chủ đích của tác giả.
+
+## Hồ sơ liên kết 9.0
+
+Đối chiếu DRAFT với đúng bản dữ liệu và các dòng thay đổi. Giữ tách bản làm việc, bản đọc có chú thích và bản sạch. Không tự viết lại, chuyển sang giảng dạy hay phê duyệt từ sản phẩm mô phỏng.

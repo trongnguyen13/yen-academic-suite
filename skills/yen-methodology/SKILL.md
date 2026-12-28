@@ -3,7 +3,7 @@ name: yen-methodology
 description: Thiết kế và rà soát phương pháp nghiên cứu giáo dục, từ câu hỏi và mục tiêu đến chọn mẫu, biến, thang đo, bảng hỏi, phỏng vấn, thu thập dữ liệu và giới hạn đạo đức. Dùng khi cần đối chiếu thiết kế với điều muốn kết luận hoặc chuẩn bị quy tắc phân tích. Không tự viết bài hay xác nhận thủ tục đã làm.
 ---
 
-# Yen Methodology · 0.8.6
+# Yen Methodology · 0.10.0
 
 **Phạm vi cá nhân hóa.** Phân biệt địa bàn ưu tiên với mẫu được duyệt. Hỏi điều còn thiếu về người tham gia, thiết kế và quyền sử dụng dữ liệu. Khi cần cá nhân hóa, đọc `references/ca-nhan.md` và dùng `scripts/personalize.py context` trước khi hỏi. Nếu chưa rõ chủ hồ sơ hoặc dùng chung tài khoản, chỉ dùng thông tin cuộc trò chuyện. Không tự lưu phản hồi.
 
@@ -22,3 +22,19 @@ Dùng [bộ mẫu](references/thu-nghiem.md) và `python -B scripts/methodology.
 Đối chiếu cận trên với kỳ nhớ lại, đơn vị, điều kiện tham gia hoặc trần điểm trong câu hỏi. Dừng khi không khớp.
 
 Khi nhiều mốc cùng đơn vị xuất hiện, phân biệt thời gian theo dõi và kỳ nhớ lại. Nếu không thể gắn từng mốc với đúng câu hỏi, yêu cầu làm rõ trước khi chuyển sang thống kê. Công cụ chỉ rà được một số cách ghi số và đơn vị.
+
+## Hồ sơ đề tài
+
+Lưu nội hàm, cách đo và điều kiện trả lời của từng chỉ báo. Đổi nội hàm phải rà lại lý luận và các phiếu trước khi dùng dữ liệu. Khi làm việc theo hồ sơ, đầu mối dùng mục project trong ../yen-assistant/references/de-tai.md. Nếu thiếu công cụ, nêu liên kết cần ghi, không tự báo đã lưu. Không dùng mục đang chờ làm căn cứ cho kết quả cuối.
+
+## Khảo sát và công trình khoa học
+
+Khi nhập bảng hỏi hoặc chuẩn bị viết từ dữ liệu, dùng references/khao-sat.md và scripts/survey_plan.py để kiểm từ điển, mã đủ điều kiện, nhánh và mẫu số. Xác định rõ đơn vị, loại công trình và mục tiêu phân tích trước khi tính.
+
+## Khảo sát 8.9.1
+
+Dùng scripts/pilot.py trước thử phiếu theo hướng dẫn trong references/khao-sat.md. Cùng Yen Research chốt nội hàm, mẫu, bảo mật và cách kiểm độ ổn định. Tách thiếu A6 với cặp A7 hợp lệ khỏi lỗi số đếm. Yêu cầu giải thích các trường hợp A6–B18, A7–tần suất.
+
+## Hồ sơ liên kết 9.0
+
+Đối chiếu DESIGN với QUESTION, mã công cụ và kỳ. Bàn giao sơ đồ chọn phiếu, điều kiện nhóm, mẫu số và cảnh báo. Mười lăm mục pilot cần minh chứng riêng trước sử dụng thực địa.

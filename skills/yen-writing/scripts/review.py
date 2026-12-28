@@ -80,7 +80,7 @@ def check_detail(rec,prior):
     checked=normalize(rec["checked"])
     generic={"da doc","da xem","dat","khong co loi","da kiem tra","trong pham vi"}
     anchors={"style":r"cau|dien dat|tieng viet|thuat ngu|giong|tu ngu|lap|cum|chu the|van phong|nhip",
-             "method":r"mau|thiet ke|phuong phap|doi tuong|do luong|khai niem|tu bao cao|lua chon|tra loi|phuong an|tieu chi|don vi",
+             "method":r"mau|thiet ke|phuong phap|doi tuong|do luong|khai niem|tu bao cao|lua chon|tra loi|phuong an|tieu chi|don vi|b[0-9]{2}\b.{0,200}\b(?:tan suat|so luot|thang do)",
              "evidence":r"bang|trich|nguon|so lieu|doi chieu|tai lieu|ty le|tinh lai|chung cu",
              "overall":r"tong the|muc tieu|ket luan|lap luan|pham vi|gioi han|cau hoi|dong gop|mo ta|thong diep"}
     if (len(checked.split())<6 or normalize(rec["limits"]).strip(". ") in generic

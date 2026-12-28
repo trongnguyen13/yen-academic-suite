@@ -3,7 +3,7 @@ name: yen-curriculum
 description: Thiết kế hoặc rà soát chương trình, đề cương học phần, chuyên đề bồi dưỡng, chuẩn đầu ra và ma trận liên kết mục tiêu với nội dung, minh chứng. Dùng cho cấp chương trình hoặc học phần. Với tiến trình một tiết đã có chuẩn, dùng yen-teaching.
 ---
 
-# Yen Curriculum · 0.8.6
+# Yen Curriculum · 0.10.0
 
 **Phạm vi cá nhân hóa.** Phân biệt học phần sinh viên với chuyên đề bồi dưỡng cán bộ quản lý. Chuẩn chính thức phải có tài liệu gốc. Khi cần cá nhân hóa, đọc `references/ca-nhan.md` và dùng `scripts/personalize.py context` trước khi hỏi. Nếu chưa rõ chủ hồ sơ hoặc dùng chung tài khoản, chỉ dùng thông tin cuộc trò chuyện. Không tự lưu phản hồi.
 
@@ -19,3 +19,11 @@ Khi được giao một phần việc, trả lại đầu mối. Khi gọi trự
 Xem [mẫu và cách kiểm](references/thuc-hanh.md) khi cần đối chiếu độ phủ hoặc thử ngoại tuyến.
 
 Ghi hành động cần quan sát và sản phẩm cho từng chuẩn. Mẫu thử phân biệt DISTINGUISH (phân biệt), CALCULATE (tính toán) và INTERPRET (diễn giải). Với hành động khác, nêu nhu cầu rà chuyên môn. Không tự ép chuẩn gốc theo ba mã thử.
+
+## Hồ sơ đề tài
+
+Gắn chuẩn đầu ra với mã nhận định hoặc chỉ báo được dùng. Kiểm tra lại chuẩn khi căn cứ đổi. Khi làm việc theo hồ sơ, đầu mối dùng mục project trong ../yen-assistant/references/de-tai.md. Nếu thiếu công cụ, nêu liên kết cần ghi, không tự báo đã lưu. Không dùng mục đang chờ làm căn cứ cho kết quả cuối.
+
+## Hồ sơ liên kết 9.0
+
+Nhận câu hỏi và đơn vị từ DESIGN, chốt người học, thời lượng, chuẩn và minh chứng. Chỉ lấy trường tổng hợp thực sự cần cho bài. Truy từng chuẩn vào ma trận hoạt động.

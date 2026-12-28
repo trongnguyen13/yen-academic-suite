@@ -90,7 +90,7 @@ def read_record(root, key, verify=False):
     return record, src
 
 
-def check_release(root, parent, approval):
+def check_release(root, parent, approval, research_root=None):
     check(root)
     require(approval and parent and parent.startswith("nhap/"),
             "Cần bản cha nhap/v… và hồ sơ --approval. Chưa được lưu giao.")
@@ -104,17 +104,17 @@ def check_release(root, parent, approval):
             metadata, path = read_record(root, report_id, verify=True)
             require(metadata["from"]==parent and path.suffix.lower()==".json","Sai bản cha hoặc định dạng báo cáo.")
             report_record = (metadata,json.loads(path.read_bytes()))
-        result = assess(packet, root.name, parent, draft["sha256"], report_record)
+        result = assess(packet, root.name, parent, draft["sha256"], report_record, research_root)
     except ImportError as exc:
         raise ValueError("Thiếu công cụ kiểm hồ sơ. Dừng lưu giao.") from exc
     return result, packet
 
 
-def save(root, kind, src, note, parent=None, expected=None, approval=None):
+def save(root, kind, src, note, parent=None, expected=None, approval=None, research_root=None):
     require(note.strip(), "Cần mô tả thay đổi và lý do.")
     require(src.is_file() and src.name.lower() != "thong-tin.json", "Tệp đầu vào không phù hợp.")
     if kind == "giao":
-        release, packet = check_release(root, parent, approval)
+        release, packet = check_release(root, parent, approval, research_root)
         require(release["can_save_final"], "Không thể lưu giao từ mô phỏng.")
         expected = release["sha256"]
         require(digest(src) == expected, "Tệp giao khác bản được duyệt.")
@@ -176,6 +176,8 @@ def main():
     dry = commands.add_parser("check-release")
     dry.add_argument("key")
     dry.add_argument("--approval", type=Path, required=True)
+    for cmd in (add,dry):
+        cmd.add_argument("--research-root",type=Path)
     restore = commands.add_parser("restore")
     restore.add_argument("key")
     args = parser.parse_args()
@@ -192,9 +194,9 @@ def main():
             return
         check(root)
         if args.command == "save":
-            save(root, args.kind, args.file.expanduser(), args.note, args.parent, approval=args.approval)
+            save(root, args.kind, args.file.expanduser(), args.note, args.parent, approval=args.approval, research_root=args.research_root)
         elif args.command == "check-release":
-            summary, _ = check_release(root, args.key, args.approval)
+            summary, _ = check_release(root, args.key, args.approval, args.research_root)
             print(json.dumps(summary, ensure_ascii=False))
         elif args.command == "list":
             history(root)

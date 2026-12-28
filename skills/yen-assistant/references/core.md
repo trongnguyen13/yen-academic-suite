@@ -1,4 +1,4 @@
-# Core 0.8.6 · hướng dẫn chạy
+# Core 0.10.0 · hướng dẫn chạy
 
 Bản cài chứa `scripts/yen.py`, `scripts/yencore.py`, ba lược đồ và các mẫu giả lập. Trong cây nguồn của bộ phát triển, dùng `core/scripts/yen.py` từ gốc dự án. Thay `<cli>` bằng đường dẫn tuyệt đối tới tệp tương ứng. Dùng Python 3.9+ và jsonschema hỗ trợ Draft 2020-12 cho phần hợp đồng. Không cài gói tự động hoặc lược bỏ kiểm tra nếu thiếu. Không cần mạng. Không dùng tệp hay thông tin thật làm dữ liệu mô phỏng.
 
@@ -38,7 +38,7 @@ python -B "<cli>" --root "<thư mục thử>" --project DEMO01 --rev 6 receive
 
 Trong bộ mẫu, D01 và D02 là hai bản trọn vẹn. Chuyển bản sẽ bắt đầu lại cả bốn vai trò vì không có bản kê phần sửa. Lịch sử phiếu cũ vẫn còn để chống trùng. Dùng vùng thử mới cho 0.6.0, giữ riêng trạng thái mô phỏng 0.2.0, 0.3.0, 0.4.0 và 0.5.0 với công cụ tương ứng.
 
-Lệnh `route` mô tả kế hoạch chuẩn 2.6.4. Dùng `route write --writing 2.5` để thử đường quay lui. Kế hoạch không chứng minh đã cài skill hay đã có phê duyệt. Kiểm tra các tệp của bản cài trước khi thực hiện.
+Lệnh `route` mô tả kế hoạch chuẩn 2.6.9. Dùng `route write --writing 2.5` để thử đường quay lui. Kế hoạch không chứng minh đã cài skill hay đã có phê duyệt. Kiểm tra các tệp của bản cài trước khi thực hiện.
 
 ## Tài liệu và nghiên cứu
 
@@ -75,3 +75,20 @@ Khi không thể lấy lại phiếu hợp lệ, chạy lệnh sau với revisio
     python -B "<cli>" --root "<thư mục thử>" --project DEMO01 --rev 7 discard R07 SESSION07 invalid_receipt
 
 Đọc lại status, dùng dispatch với revision mới. Chỉ giao lại cùng vai trò cho phiên mới. Không phát lại mã đã loại. Từ chối phiếu đến muộn. Không tự đếm thêm lượt. Nếu đã có phiếu incomplete hợp lệ, nhận bằng receive theo quy trình cũ.
+
+## Hồ sơ đề tài liên kết 9.0
+
+Dành riêng cho bài báo mô phỏng DN-GDCN 2.0. Sử dụng một thư mục riêng, có quyền lưu và ngoài thư mục cài. Truy vấn chính là phân biệt ghi nhận và đối chiếu trên nhóm phiếu giáo viên. Đầu vào CSV, Excel, --plan, --roles, --article và --checks theo references/khao-sat.md. Nếu muốn tạo bản sao đầy đủ của bản thảo, phải có quyền và thêm --annotate. Khi không có quyền lưu các đầu ra thì chỉ hướng dẫn quy trình.
+
+~~~text
+<cli> dossier --csv GV=gv.csv --csv QL=ql.csv --article draft.md --checks checks.json --out v1
+<cli> dossier --csv GV=gv2.csv --csv QL=ql.csv --article draft.md --checks checks.json --previous v1/dossier.json --out v2
+<cli> dependencies v2/dossier.json SLIDE4
+<cli> dependencies v2/dossier.json GV.GH21.B03_C --impact
+~~~
+
+Hồ sơ dùng phiên bản tách riêng và ghép theo dấu bản trước. Không sửa trực tiếp tệp đã chốt. Lệnh dependencies kiểm lại danh sách tệp của chính bản được đọc. Dấu băm phát hiện thay đổi, không xác thực tác giả. Sơ đồ dùng quan hệ phụ thuộc đã khai, không kết luận mọi thay đổi ngữ nghĩa. Tệp --previous ở đây là dossier.json, khác report.json của pipeline. Không chuyển đổi hay ghi đè hồ sơ project 1.2. Có thể dùng project riêng để xử lý biên bản và bốn lượt đọc. Hồ sơ mới không tự tính các lượt ấy.
+
+CATALOG mặc định gồm hai phiếu quy tắc giả lập, không phải tài liệu khoa học. --catalog nhận danh mục mô phỏng 0.5 cùng đề tài, S90 với chủ đề MOC và TC. Chốt quyền dùng và phiên bản trước khi nhập. Bản đầu kiểm đường đi. Khi lập bản mới, giữ cùng kế hoạch. Nếu nguồn bị thu hồi, dừng sử dụng cả các sản phẩm trước phụ thuộc nguồn, không lấy tệp cũ thay thế.
+
+Mở index.html nội bộ, kiểm từng dòng và cảnh báo. Tài liệu người học chỉ gồm student.md và slides.html sau khi kiểm tra. Không chuyển dossier.json, index.html, phiếu chấm, ghi chú hay bài có chú thích cho học viên hoặc người đọc độc lập. Các lệnh chỉ tạo bản thử theo quy tắc. Không tự xác nhận quyền, phê duyệt nội dung, chấm điểm hoặc gửi đăng.

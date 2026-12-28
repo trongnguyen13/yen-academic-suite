@@ -3,7 +3,7 @@ name: yen-statistics
 description: Kiểm dữ liệu khảo sát giáo dục, chọn cách phân tích, tính tỷ lệ và thống kê mô tả, đọc bảng kết quả, xem xét điều kiện kiểm định và giới hạn diễn giải. Dùng khi cần truy một con số về bảng, câu hỏi, mẫu số hoặc quy tắc tính. Không dùng để tự sửa số liệu, suy chẩn đoán hoặc viết thay phần kết quả.
 ---
 
-# Yen Statistics · 0.8.6
+# Yen Statistics · 0.10.0
 
 **Phạm vi cá nhân hóa.** Chỉ dùng quy tắc về dữ liệu và trình bày. Không suy đoán cách mã hóa, phần mềm hay kết quả từ sở thích. Khi cần cá nhân hóa, đọc `references/ca-nhan.md` và dùng `scripts/personalize.py context` trước khi hỏi. Nếu chưa rõ chủ hồ sơ hoặc dùng chung tài khoản, chỉ dùng thông tin cuộc trò chuyện. Không tự lưu phản hồi.
 
@@ -22,3 +22,21 @@ Xem [hướng dẫn tính từ phiếu giả lập](references/thu-nghiem.md). C
 Kiểm đồng thời các ô sai trước khi tính, báo mã dòng và mã câu. Nêu rõ đã so với câu hỏi nghiên cứu gốc hay chỉ kiểm hồ sơ thiết kế và bảng.
 
 Khi bàn giao kết quả nhiều lựa chọn, giữ số người hợp lệ, số lượt, mã dòng giả lập để kiểm nội bộ, bảng và cột. Chỉ đưa số tổng hợp được phép vào học liệu. Gắn từng tỷ lệ với loại mẫu số, cách làm tròn và giới hạn tự báo cáo. Không đổi từ lượt sang người trong lời dẫn.
+
+## Hồ sơ đề tài
+
+Gắn biến với phiên bản chỉ báo, tệp, cột, điều kiện lọc và mẫu số theo nhóm. Khi nội hàm đổi, không gán ý nghĩa mới cho cột cũ. Khi làm việc theo hồ sơ, đầu mối dùng mục project trong ../yen-assistant/references/de-tai.md. Nếu thiếu công cụ, nêu liên kết cần ghi, không tự báo đã lưu. Không dùng mục đang chờ làm căn cứ cho kết quả cuối.
+
+Với tỷ lệ một cột từ CSV, chạy project recalculate theo hướng dẫn của đầu mối để lưu từng phép tính gốc và lần tính lại. Không gỡ cảnh báo bằng ghi chú hoặc áp dụng cách đếm này cho bảng ghép cặp.
+
+## Khảo sát và công trình khoa học
+
+Với Excel hoặc CSV, dùng references/khao-sat.md và scripts/survey_analysis.py. Phân biệt lệnh này với yenstats.py chỉ dành cho mẫu cũ. Trả riêng dòng lỗi, phân bố từng mức, mẫu số và giới hạn. Khi sửa dữ liệu, chạy lại với --previous và đối chiếu cả các đoạn chưa gắn mã.
+
+## Khảo sát 8.9.1
+
+Đọc references/khao-sat.md. Đối chiếu kỳ và nhóm, kiểm tổng cặp A7, báo trống theo A6, trung vị và tỷ lệ theo lượt. Các kịch bản độ nhạy DN200 chỉ dùng cho giả lập tương ứng. Giữ cảnh báo tách khỏi lỗi. Đưa số liệu theo từng mã, bảng chéo và giới hạn sang phiếu chuẩn bị bản thảo.
+
+## Hồ sơ liên kết 9.0
+
+Dùng kết quả pipeline đúng bản để liên kết từng mã facts với nhóm và cột nguồn. Khi đổi dữ liệu, tính lại bảng chéo trên từng phiếu, kể cả khi phân bố biên giữ nguyên. Chỉ gửi số tổng hợp được phép cho luồng giảng dạy.

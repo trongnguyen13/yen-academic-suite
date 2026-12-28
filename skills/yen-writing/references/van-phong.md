@@ -1,6 +1,6 @@
 # Văn phong và đoạn đối chiếu
 
-Căn cứ là bài của Lê Thị Hải Yến về chiến lược ứng phó với stress của giáo viên mầm non tại thành phố Biên Hoà, tỉnh Đồng Nai (bản ngày 4-3-2022). Dấu hiệu rõ nhất nằm ở cách tác giả lý giải một khái niệm bằng công việc và các mối quan hệ của người trong trường. Các đoạn minh hoạ dưới đây được viết mới với tình huống giả định.
+Căn cứ là bài mẫu do tác giả cung cấp. Dấu hiệu rõ nhất nằm ở cách tác giả lý giải một khái niệm bằng công việc và các mối quan hệ của người trong trường. Các đoạn minh hoạ dưới đây được viết mới với tình huống giả định.
 
 ## Nhận ra giọng tác giả
 

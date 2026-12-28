@@ -1,4 +1,4 @@
-"""Yen Academic Suite / Phase 7.1 · chạy mô phỏng ngoại tuyến."""
+"""Yen Academic Suite / Hồ sơ đề tài và mô phỏng ngoại tuyến."""
 import argparse
 import json
 from pathlib import Path
@@ -45,8 +45,8 @@ def demo():
 
 def entry(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--root", type=Path, help="Vùng thử riêng, chỉ dùng dữ liệu giả.")
-    parser.add_argument("--project", help="Mã đề tài thử như DEMO01.")
+    parser.add_argument("--root", type=Path, help="Thư mục hồ sơ cục bộ. Lệnh ngoài project chỉ dùng dữ liệu giả.")
+    parser.add_argument("--project", help="Mã đề tài, ví dụ DEMO01.")
     parser.add_argument("--rev", type=int, help="Số revision hiện hành khi thay đổi trạng thái.")
     cmds = parser.add_subparsers(dest="action", required=True)
     cmds.add_parser("demo", help="Chạy ví dụ rồi tự dọn vùng tạm.")
@@ -76,7 +76,26 @@ def entry(argv=None):
     cmds.add_parser("draft").add_argument("code",choices=["D01","D02"])
     for name in ("verify","dispatch","packet","receive"):
         cmds.add_parser(name)
+    import survey_analysis,pilot,dossier
+    dossier.configure(cmds.add_parser("dossier",help="Hồ sơ mô phỏng liên kết 12 skill."))
+    links=cmds.add_parser("dependencies",help="Xem căn cứ hoặc tác động trên hồ sơ đã lưu.")
+    links.add_argument("file",type=Path)
+    links.add_argument("key")
+    links.add_argument("--impact",action="store_true")
+    pilot.configure(cmds.add_parser("pilot",help="Lập và rà hồ sơ thử phiếu theo vai trò."))
+    survey_analysis.configure(cmds.add_parser("pipeline",help="Từ CSV, XLSX tới bảng và đối chiếu bản thảo."))
+    register=cmds.add_parser("project",help="Quản lý đề tài, truy nguồn và xem ảnh hưởng.")
+    import project as registry
+    register.add_argument("operation",choices=registry.READS+registry.WRITES)
+    register.add_argument("item",nargs="?")
     a=parser.parse_args(argv)
+    if a.action=="dossier":return dossier.make(a)
+    if a.action=="dependencies":return dossier.trace(a.file,a.key,a.impact)
+    if a.action=="pilot":return pilot.run(a)
+    if a.action=="pipeline":
+        return survey_analysis.execute(a)
+    if a.action=="project":
+        return registry.cli(a)
     if a.action=="demo":
         return demo()
     if a.action=="sources":

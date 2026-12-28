@@ -3,7 +3,7 @@ name: yen-slides
 description: Thiết kế bài trình chiếu học thuật, slide bài giảng và ghi chú thuyết trình từ nội dung đã được xác nhận, có thời lượng và nguồn. Hỗ trợ bản xem thử HTML ngoại tuyến bằng dữ liệu giả lập.
 ---
 
-# Yen Slides · 0.8.6
+# Yen Slides · 0.10.0
 
 **Phạm vi cá nhân hóa.** Chỉ dùng gợi ý về nhóm người học và phương pháp trình bày. Không chiếu hồ sơ, đáp án hay thông tin nội bộ lên slide. Khi cần cá nhân hóa, đọc `references/ca-nhan.md` và dùng `scripts/personalize.py context` trước khi hỏi. Nếu chưa rõ chủ hồ sơ hoặc dùng chung tài khoản, chỉ dùng thông tin cuộc trò chuyện. Không tự lưu phản hồi.
 
@@ -17,3 +17,17 @@ Xác định đối tượng, mục tiêu, thời gian gồm cả tương tác, 
 Đầu mối giữ quyền lưu. Người bảo trì chỉ dùng dữ liệu giả lập. Xem [cách dựng và kiểm](references/thuc-hanh.md) cho bài mẫu ngoại tuyến.
 
 Chỉ nhận gói công khai đã rà từ đầu mối. Không yêu cầu toàn bộ kế hoạch bài dạy, danh sách lớp hay ghi chú riêng để dựng trang. Đầu mối giữ ghi chú giảng viên theo mã hoạt động ở máy. Kiểm nguồn, nhãn đơn vị và bảng thực tế trên từng trang trước khi cho xem. Nếu nghi có thông tin nội bộ, dừng xuất và báo vị trí.
+
+## Hồ sơ đề tài
+
+Gắn số trang chiếu với bảng hoặc nhận định đã dùng. Kiểm tra lại hình, số, ghi chú và nhãn mô phỏng khi có thay đổi. Khi làm việc theo hồ sơ, đầu mối dùng mục project trong ../yen-assistant/references/de-tai.md. Nếu thiếu công cụ, nêu liên kết cần ghi, không tự báo đã lưu. Không dùng mục đang chờ làm căn cứ cho kết quả cuối.
+
+Đầu mối đối chiếu riêng tệp HTML xuất với đáp án, kiểm cả số có đơn vị và đáp án ngắn trong ngữ cảnh. Không đưa đáp án vào gói trình chiếu. Rà thủ công bản PDF hoặc PowerPoint trước khi dùng.
+
+## Khảo sát và công trình khoa học
+
+Nếu dữ liệu khảo sát thay đổi, kiểm lại mã gắn với từng trang, cả phần chưa gắn mã và ghi chú thuyết trình. Chỉ dùng bản số liệu đã được đối chiếu lại.
+
+## Hồ sơ liên kết 9.0
+
+Chỉ dựng từ gói công khai của bài dạy đã kiểm cùng phiên bản. Đối chiếu SLIDE theo mã hoạt động và nguồn số liệu. Khi có thay đổi cần rà nội dung trước khi sử dụng. Không lấy đáp án hoặc ghi chú giảng viên.

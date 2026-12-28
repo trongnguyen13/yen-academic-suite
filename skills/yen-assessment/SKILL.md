@@ -3,7 +3,7 @@ name: yen-assessment
 description: Xây dựng và rà ma trận đề, câu hỏi, đáp án, bảng tiêu chí đánh giá (rubric), thang điểm và phản hồi học tập dựa trên chuẩn đầu ra và minh chứng. Không dùng cho chẩn đoán tâm lý, kiểm chứng nguồn hoặc phản biện bài báo.
 ---
 
-# Yen Assessment · 0.8.6
+# Yen Assessment · 0.10.0
 
 **Phạm vi cá nhân hóa.** Chọn minh chứng theo người học và chuẩn đã xác nhận. Không điều chỉnh điểm số theo sở thích. Khi cần cá nhân hóa, đọc `references/ca-nhan.md` và dùng `scripts/personalize.py context` trước khi hỏi. Nếu chưa rõ chủ hồ sơ hoặc dùng chung tài khoản, chỉ dùng thông tin cuộc trò chuyện. Không tự lưu phản hồi.
 
@@ -17,3 +17,13 @@ Xác định mục đích đánh giá, chuẩn cần đo, trình độ, thời l
 Với công việc được chuyển giao, dùng đúng mã yêu cầu và phiên bản kế hoạch. Trả kết quả cho đầu mối. Không gửi ra ngoài hay lưu hồ sơ. Người bảo trì chỉ dùng dữ liệu giả lập. Xem [ví dụ phân mức](references/thuc-hanh.md) khi cần thử độ phủ.
 
 Với từng câu, đối chiếu hành động của chuẩn với động từ trong chỉ dẫn, sản phẩm, tiêu chí và học liệu thực sự được giao. Đọc lại lời giải theo đúng nhóm và đơn vị. Không tìm đáp án theo thứ tự. Nếu chưa khớp, ghi rõ phần chưa đo. Không chuyển bất kỳ đáp án nào cho công cụ dựng trang.
+
+## Hồ sơ đề tài
+
+Liên kết câu hỏi, đáp án và tiêu chí chấm với các mã được dùng. Rà lại cả đáp án nếu điều kiện đo hoặc mẫu số thay đổi. Khi làm việc theo hồ sơ, đầu mối dùng mục project trong ../yen-assistant/references/de-tai.md. Nếu thiếu công cụ, nêu liên kết cần ghi, không tự báo đã lưu. Không dùng mục đang chờ làm căn cứ cho kết quả cuối.
+
+Rà đề công khai với cả đáp án ngắn, số kèm đơn vị, dấu thập phân, lời giải đổi cách viết. Phân biệt số cho sẵn trong đề với lời giải. Đọc thủ công cả bản xuất và bản in trước khi phát.
+
+## Hồ sơ liên kết 9.0
+
+Truy từ từng câu hỏi tới hoạt động và chuẩn, so bản bài dạy, kiểm thang và gợi ý chấm. Không gửi đáp án hoặc hướng dẫn chấm sang học liệu người học.

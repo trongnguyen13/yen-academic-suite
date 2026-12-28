@@ -8,6 +8,7 @@ BASE=Path(__file__).resolve().parents[1]
 if BASE.name=="core":
     sys.path.insert(0,str(BASE.parent/"skills/yen-reviewer/scripts"))
 import review
+import evidence_gate
 
 
 def require(ok,message):
@@ -19,7 +20,18 @@ def fields(obj,names):
     require(isinstance(obj,dict) and set(obj)==set(names.split()),"Sai hồ sơ, cần "+names)
 
 
-def assess(packet,folder,parent,fingerprint,report_record=None):
+def current_handoff(root,project):
+    # The root is supplied by the operator, never taken from the document being checked.
+    import subprocess
+    require(root and Path(root).is_absolute(),"Cần --research-root để đối chiếu hồ sơ hiện hành.")
+    cli=BASE/"scripts/yen.py" if BASE.name=="core" else BASE.parent/"yen-assistant/scripts/yen.py"
+    require(cli.is_file(),"Cần Yen Assistant cùng bộ để kiểm tra hồ sơ đề tài.")
+    result=subprocess.run([sys.executable,"-B","-X","utf8",str(cli),"--root",str(root),
+                           "--project",project,"project","handoff"],capture_output=True)
+    require(result.returncode==0,"Hồ sơ đã đổi hoặc chưa đủ điều kiện bàn giao.")
+    return json.loads(result.stdout)
+
+def assess(packet,folder,parent,fingerprint,report_record=None,research_root=None):
     from jsonschema import Draft202012Validator
     def valid(name,obj):
         schema=json.loads((BASE/"schemas"/(name+".schema.json")).read_bytes())
@@ -34,7 +46,10 @@ def assess(packet,folder,parent,fingerprint,report_record=None):
             and brief["scope"].strip() and brief["limitations"].strip(),"Chưa xác nhận đúng yêu cầu.")
     mode=brief["mode"]
     verification=packet["verification"]
-    fields(verification,"mode project brief draft sha256 report evidence exceptions manual_review")
+    structured="basis" in verification
+    fields(verification," ".join(evidence_gate.FIELDS)+" report" if structured else
+           "mode project brief draft sha256 report evidence exceptions manual_review")
+    require(structured or brief["mode"]=="simulation","Cần kiểm chứng từng nhận định cho bản thực địa.")
     require(verification["sha256"]==fingerprint and verification["exceptions"]==[]
             and verification["manual_review"]==[] and isinstance(verification["report"],str)
             and verification["report"].strip(),"Chưa xử lý hết ngoại lệ hoặc thiếu báo cáo kiểm chứng.")
@@ -42,18 +57,25 @@ def assess(packet,folder,parent,fingerprint,report_record=None):
     binding.update(draft=verification["draft"],sha256=fingerprint)
     require(all(verification[k]==v for k,v in binding.items()),"Sai bản kiểm chứng.")
     # Legacy synthetic receipts remain inspectable, never eligible for saving.
-    legacy=mode=="simulation" and verification["report"]=="SIM-E01" and report_record is None
+    legacy=not structured and mode=="simulation" and verification["report"]=="SIM-E01" and report_record is None
     if not legacy:
         require(re.fullmatch("kiem/v[0-9]{4,}",verification["report"]) and report_record is not None,
                 "Thiếu báo cáo kiểm chứng có mã phiên bản.")
         meta,report=report_record
         require(meta["id"]==verification["report"] and meta["from"]==parent,
                 "Báo cáo không gắn với bản nháp này.")
-        fields(report,"mode project brief draft sha256 evidence exceptions manual_review findings")
-        require(all(report[k]==v for k,v in verification.items() if k!="report")
-                and isinstance(report["findings"],list) and report["findings"]
-                and all(isinstance(v,str) and v.strip() for v in report["findings"]),
-                "Báo cáo khác hồ sơ hoặc chưa ghi kết quả đối chiếu.")
+        expected={k:v for k,v in verification.items() if k!="report"}
+        if structured:
+            evidence_gate.validate(report,expected)
+            if report["output"] is not None:
+                now=current_handoff(research_root,brief["project"])
+                require(now==dict(report=report,verification=expected,reviews=packet["reviews"]),
+                        "Báo cáo hoặc phiếu đọc khác hồ sơ hiện hành.")
+        else:
+            fields(report,"mode project brief draft sha256 evidence exceptions manual_review findings")
+            require(all(report[k]==v for k,v in expected.items()) and isinstance(report["findings"],list)
+                    and report["findings"] and all(isinstance(v,str) and v.strip() for v in report["findings"]),
+                    "Báo cáo mô phỏng cũ khác hồ sơ.")
     permission=packet["permission"]
     fields(permission,"mode project brief draft sha256 by decision action")
     require(all(permission[k]==v for k,v in binding.items()) and permission["by"]=="academic_user"
@@ -79,5 +101,5 @@ def assess(packet,folder,parent,fingerprint,report_record=None):
                 "Phiếu chưa đạt, khác đích hoặc trùng phiên.")
         review.check_detail(rec,passed)
         passed.append(rec)
-    return dict(**binding,parent=parent,valid_reviews=len(passed),report_bound=not legacy,can_save_final=mode=="live" and not legacy,
+    return dict(**binding,parent=parent,**({"basis":verification["basis"]} if structured else {}),valid_reviews=len(passed),report_bound=not legacy,can_save_final=mode=="live" and not legacy,
                 can_publish=False)

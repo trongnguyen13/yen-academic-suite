@@ -3,7 +3,7 @@ name: yen-verifier
 description: Kiểm chứng độc lập tài liệu tham khảo, trích dẫn, diễn giải, số liệu và bảng thống kê trong bài nghiên cứu giáo dục. Dùng khi cần báo cáo đối chiếu nguồn, kiểm tra tỷ lệ hoặc xác minh một nhận định. Không tự biên tập bản thảo.
 ---
 
-# Yen Verifier · 0.8.6
+# Yen Verifier · 0.10.0
 
 **Phạm vi cá nhân hóa.** Không mở hồ sơ cá nhân dù gọi riêng hay qua trợ lý. Chỉ đối chiếu với nguồn được phép và quy tắc kiểm chứng chung.
 
@@ -18,3 +18,21 @@ description: Kiểm chứng độc lập tài liệu tham khảo, trích dẫn, 
 Một yêu cầu chỉ kiểm chứng dừng ở báo cáo. Khi một quy trình khác cần phản biện, không đưa phán quyết hoặc báo cáo này vào gói người đọc độc lập. Chỉ chuyển bằng chứng được phép và phiên bản hiện tại.
 
 Với tỷ lệ, lưu mã bảng, cột và phương án, tử số, mẫu số, nhóm đủ điều kiện, đơn vị và quy tắc làm tròn. Kiểm riêng câu diễn giải. Khớp mã tài liệu hoặc phép chia vẫn chờ kiểm nguồn hoặc đơn vị. Xem cách dùng metric trong hướng dẫn công cụ.
+
+## Hồ sơ đề tài
+
+Đối chiếu từng nhận định với đúng vị trí, nội dung và bản dữ liệu trong trace. Nêu mẫu số, ngoại lệ, giới hạn, mục chưa kiểm. Trả báo cáo theo basis cho bản cụ thể. Mã băm không xác thực nội dung. Khi làm việc theo hồ sơ, đầu mối dùng mục project trong ../yen-assistant/references/de-tai.md. Nếu thiếu công cụ, nêu liên kết cần ghi, không tự báo đã lưu. Không dùng mục đang chờ làm căn cứ cho kết quả cuối.
+
+Với báo cáo chuyển cho Yen Writing, mỗi mã nhận định phải có kết quả riêng gồm claim, status, links và note. Giữ nguyên các mã, dấu căn cứ và vị trí. Chỉ dùng verified khi đã kiểm đủ, ghi rõ trường hợp chưa kiểm và ngừng bàn giao nếu còn mâu thuẫn.
+
+## Khảo sát và công trình khoa học
+
+Đối chiếu thủ công cả những số nằm ngoài các dòng có mã trong báo cáo khảo sát. Khớp số không chứng minh đúng cách diễn giải. Đọc lại quy tắc lọc, các nhóm, mốc thời gian, nguồn, mẫu số và vị trí. Không chuyển thẳng report.json thành báo cáo đã kiểm chứng.
+
+## Khảo sát 8.9.1
+
+Đọc đúng bản report.json của lần tính. Kiểm số trong câu bằng facts và điều kiện đồng thời trên cùng phiếu, kể cả GH05, GH21.B03 và A7. Kiểm cả số lặp, số viết bằng chữ, mẫu số, quan hệ giữa các câu và các dòng unlinked. Nếu dữ liệu thay đổi, rà delta.manual_lines, cảnh báo và các nhận định chưa khai ngay cả khi bảng tổng giữ nguyên. Không ký duyệt theo nhãn khớp.
+
+## Hồ sơ liên kết 9.0
+
+Truy LINE_ về đúng nhóm, cột, mốc và phép tính. So đúng điều kiện của từng phát biểu, đánh dấu điểm chưa liên kết, thu hồi kết quả phụ thuộc khi mẫu số hoặc bản nguồn thay đổi.

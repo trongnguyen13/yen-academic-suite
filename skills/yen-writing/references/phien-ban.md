@@ -53,6 +53,13 @@ Hồ sơ phiên bản 0.1 dùng các trường sau. Có thể xem tệp mẫu ex
 
 ## Ràng buộc báo cáo từ 2.6.3
 
-Khi lưu giao, verification.report phải trỏ tới bản kiem/vNNNN đã được lưu dưới cùng bản cha nhap/vNNNN. Tệp JSON báo cáo gồm mode, project, brief, draft, sha256, evidence, exceptions, manual_review khớp phiếu và findings là danh sách kết quả đối chiếu cụ thể. Công cụ đọc lại bản cha, nội dung và dấu kiểm đã lưu. Thiếu tệp, tệp đã đổi, sai bản cha hoặc khác phạm vi thì dừng. Không khai mã thay cho báo cáo. Đây là kiểm tra liên kết, đầu mối vẫn phải đọc báo cáo và xác minh thẩm quyền.
+Khi lưu giao, verification.report phải trỏ tới bản kiem/vNNNN đã được lưu dưới cùng bản cha nhap/vNNNN. Tệp JSON báo cáo gồm mode, project, brief, draft, sha256, evidence, exceptions, manual_review khớp phiếu và các trường kiểm chứng theo nhận định bên dưới. Công cụ đọc lại bản cha, nội dung và dấu kiểm đã lưu. Thiếu tệp, tệp đã đổi, sai bản cha hoặc khác phạm vi thì dừng. Không khai mã thay cho báo cáo. Đây là kiểm tra liên kết, đầu mối vẫn phải đọc báo cáo và xác minh thẩm quyền.
 
 Duy nhất mẫu SIM-E01 cũ ở chế độ simulation có thể xem lại mà không cần tệp báo cáo. Kết quả báo report_bound=false và không cho lưu giao.
+
+
+## Giao bản từ hồ sơ 1.1
+
+Khi bản viết đã gắn hồ sơ đề tài, lấy kết quả project handoff ở Yen Assistant ngay trước lúc kiểm. Lưu nguyên report dưới bản nháp đang xét, dùng verification kèm mã report là kiem/vNNNN và bốn reviews đúng như được chuyển. Giữ nguyên mọi trường, đặc biệt basis, output và claims. Cung cấp riêng brief đã xác nhận và permission phù hợp. Thêm --research-root THƯ_MỤC_TUYỆT_ĐỐI vào check-release và save giao. Không đổi sang luồng độc lập nếu thiếu căn cứ hay hồ sơ đã đổi. Tệp report, bản cha, nội dung, dữ liệu, phiên đọc hay quyền khác phải dừng.
+
+Bài độc lập không gắn hồ sơ cần cùng cấu trúc kiểm chứng. Chỉ khi đó dùng output là null, basis là SHA-256 của bảng căn cứ đã chốt. Trong verification và report ghi cùng claims ánh xạ từng mã nhận định đến từng mã nguồn hoặc bảng và vị trí. Report có thêm findings, mỗi phần tử gồm claim, status, links và note. Chỉ nhận verified với links đúng mọi vị trí của claim và note mô tả kết quả đã đối chiếu. Kiểm bằng tay độ phủ và dấu căn cứ cho bài độc lập. Báo cáo cũ dạng văn bản tự do chỉ dùng lại trong mô phỏng tương thích, không dùng để lưu bản thực địa.
