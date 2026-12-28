@@ -72,6 +72,8 @@ Nếu không có công cụ trên, sao chép nguyên 12 thư mục con của `sk
 
 ## Bàn giao
 
+Nếu chuyển sang máy mới và đã có tệp ZIP hồ sơ, sau khi cài xong hãy mở cuộc trò chuyện mới và làm theo [hướng dẫn nhập Personal Profile](PERSONAL-PROFILE.md). Chỉ nhập sau khi chính chủ đã xem và xác nhận danh sách. Bộ cài không tự nhập hồ sơ.
+
 Mở lượt mới khi cài xong. Muốn dùng bối cảnh cá nhân, đọc [hướng dẫn cá nhân hóa](PHASE-8.6.md). Không khởi tạo hồ sơ thật trong bước cài đặt.
 
 Báo số skill đã có, số cài mới, đường dẫn, kết quả kiểm tra và lỗi còn lại. Các tình huống chạy thử dùng dữ liệu giả lập. Khi thành công, mời người dùng thử `$yen-assistant` trong lượt mới. Nếu chưa thấy skill, mở lại Codex. Không bắt đầu phỏng vấn hay tạo hồ sơ khi cài đặt.

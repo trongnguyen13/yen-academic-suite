@@ -12,6 +12,18 @@ Hãy cài đủ 12 skill từ https://github.com/trongnguyen13/yen-academic-suit
 
 Nếu phiên chat chỉ truy cập được web, hãy mở Codex trên máy hoặc dùng [bộ cài Windows x64](https://github.com/trongnguyen13/yen-academic-suite/releases/download/v0.11.1/Yen-Academic-Suite-Windows.zip). Giải nén toàn bộ, mở `1-CAI-DAT.cmd`. Gói này có sẵn Python và thư viện cần thiết. [Xem hướng dẫn cài đặt](INSTALL.md).
 
+## Nhập Personal Profile trên máy mới
+
+Sau khi cài đủ 12 skill, chép tệp ZIP hồ sơ vào thư mục riêng trên máy mới. Giữ nguyên tệp ZIP. Mở cuộc trò chuyện mới trong Codex, thay đường dẫn và `demo01` bằng thông tin của bạn rồi dán yêu cầu sau.
+
+```text
+$yen-assistant Tôi muốn nhập Personal Profile của mình từ tệp "D:\HoSo\Yen-Personal-Profile.zip" vào tài khoản cá nhân trên máy này. Bí danh lúc xuất là "demo01". Hãy kiểm tra gói và chỉ cho tôi xem tên các mục mới, đã có và xung đột. Chờ tôi xác nhận trước khi nhập. Không ghi đè thiết lập hiện có.
+```
+
+Nếu danh sách đúng và không có xung đột, trả lời **“Tôi xác nhận nhập các mục mới vừa xem. Sau khi nhập, hãy liệt kê tên các mục đã lưu.”**
+
+[Xem hướng dẫn nhập từng bước, cách tìm bí danh và xử lý xung đột](PERSONAL-PROFILE.md). Nếu chỉ cập nhật bộ skill trên cùng tài khoản và máy, bạn không cần nhập lại hồ sơ.
+
 ## Kiểm tra học thuật · Phase 9.1.1
 
 Rà nguồn, câu hỏi, mẫu số, ví dụ và giới hạn diễn giải. Mở academic.md trong hồ sơ mới để xem kết quả. Xem [cách dùng và giới hạn](PHASE-9.1.1.md).

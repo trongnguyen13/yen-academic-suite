@@ -1,0 +1,80 @@
+# Nhập Personal Profile vào Yen Academic Suite
+
+Dùng hướng dẫn này khi chuyển sang máy mới hoặc khôi phục các thiết lập còn thiếu từ một bản xuất. Nếu chỉ nâng cấp bộ skill trên cùng máy và tài khoản, bạn không cần nhập lại.
+
+## 1. Chuẩn bị trên máy nhận
+
+- [Cài đủ 12 skill](INSTALL.md) rồi mở cuộc trò chuyện mới trong Codex trên **máy nhận**, bằng tài khoản cá nhân của bạn. Nếu dùng chung tài khoản với người khác, hãy chuyển sang tài khoản riêng trước.
+- Chép tệp ZIP hồ sơ đã xuất vào thư mục riêng, ví dụ `D:\HoSo\Yen-Personal-Profile.zip`. **Không giải nén hồ sơ.** Tệp `Yen-Academic-Suite-Windows.zip` là bộ cài, còn tệp hồ sơ là bản xuất riêng từ máy cũ.
+- Dùng đúng bí danh đã đặt lúc xuất, kể cả chữ hoa, chữ thường và dấu tiếng Việt. Nếu quên, bạn có thể mở ZIP của mình bằng trình xem tệp và xem trường `alias` trong `profile.json`. Không sửa hoặc đóng gói lại.
+- Nếu có mã SHA-256 do máy gửi cung cấp, hãy đối chiếu trước khi nhập. Dừng nếu mã khác nhau hoặc chưa rõ gói do ai tạo.
+
+**Hồ sơ ZIP không được mã hóa.** Chuyển qua kênh riêng và giữ bản gốc ở nơi an toàn. Không đưa ZIP lên GitHub hoặc đính kèm vào cuộc trò chuyện. Chỉ cần cung cấp đường dẫn cục bộ cho Codex có quyền đọc tệp trên máy nhận.
+
+### Nếu chưa có tệp ZIP
+
+Trên **máy cũ**, mở Codex và dán yêu cầu sau.
+
+> $yen-assistant Hãy liệt kê tên các mục Personal Profile của tôi để tôi chọn phần cần chuyển. Sau khi tôi xác nhận bí danh, danh sách và nơi lưu riêng, hãy xuất thành Yen-Personal-Profile.zip và cho tôi mã SHA-256.
+
+Gói có thể chứa các tùy chọn về văn phong, học thuật, nghiên cứu, giảng dạy và bản tóm tắt phỏng vấn nếu đã lưu và được chọn. Bản thảo, dữ liệu khảo sát, thư viện SQLite và lịch sử trò chuyện không đi cùng gói.
+
+## 2. Xem trước trong Codex
+
+Thay đường dẫn ví dụ và `demo01` bằng đường dẫn và bí danh của bạn. Sao chép yêu cầu sau.
+
+```text
+$yen-assistant Tôi muốn nhập Personal Profile của mình từ tệp "D:\HoSo\Yen-Personal-Profile.zip" vào tài khoản cá nhân trên máy này. Bí danh lúc xuất là "demo01". Hãy kiểm tra gói và chỉ cho tôi xem tên các mục mới, đã có và xung đột. Chờ tôi xác nhận trước khi nhập. Không ghi đè thiết lập hiện có.
+```
+
+| Kết quả xem trước | Bạn cần làm gì? |
+|---|---|
+| `new` — mục chưa có | Kiểm tra xem bạn có muốn thêm tất cả các mục này không. |
+| `identical` — mục giống hệt | Giữ nguyên. Nếu chỉ có nhóm này, bạn đã có đủ các mục trong gói. |
+| `conflicts` — mục xung đột | Dừng. Khi còn xung đột, công cụ chưa nhập bất kỳ mục nào, kể cả mục mới. |
+
+Nếu chỉ muốn nhập một số mục, hãy xuất lại một gói chỉ gồm các mục đó trên máy cũ.
+
+## 3. Xác nhận và kiểm tra
+
+Khi có mục mới, danh sách đúng và không có xung đột, trả lời trong cùng cuộc trò chuyện như sau.
+
+> Tôi xác nhận nhập các mục mới vừa xem. Sau khi nhập, hãy liệt kê tên các mục đã lưu và cho biết mục nào được giữ nguyên. Không hiển thị nội dung riêng tư.
+
+Kết quả nhập thành công có `applied: true`. Kiểm tra danh sách `available` có đủ các mục đã chọn. Các thiết lập được lưu trong `%USERPROFILE%\.yen-writing` trên Windows, tách khỏi thư mục cài skill. Giữ bản ZIP dự phòng.
+
+Trong lần sử dụng tiếp theo, nêu bí danh và phạm vi được phép dùng. Có thể thử yêu cầu sau.
+
+> $yen-assistant Đây là tài khoản cá nhân của tôi, bí danh demo01. Hãy dùng riêng tùy chọn giảng dạy đã lưu để lập đề cương một buổi học 45 phút về quản lý nhà trường.
+
+## Nếu gặp lỗi
+
+- **Sai chủ hồ sơ hoặc phiên bản.** Kiểm tra bí danh, tài khoản Windows và đúng ZIP hồ sơ. Công cụ nhận gói v1 hoặc v2 và lưu hồ sơ mới theo v2. Không sửa `profile.json` để bỏ qua lỗi.
+- **Thiết lập cũ chưa có bí danh.** Yêu cầu `$yen-assistant` xem trước danh sách bằng `claim`. Chỉ xác nhận nếu tất cả đều thuộc về bạn. Sau đó xem trước gói nhập một lần nữa.
+- **Cùng tên, khác nội dung.** Giữ cả hai bản. Bạn có thể sao lưu hồ sơ máy nhận rồi xuất lại từ máy gửi với các mục còn thiếu. Không xóa hoặc chép đè tệp để ép nhập.
+- **Mã xác nhận hết hiệu lực hoặc tệp thay đổi.** Chạy lại bước xem trước và xác nhận danh sách mới. Không dùng mã của lần trước.
+- **Codex không thấy tệp.** Kiểm tra đường dẫn trên máy nhận và quyền truy cập tệp cục bộ. Phiên chỉ có quyền duyệt web không thể nhập vào tài khoản Windows của bạn.
+
+## Tùy chọn cho người dùng PowerShell
+
+Có thể bỏ qua phần này nếu bạn đã nhập bằng Codex. Ví dụ dưới đây dùng vị trí mặc định của bộ cài Windows 0.11.1. Mở PowerShell ở ngoài thư mục skill. Sửa hai dòng đầu. Nếu đã cài ở nơi khác, đặt `$tool` và `$python` theo đường dẫn thực tế.
+
+```powershell
+$zip = 'D:\HoSo\Yen-Personal-Profile.zip'
+$aliasName = 'demo01'
+$tool = Join-Path $HOME '.agents\skills\yen-assistant\scripts\portable.py'
+$python = Join-Path $HOME '.yen-academic\py31317-r1\python.exe'
+if (-not (Test-Path -LiteralPath $python)) { $python = 'python' }
+
+Get-FileHash -LiteralPath $zip -Algorithm SHA256
+& $python -B -X utf8 $tool --alias $aliasName import $zip
+```
+
+Nếu bộ skill nằm trong `$HOME\.codex\skills`, sửa `$tool` cho đúng thư mục rồi chạy lại. Khi xem trước, `applied: false` là bình thường. Nếu `confirm` là `null`, xem lại bảng ở bước 2. Nếu có mã và bạn đồng ý với danh sách, thay `MA_XEM_TRUOC` bên dưới bằng giá trị `confirm` vừa nhận. Đây là mã xác nhận của lần xem trước, khác với SHA-256 của ZIP.
+
+```powershell
+& $python -B -X utf8 $tool --alias $aliasName import $zip --confirm 'MA_XEM_TRUOC'
+& $python -B -X utf8 $tool --alias $aliasName list
+```
+
+Xem [bảng tên tệp và quy trình bảo trì](skills/yen-assistant/references/bao-tri.md) nếu cần đối chiếu từng mục.
