@@ -1,0 +1,4 @@
+interface:
+  display_name: "Yen Statistics"
+  short_description: "Kiểm dữ liệu, tính chỉ số và truy từng kết quả về mẫu số"
+  default_prompt: "Dùng $yen-statistics kiểm tra bảng, nêu rõ mẫu số, phép tính, dữ liệu thiếu và giới hạn diễn giải của từng chỉ số."

@@ -1,0 +1,19 @@
+---
+name: yen-curriculum
+description: Thiết kế hoặc rà soát chương trình, đề cương học phần, chuyên đề bồi dưỡng, chuẩn đầu ra và ma trận liên kết mục tiêu với nội dung, minh chứng. Dùng cho cấp chương trình hoặc học phần. Với tiến trình một tiết đã có chuẩn, dùng yen-teaching.
+---
+
+# Yen Curriculum · 0.7.1
+
+Xác định cấp thiết kế, người học, yêu cầu đầu vào, tổng thời lượng, sản phẩm cuối và văn bản ràng buộc. Hỏi gộp những thiếu sót có thể làm thay đổi phương án. Nếu được phép giả định, ghi rõ giả định và tiếp tục. Không tự quy đổi tín chỉ hay tiết sang phút.
+
+1. Lập bảng căn cứ. Với chuẩn đã ban hành, giữ nguyên lời, mã, phiên bản, vị trí trong tài liệu và phạm vi áp dụng. Chuẩn chưa có căn cứ phải ghi **đề xuất**, không bịa tên trường, quy chế hay quyết định. Nếu hai bản khác nhau, tách nội dung chờ xác nhận.
+2. Tách mục tiêu chung và việc người học phải thể hiện sau học phần. Đề xuất mỗi chuẩn bằng hành động quan sát được, đối tượng, điều kiện và dấu hiệu đạt. Với chuẩn gốc khó đo, thêm chỉ báo đề xuất bên cạnh, không viết đè.
+3. Xếp các đơn vị học theo kiến thức nền, cơ hội tập và mức độ tự chủ. Nối từng chuẩn tới đơn vị, hoạt động, sản phẩm và cách đánh giá dự kiến. Đối chiếu cả hai chiều, tổng thời lượng và tải công việc. Chỉ ra chuẩn chưa học, chưa đo hoặc đang dựa duy nhất vào bài nhóm.
+4. Trả đúng phần được yêu cầu. Với đề cương trọn vẹn, nêu căn cứ, đầu vào, chuẩn, lịch, ma trận, nguồn học liệu và phần chờ quyết định. Nếu còn thiếu nguồn, ghi vị trí cần bổ sung.
+
+Khi được giao một phần việc, trả lại đầu mối. Khi gọi trực tiếp, chỉ chuyển mã bản và phần cần cho bước tiếp nếu người dùng yêu cầu. Không phỏng vấn hồ sơ, không tự ban hành. Người bảo trì chỉ dùng ví dụ giả lập.
+
+Xem [mẫu và cách kiểm](references/thuc-hanh.md) khi cần đối chiếu độ phủ hoặc thử ngoại tuyến.
+
+Ghi hành động cần quan sát và sản phẩm cho từng chuẩn. Mẫu thử phân biệt DISTINGUISH (phân biệt), CALCULATE (tính toán) và INTERPRET (diễn giải). Với hành động khác, nêu nhu cầu rà chuyên môn. Không tự ép chuẩn gốc theo ba mã thử.

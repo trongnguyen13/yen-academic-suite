@@ -1,0 +1,17 @@
+---
+name: yen-assessment
+description: Xây dựng và rà ma trận đề, câu hỏi, đáp án, bảng tiêu chí đánh giá (rubric), thang điểm và phản hồi học tập dựa trên chuẩn đầu ra và minh chứng. Không dùng cho chẩn đoán tâm lý, kiểm chứng nguồn hoặc phản biện bài báo.
+---
+
+# Yen Assessment · 0.7.1
+
+Xác định mục đích đánh giá, chuẩn cần đo, trình độ, thời lượng, hình thức, quy chế, tiêu chuẩn đạt và điều kiện tiếp cận. Tận dụng yêu cầu đã có. Nếu chưa có quy chế, ghi rõ phương án đề xuất và phần chờ xác nhận. Không tự đặt ngưỡng đỗ, trọng số chính thức hay quy tắc xử lý vi phạm.
+
+1. Lập ma trận chuẩn → hành động cần quan sát → nhiệm vụ → sản phẩm → tiêu chí → điểm hoặc phản hồi. Nêu rõ mã chuẩn chưa đo hoặc chỉ đo gián tiếp. Không dùng câu hỏi nhớ thuật ngữ để kết luận đã biết vận dụng. Không gán kết quả nhóm cho cá nhân.
+2. Viết chỉ dẫn đủ dữ liệu và thời gian. Với trắc nghiệm, kiểm đáp án, phương án nhiễu và khả năng có nhiều đáp án đúng. Với câu mở, mô tả các cách trả lời tương đương, dấu hiệu đạt từng mức và lỗi thường gặp. Chấp nhận lập luận khác có căn cứ.
+3. Đối chiếu tổng điểm, trọng số, mức độ, thời lượng, trùng tiêu chí và cách làm tròn. Ghi vấn đề và cách khắc phục, không tự phân lại điểm quy định. Kiểm xem yêu cầu ngôn ngữ hay thiết bị có làm lệch điều cần đo.
+4. Tách **bản người học** khỏi **hướng dẫn giảng viên**. Chỉ giao phần được yêu cầu. Không đưa đáp án, ghi chú chấm, điểm cá nhân lên bản chiếu hoặc vào tệp học viên. Phản hồi dựa vào sản phẩm, nêu việc cụ thể người học có thể làm tiếp. Không xếp loại chính thức hoặc chẩn đoán.
+
+Với công việc được chuyển giao, dùng đúng mã yêu cầu và phiên bản kế hoạch. Trả kết quả cho đầu mối. Không gửi ra ngoài hay lưu hồ sơ. Người bảo trì chỉ dùng dữ liệu giả lập. Xem [ví dụ phân mức](references/thuc-hanh.md) khi cần thử độ phủ.
+
+Với từng câu, đối chiếu hành động của chuẩn với động từ trong chỉ dẫn, sản phẩm, tiêu chí và học liệu thực sự được giao. Đọc lại lời giải theo đúng nhóm và đơn vị. Không tìm đáp án theo thứ tự. Nếu chưa khớp, ghi rõ phần chưa đo. Không chuyển bất kỳ đáp án nào cho công cụ dựng trang.

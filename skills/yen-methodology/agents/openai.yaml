@@ -1,0 +1,4 @@
+interface:
+  display_name: "Yen Methodology"
+  short_description: "Rà thiết kế, cách chọn mẫu, bảng hỏi và quy tắc đo lường"
+  default_prompt: "Dùng $yen-methodology đối chiếu câu hỏi nghiên cứu với thiết kế, mẫu, công cụ và giới hạn suy luận. Ghi riêng điểm tôi cần quyết định."

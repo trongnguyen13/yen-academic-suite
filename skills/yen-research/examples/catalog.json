@@ -1,0 +1,204 @@
+{
+  "version": "0.5",
+  "mode": "simulation",
+  "project": "DEMO05",
+  "catalog": "KHO-MAU-V1",
+  "scope": {
+    "id": "S01",
+    "question": "Giáo viên mầm non tự báo cáo áp lực thời gian và cách ứng phó khi tổ chức bữa ăn cho trẻ như thế nào?",
+    "population": "giáo viên mầm non",
+    "context": "khi tổ chức bữa ăn cho trẻ",
+    "years": [
+      2020,
+      2025
+    ],
+    "languages": [
+      "vi",
+      "en"
+    ],
+    "topics": [
+      {
+        "id": "TIME",
+        "label": "áp lực thời gian"
+      },
+      {
+        "id": "COPE",
+        "label": "cách ứng phó"
+      }
+    ]
+  },
+  "queries": [
+    {
+      "id": "Q1",
+      "groups": [
+        [
+          "giáo viên mầm non"
+        ],
+        [
+          "bữa ăn",
+          "giờ ăn"
+        ]
+      ]
+    },
+    {
+      "id": "Q2",
+      "groups": [
+        [
+          "preschool teacher",
+          "giáo viên mầm non"
+        ],
+        [
+          "mealtime",
+          "bữa ăn"
+        ]
+      ]
+    },
+    {
+      "id": "Q3",
+      "groups": [
+        [
+          "preschool teacher"
+        ],
+        [
+          "longitudinal"
+        ]
+      ]
+    }
+  ],
+  "records": [
+    {
+      "id": "A1",
+      "study": "W1",
+      "year": 2021,
+      "language": "vi",
+      "title": "Giáo viên mầm non và giờ ăn ở lớp A",
+      "access": "full",
+      "decision": "include",
+      "note": "Bản ghi mẫu A, tự báo cáo sau bữa ăn",
+      "passages": [
+        {
+          "topic": "TIME",
+          "observation": "có đề cập",
+          "locator": "Mục 2",
+          "text": "Giáo viên trong nhóm A nêu áp lực về thời gian khi chia phần ăn."
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "study": "W1",
+      "year": 2021,
+      "language": "vi",
+      "title": "Giáo viên mầm non và giờ ăn ở lớp A",
+      "access": "abstract",
+      "decision": "include",
+      "note": "Cùng công trình A, bản tóm tắt",
+      "passages": [
+        {
+          "topic": "TIME",
+          "observation": "có đề cập",
+          "locator": "Tóm tắt",
+          "text": "Nhóm A có nhắc đến áp lực thời gian."
+        }
+      ]
+    },
+    {
+      "id": "B1",
+      "study": "W2",
+      "year": 2023,
+      "language": "vi",
+      "title": "Giáo viên mầm non tổ chức bữa ăn ở lớp B",
+      "access": "full",
+      "decision": "include",
+      "note": "Bản ghi mẫu B, phỏng vấn mở cuối tuần",
+      "passages": [
+        {
+          "topic": "TIME",
+          "observation": "không nêu",
+          "locator": "Mục 3",
+          "text": "Nhóm B không nhắc đến áp lực thời gian trong câu trả lời mở."
+        }
+      ]
+    },
+    {
+      "id": "C1",
+      "study": "W3",
+      "year": 2024,
+      "language": "en",
+      "title": "Preschool teachers and mealtime routines",
+      "access": "abstract",
+      "decision": "include",
+      "note": "Synthetic abstract C",
+      "passages": [
+        {
+          "topic": "COPE",
+          "observation": "có đề cập",
+          "locator": "Abstract",
+          "text": "Some teachers reported asking a colleague for help."
+        }
+      ]
+    },
+    {
+      "id": "D1",
+      "study": "W4",
+      "year": 2025,
+      "language": "vi",
+      "title": "Cách ứng phó của giáo viên mầm non trong bữa ăn",
+      "access": "metadata",
+      "decision": "pending",
+      "note": "Chỉ có thông tin thư mục mẫu D",
+      "passages": []
+    },
+    {
+      "id": "E1",
+      "study": "W5",
+      "year": 2024,
+      "language": "vi",
+      "title": "Giáo viên mầm non và bữa ăn tại gia đình",
+      "access": "full",
+      "decision": "exclude",
+      "note": "Khác bối cảnh, chỉ khảo sát phụ huynh",
+      "passages": []
+    },
+    {
+      "id": "F1",
+      "study": "W6",
+      "year": 2018,
+      "language": "vi",
+      "title": "Giáo viên mầm non và bữa ăn năm trước",
+      "access": "metadata",
+      "decision": "pending",
+      "note": "Ngoài khoảng năm",
+      "passages": []
+    },
+    {
+      "id": "G1",
+      "study": "W7",
+      "year": 2023,
+      "language": "vi",
+      "title": "Giáo viên mầm non tổ chức bữa ăn ở lớp G",
+      "access": "full",
+      "decision": "retracted",
+      "note": "Bản ghi đã rút trong kho giả lập",
+      "passages": []
+    },
+    {
+      "id": "H1",
+      "study": "W8",
+      "year": 2024,
+      "language": "vi",
+      "title": "Giáo viên mầm non và cảm nhận sau bữa ăn",
+      "access": "partial",
+      "decision": "include",
+      "note": "Chỉ có trích đoạn ghi chép H",
+      "passages": [
+        {
+          "topic": "TIME",
+          "observation": "có đề cập",
+          "locator": "Đoạn 4",
+          "text": "Một người trả lời cho biết thời gian dành cho việc chia thức ăn quá ngắn."
+        }
+      ]
+    }
+  ]
+}

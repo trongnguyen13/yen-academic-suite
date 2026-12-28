@@ -1,0 +1,102 @@
+{
+  "version": "0.6.1",
+  "mode": "simulation",
+  "project": "DEMO05",
+  "scope": "S01",
+  "plan": "P06",
+  "instrument": "FORM01",
+  "fingerprint": "0826c4b77c69c37147e7668fbef16b34c92e9ce58518507cc20ed458a4855ebf",
+  "table": "B06",
+  "rows": [
+    {
+      "id": "R01",
+      "P1": 0,
+      "L1": null,
+      "C1": null
+    },
+    {
+      "id": "R02",
+      "P1": 0,
+      "L1": null,
+      "C1": null
+    },
+    {
+      "id": "R03",
+      "P1": 1,
+      "L1": 1,
+      "C1": [
+        "PEER"
+      ]
+    },
+    {
+      "id": "R04",
+      "P1": 1,
+      "L1": 2,
+      "C1": [
+        "ADJUST"
+      ]
+    },
+    {
+      "id": "R05",
+      "P1": 2,
+      "L1": 2,
+      "C1": [
+        "PEER",
+        "ADJUST"
+      ]
+    },
+    {
+      "id": "R06",
+      "P1": 2,
+      "L1": 2,
+      "C1": [
+        "NONE"
+      ]
+    },
+    {
+      "id": "R07",
+      "P1": 3,
+      "L1": 3,
+      "C1": [
+        "PEER",
+        "ADJUST"
+      ]
+    },
+    {
+      "id": "R08",
+      "P1": 3,
+      "L1": 3,
+      "C1": [
+        "PEER"
+      ]
+    },
+    {
+      "id": "R09",
+      "P1": 4,
+      "L1": null,
+      "C1": null
+    },
+    {
+      "id": "R10",
+      "P1": 5,
+      "L1": 4,
+      "C1": [
+        "PEER",
+        "ADJUST",
+        "OTHER"
+      ]
+    },
+    {
+      "id": "R11",
+      "P1": null,
+      "L1": null,
+      "C1": null
+    },
+    {
+      "id": "R12",
+      "P1": null,
+      "L1": null,
+      "C1": null
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Trả phiếu đọc",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": "0.1"
+    },
+    "mode": {
+      "enum": [
+        "simulation",
+        "live"
+      ]
+    },
+    "project": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_-]{1,39}$"
+    },
+    "brief": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_-]{1,39}$"
+    },
+    "task": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_-]{1,39}$"
+    },
+    "draft": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_-]{1,39}$"
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Z][A-Z0-9_-]{1,39}$"
+      },
+      "uniqueItems": true,
+      "minItems": 1
+    },
+    "role": {
+      "enum": [
+        "style",
+        "method",
+        "evidence",
+        "overall"
+      ]
+    },
+    "session_id": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_-]{1,39}$"
+    },
+    "verdict": {
+      "enum": [
+        "pass",
+        "revise",
+        "incomplete"
+      ]
+    },
+    "target": {
+      "enum": [
+        "draft_only",
+        "final"
+      ]
+    },
+    "checked": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 600
+    },
+    "limits": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 600
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "location": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 600
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 600
+          },
+          "action": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 600
+          }
+        },
+        "required": [
+          "location",
+          "reason",
+          "action"
+        ],
+        "additionalProperties": false
+      },
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "version",
+    "mode",
+    "project",
+    "brief",
+    "task",
+    "draft",
+    "evidence",
+    "role",
+    "session_id",
+    "verdict",
+    "target",
+    "checked",
+    "limits",
+    "issues"
+  ],
+  "additionalProperties": false,
+  "if": {
+    "properties": {
+      "verdict": {
+        "const": "pass"
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "issues": {
+        "maxItems": 0
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "issues": {
+        "minItems": 1
+      }
+    }
+  }
+}

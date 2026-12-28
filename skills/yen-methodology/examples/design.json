@@ -1,0 +1,84 @@
+{
+  "version": "0.6.1",
+  "mode": "simulation",
+  "project": "DEMO05",
+  "scope": "S01",
+  "plan": "P06",
+  "instrument": "FORM01",
+  "origin": {
+    "catalog": "KHO-MAU-V1",
+    "fingerprint": "7b29f909a5943da469ef5e499f50e7d463711c51a72d7b916d1252acbd2a9bd6"
+  },
+  "aim": "describe",
+  "design": "cross_sectional",
+  "unit": "respondent",
+  "selection": "volunteer",
+  "population": "giáo viên mầm non",
+  "context": "khi tổ chức bữa ăn cho trẻ",
+  "period": {"length": 5, "unit": "ngày"},
+  "window": "5 ngày làm việc gần nhất",
+  "eligibility": "Giáo viên trực tiếp tổ chức bữa ăn cho trẻ trong cả 5 ngày làm việc gần nhất.",
+  "sampling": "Giả định mời người đủ điều kiện tự nguyện trả lời một lần, không có khung chọn mẫu xác suất.",
+  "size_basis": "Chỉ tạo các tình huống kiểm thử. Chưa xác định cỡ mẫu nghiên cứu thật.",
+  "ethics": "unassessed",
+  "weighted": false,
+  "missing": "per_item",
+  "objectives": [
+    {
+      "id": "TIME",
+      "question": "Nhóm giáo viên mầm non tự báo cáo như thế nào về áp lực thời gian khi tổ chức bữa ăn cho trẻ?",
+      "objective": "Mô tả áp lực thời gian theo lời tự báo cáo của giáo viên mầm non khi tổ chức bữa ăn cho trẻ."
+    },
+    {
+      "id": "COPE",
+      "question": "Nhóm giáo viên mầm non tự báo cáo như thế nào về cách ứng phó khi tổ chức bữa ăn cho trẻ?",
+      "objective": "Mô tả cách ứng phó theo lời tự báo cáo của giáo viên mầm non khi tổ chức bữa ăn cho trẻ."
+    }
+  ],
+  "items": [
+    {
+      "id": "P1",
+      "objective": "TIME",
+      "text": "Trong 5 ngày làm việc gần nhất, có bao nhiêu ngày thầy/cô cảm thấy áp lực về thời gian khi tổ chức bữa ăn cho trẻ?",
+      "type": "count",
+      "unit": "ngày",
+      "bound": "period",
+      "min": 0,
+      "max": 5,
+      "gate": null
+    },
+    {
+      "id": "L1",
+      "objective": "TIME",
+      "text": "Trong những ngày đó, mức áp lực về thời gian thầy/cô thường cảm thấy là mức nào?",
+      "type": "ordinal",
+      "levels": {
+        "1": "Nhẹ",
+        "2": "Vừa",
+        "3": "Cao",
+        "4": "Rất cao"
+      },
+      "gate": {
+        "item": "P1",
+        "above": 0
+      }
+    },
+    {
+      "id": "C1",
+      "objective": "COPE",
+      "text": "Trong những ngày có áp lực về thời gian, thầy/cô đã làm gì để ứng phó? Có thể chọn nhiều phương án.",
+      "type": "multiple",
+      "levels": {
+        "PEER": "Nhờ đồng nghiệp hỗ trợ",
+        "ADJUST": "Điều chỉnh trình tự công việc",
+        "OTHER": "Cách khác",
+        "NONE": "Không dùng cách nào"
+      },
+      "exclusive": "NONE",
+      "gate": {
+        "item": "P1",
+        "above": 0
+      }
+    }
+  ]
+}

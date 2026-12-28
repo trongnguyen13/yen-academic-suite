@@ -1,0 +1,88 @@
+{
+  "upstream": {
+    "mode": "simulation",
+    "version": "0.7.1",
+    "project": "DEMO07",
+    "brief": "BR07",
+    "lesson": "1e8713bc60e8a6a2a81caf600cb276d564ce914e5d59ebfdf2ec117af7f2b55f",
+    "title": "Năm người nhờ hỗ trợ chiếm bao nhiêu phần trăm?",
+    "audience": "Học viên cao học Quản lý giáo dục",
+    "minutes": 45,
+    "covered": true,
+    "pages": [
+      {
+        "title": "Hai tỷ lệ có thể cùng đúng?",
+        "activity": "A1",
+        "minutes": 5,
+        "outcome": "CD1",
+        "material": "M1",
+        "heading": "Hai cách báo cáo",
+        "body": "Cùng một phương án nhờ đồng nghiệp hỗ trợ, có người báo cáo 71,4%, có người ghi 45,5%.\nCả hai đều bắt đầu từ số 5.",
+        "prompt": "Ghi riêng hai câu hỏi mà 71,4% và 45,5% có thể trả lời. Tạm chưa chọn tỷ lệ đúng.",
+        "source": "Tình huống giả lập · M1"
+      },
+      {
+        "title": "Ai nằm trong mẫu số?",
+        "activity": "A2",
+        "minutes": 8,
+        "outcome": "CD1",
+        "material": "M2",
+        "heading": "Câu C1 cho phép chọn nhiều phương án",
+        "body": "12 phiếu khảo sát. Có 8 người đủ điều kiện trả lời C1, trong đó 1 người bỏ trống.\n2 người không thuộc diện trả lời, 2 người chưa rõ điều kiện.",
+        "prompt": "Làm việc theo cặp. Lập sơ đồ 12 phiếu, ghi số người trả lời hợp lệ và giải thích cách xử lý ô trống.",
+        "source": "DEMO05 · B06 · C1 · Khảo sát giả lập · Điều kiện trả lời"
+      },
+      {
+        "title": "Một tử số, hai mẫu số",
+        "activity": "A3",
+        "minutes": 14,
+        "outcome": "CD2",
+        "material": "M3",
+        "heading": "Bảng tần số C1",
+        "body": "Nhờ đồng nghiệp hỗ trợ · 5\nĐiều chỉnh trình tự công việc · 4\nCách khác · 1\nKhông dùng cách nào · 1\nCó 7 người trả lời hợp lệ.",
+        "prompt": "Lập bảng hai dòng. Tính tỷ lệ theo người và theo lượt chọn của phương án nhờ đồng nghiệp. Làm tròn một chữ số thập phân.",
+        "source": "DEMO05 · B06 · C1 · Khảo sát giả lập · Tần số từng phương án"
+      },
+      {
+        "title": "Bảng cho biết điều gì?",
+        "activity": "A4",
+        "minutes": 10,
+        "outcome": "CD3",
+        "material": "M4",
+        "heading": "Đọc lại câu kết luận",
+        "body": "“Có 71,4% giáo viên nhờ đồng nghiệp và nhờ đó đã giảm áp lực.”\nCâu hỏi chỉ ghi nhận cách ứng phó do người trả lời tự báo cáo.",
+        "prompt": "Đánh dấu từng phần của câu có thể đối chiếu với bảng. Khoanh phần vượt quá dữ liệu và giải thích.",
+        "source": "Câu nháp giả lập · M4"
+      },
+      {
+        "title": "Viết lại cho đúng phạm vi",
+        "activity": "A5",
+        "minutes": 8,
+        "outcome": "CD3",
+        "material": "M5",
+        "heading": "Phiếu cuối buổi",
+        "body": "Trong 7 người trả lời hợp lệ, 5 người chọn nhờ đồng nghiệp. Tổng số lượt chọn các phương án là 11.",
+        "prompt": "Viết hai câu gửi nhóm quản lý. Nêu tỷ lệ theo người, giới hạn của kết quả và sửa lại giả thuyết đầu buổi nếu cần.",
+        "source": "DEMO05 · B06 · C1 · Khảo sát giả lập · Phương án PEER"
+      }
+    ]
+  },
+  "spec": {
+    "mode": "simulation",
+    "version": "0.7.1",
+    "project": "DEMO07",
+    "brief": "BR07",
+    "parent": "1e8713bc60e8a6a2a81caf600cb276d564ce914e5d59ebfdf2ec117af7f2b55f",
+    "content_state": "simulation_only",
+    "audience": "Học viên cao học Quản lý giáo dục",
+    "minutes": 45,
+    "sequence": [
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "A5"
+    ],
+    "public_hash": "b418398ea350bedbe9a6d6c15ba456bf10ac0bd26e480ea14a8b40368f1d12f8"
+  }
+}

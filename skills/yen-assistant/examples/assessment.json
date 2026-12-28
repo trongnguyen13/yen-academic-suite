@@ -1,0 +1,83 @@
+{
+  "mode": "simulation",
+  "version": "0.7.1",
+  "project": "DEMO07",
+  "brief": "BR07",
+  "parent": "1e8713bc60e8a6a2a81caf600cb276d564ce914e5d59ebfdf2ec117af7f2b55f",
+  "purpose": "formative",
+  "policy": "proposed",
+  "scale": 10,
+  "questions": [
+    {
+      "id": "Q1",
+      "activity": "A2",
+      "product": "P2",
+      "outcome": "CD1",
+      "prompt": "Vì sao không dùng 12 hoặc 8 làm mẫu số khi báo cáo theo người trả lời C1 hợp lệ?",
+      "key": "7 người trả lời hợp lệ bằng 8 người đủ điều kiện trừ 1 bỏ trống. 2 người không đủ và 2 chưa rõ điều kiện đều không tính.",
+      "criteria": [
+        {
+          "id": "T1",
+          "focus": "Xác định nhóm",
+          "absent": "Dùng sai nhóm hoặc bỏ trống.",
+          "partial": "Nêu đúng 7 nhưng chưa giải thích phần loại.",
+          "met": "Phân biệt 12, 8 và 7, giải thích đúng ô trống và điều kiện."
+        }
+      ],
+      "action": "DISTINGUISH",
+      "material": "M2"
+    },
+    {
+      "id": "Q2",
+      "activity": "A3",
+      "product": "P3",
+      "outcome": "CD2",
+      "prompt": "Tính cả hai tỷ lệ nhờ đồng nghiệp và ghi ý nghĩa mẫu số.",
+      "key": "5/7 = 71,4% theo người. 5/11 = 45,5% theo lượt chọn. Mỗi người có thể chọn nhiều phương án.",
+      "criteria": [
+        {
+          "id": "T2",
+          "focus": "Tính toán",
+          "absent": "Cả hai phép chia đều sai hoặc thiếu.",
+          "partial": "Tính đúng một trong hai tỷ lệ.",
+          "met": "Đúng hai phép chia và làm tròn một chữ số."
+        },
+        {
+          "id": "T3",
+          "focus": "Đơn vị",
+          "absent": "Đảo đơn vị hoặc không ghi.",
+          "partial": "Chỉ gắn đúng đơn vị cho một kết quả.",
+          "met": "Nêu rõ 7 người, 11 lượt và giải thích vì sao khác nhau."
+        }
+      ],
+      "action": "CALCULATE",
+      "material": "M3"
+    },
+    {
+      "id": "Q3",
+      "activity": "A5",
+      "product": "P5",
+      "outcome": "CD3",
+      "prompt": "Viết nhận xét theo người và một giới hạn của kết quả.",
+      "key": "Trong số 7 người trả lời C1 hợp lệ, 5 người (71,4%) cho biết đã nhờ đồng nghiệp hỗ trợ. Khảo sát này chưa cho biết mức áp lực có giảm hay không.",
+      "criteria": [
+        {
+          "id": "T4",
+          "focus": "Phạm vi nhận xét",
+          "absent": "Suy ra cho toàn bộ giáo viên hoặc bỏ trống.",
+          "partial": "Nêu tỷ lệ đúng nhưng chưa chỉ rõ nhóm trả lời.",
+          "met": "Đúng nhóm, đơn vị, tỷ lệ và tính chất tự báo cáo."
+        },
+        {
+          "id": "T5",
+          "focus": "Giới hạn suy luận",
+          "absent": "Khẳng định tác dụng khi chưa đo.",
+          "partial": "Có dè dặt nhưng chưa nêu điều còn thiếu.",
+          "met": "Chỉ rõ chưa đo thay đổi áp lực nên chưa kết luận hiệu quả."
+        }
+      ],
+      "action": "INTERPRET",
+      "material": "M5"
+    }
+  ]
+}

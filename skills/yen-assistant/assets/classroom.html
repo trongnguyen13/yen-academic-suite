@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>{{title}}</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#112f33;color:#10383b;font:clamp(17px,1.7vw,32px)/1.5 "Segoe UI",sans-serif}
+section{background:#f7f5ec;min-height:100vh;padding:3vh 6vw;display:flex;flex-direction:column;justify-content:space-between;overflow-wrap:anywhere}
+section:nth-child(even){background:#ecf4f0}header,footer,nav{display:flex;justify-content:space-between;align-items:center;gap:1em}
+header,footer{font-size:.73em;border-bottom:1px solid #a3b5b0;padding:1em 0}header{letter-spacing:.08em}footer{border:none;border-top:1px solid #a3b5b0}
+main{margin:4vh 0}.step{color:#9d4025;font-size:.7em;font-weight:700;letter-spacing:.11em}
+h1{font:600 clamp(34px,4.5vw,100px)/1.1 Cambria,Georgia,serif;margin:.28em 0 .65em}h2{font-size:1em;margin:0 0 .6em}
+.columns{display:grid;grid-template-columns:1.15fr 1fr;gap:5vw;align-items:start}
+p{margin:.3em 0}aside{background:#123f40;color:white;padding:1.3em 1.45em;border-radius:0 1.15em 0 0}aside h2{color:#f7ce88}
+nav{white-space:nowrap}a{font-size:1.4em;text-decoration:none;color:#173f40;border:1px solid #739593;padding:.12em .6em;border-radius:2em}a:hover,a:focus{background:#143e3e;color:white}small{font-size:1em}
+@media screen{.active section:not(.current){display:none}}
+@media(max-width:720px){.columns{grid-template-columns:1fr;gap:1.4em}footer{flex-wrap:wrap}nav{margin-left:auto}header{font-size:.65em}}
+@media print{@page{size:A4 landscape;margin:0}section{min-height:98vh;break-after:page}section:last-of-type{break-after:auto}nav{display:none}aside{color:#123f40;background:white;border:1px solid}aside h2{color:#123f40}}
+</style></head><body>
+{{pages}}
+<script>
+const pages=[...document.querySelectorAll('section')];
+let page=0;
+function show(){
+ page=Math.max(0,pages.findIndex(s=>'#'+s.id===location.hash));
+ pages.forEach((s,i)=>s.classList.toggle('current',i===page));
+ document.body.classList.add('active');window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',show);
+window.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey)return;
+ let next=({ArrowRight:page+1,ArrowLeft:page-1,Home:0,End:pages.length-1})[e.key];
+ if(pages[next]){e.preventDefault();location.hash=pages[next].id;}
+});
+show();
+</script></body></html>

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Yen Assistant"
+  short_description: "Điều phối nghiên cứu, viết học thuật và giảng dạy"
+  default_prompt: "Dùng $yen-assistant để chọn luồng phù hợp với yêu cầu của tôi và tiếp tục từ phần đã xác nhận."

@@ -1,0 +1,22 @@
+---
+name: yen-methodology
+description: Thiết kế và rà soát phương pháp nghiên cứu giáo dục, từ câu hỏi và mục tiêu đến chọn mẫu, biến, thang đo, bảng hỏi, phỏng vấn, thu thập dữ liệu và giới hạn đạo đức. Dùng khi cần đối chiếu thiết kế với điều muốn kết luận hoặc chuẩn bị quy tắc phân tích. Không tự viết bài hay xác nhận thủ tục đã làm.
+---
+
+# Yen Methodology · 0.7.1
+
+Gọi trực tiếp thì chịu trách nhiệm phần phương pháp. Khi được điều phối, dùng yêu cầu đã rõ và trả bảng cùng điểm cần quyết định về đầu mối. Đọc [hướng dẫn thiết kế](references/thiet-ke.md). Không gọi vòng, tự mở agent, tạo hồ sơ hay mở phỏng vấn viết khi chỉ tư vấn.
+
+1. Xác định đây là đề xuất, kế hoạch đã chốt hay báo cáo điều đã thực hiện. Ghi mã đề tài, phiên bản câu hỏi và công cụ. Tách điều tác giả cung cấp, bằng chứng đã đọc và giả định. Với bảng của Yen Research, đối chiếu từng câu hỏi, mục tiêu và giới hạn. Đề xuất chưa phải quyết định của tác giả.
+2. Nêu thiết kế đáp ứng câu hỏi, phương án khác khi cần và điều chưa thể kết luận. Kiểm nhóm nghiên cứu, nguồn thông tin, đơn vị phân tích, thời điểm, cách chọn, khả năng tiếp cận, cỡ mẫu và rủi ro sai lệch. Không tự đặt cỡ mẫu theo một con số quen dùng. Nếu thiếu căn cứ, nêu dữ liệu cần có.
+3. Lập bảng từ mục tiêu đến khái niệm, chỉ báo, câu hỏi, cách đo và phép phân tích. Kiểm câu dẫn dắt, hai ý trong một câu, nhóm tham chiếu, mốc nhớ lại, thứ tự, mã thiếu, điều kiện bỏ qua, trọng số, cách chấm và điểm đảo. Tách công cụ nháp khỏi thang đo đã được đánh giá. Không tự gán độ tin cậy, hiệu lực hoặc ngưỡng phân loại.
+4. Kiểm quyền dùng tài liệu, dữ liệu, công cụ đo và phần cần xem xét về tham gia tự nguyện, bảo mật, trẻ em, chênh lệch quyền lực. Không bịa đồng thuận, quy trình, số phê duyệt hoặc thủ tục đã thực hiện. Chưa rõ quyền thì chỉ tư vấn với thông tin tối thiểu được phép. Không yêu cầu hồ sơ cá nhân để thử thiết kế.
+5. Trả phương án có lý do, bảng biến, cách kiểm thử công cụ, giới hạn suy luận và danh sách điểm cần xác nhận. Khi chuyển đến Yen Statistics, gửi đúng mã bản, từ điển biến, điều kiện tham gia, mẫu số, quy tắc tính và điểm chưa giải quyết. Chưa đủ dữ liệu thì dừng ở kế hoạch. Đề nghị đổi mục tiêu phải qua tác giả. Khi viết phần Phương pháp đưa vào bài, dùng quy trình xác nhận của Yen Writing.
+
+## Thử ngoại tuyến
+
+Dùng [bộ mẫu](references/thu-nghiem.md) và `python -B scripts/methodology.py demo`. Công cụ chỉ kiểm cấu trúc của thiết kế giả lập. Không coi kết quả là phê duyệt học thuật, đạo đức hay cho phép thu thập dữ liệu.
+
+Đối chiếu cận trên với kỳ nhớ lại, đơn vị, điều kiện tham gia hoặc trần điểm trong câu hỏi. Dừng khi không khớp.
+
+Khi nhiều mốc cùng đơn vị xuất hiện, phân biệt thời gian theo dõi và kỳ nhớ lại. Nếu không thể gắn từng mốc với đúng câu hỏi, yêu cầu làm rõ trước khi chuyển sang thống kê. Công cụ chỉ rà được một số cách ghi số và đơn vị.

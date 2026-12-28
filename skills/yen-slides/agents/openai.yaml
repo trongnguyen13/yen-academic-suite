@@ -1,0 +1,4 @@
+interface:
+  display_name: "Yen Slides"
+  short_description: "Soạn bài trình chiếu có ghi chú và nguồn đối chiếu"
+  default_prompt: "Dùng $yen-slides để chuyển nội dung đã xác nhận thành bản trình chiếu có nguồn."

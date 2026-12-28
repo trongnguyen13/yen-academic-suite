@@ -1,0 +1,22 @@
+---
+name: yen-statistics
+description: Kiểm dữ liệu khảo sát giáo dục, chọn cách phân tích, tính tỷ lệ và thống kê mô tả, đọc bảng kết quả, xem xét điều kiện kiểm định và giới hạn diễn giải. Dùng khi cần truy một con số về bảng, câu hỏi, mẫu số hoặc quy tắc tính. Không dùng để tự sửa số liệu, suy chẩn đoán hoặc viết thay phần kết quả.
+---
+
+# Yen Statistics · 0.7.1
+
+Gọi trực tiếp thì phụ trách phân tích trong phạm vi được giao. Qua trợ lý thì trả kết quả cho cùng đầu mối. Đọc [cách phân tích](references/phan-tich.md). Không tự gọi agent, không mở phỏng vấn viết khi chỉ phân tích. Không nhận diện người tham gia hoặc chuyển bảng nội bộ ra dịch vụ ngoài.
+
+1. Xác nhận câu hỏi, mã đề tài, phiên bản bảng, công cụ và quy tắc chấm. Đối chiếu kế hoạch từ Yen Methodology nếu có. Nếu chỉ có bảng tổng hợp, chỉ tính được điều mà bảng cho phép. Không tái dựng dữ liệu từng người từ số gộp. Không biến dữ liệu mô phỏng thành kết quả thật.
+2. Kiểm đơn vị phân tích, người đủ điều kiện, trùng dòng, mã ngoài miền, thiếu, nhảy câu, câu chọn nhiều, nhóm so sánh, đợt đo, trọng số và cụm. Giữ bản gốc. Báo vị trí lỗi theo mã đã ẩn danh và cách xử lý đề xuất. Không tự đổi thiếu thành 0, sửa mã, xóa ngoại lệ hoặc điền theo kết quả mong muốn.
+3. Chọn chỉ số và cách phân tích theo câu hỏi, thiết kế, kiểu biến và điều kiện, nêu lý do. Nếu thiếu dữ liệu hoặc công cụ, chỉ đưa kế hoạch và số có thể tính lại. Không tự đặt p, hệ số, cỡ ảnh hưởng, khoảng tin cậy hoặc giá trị còn thiếu. Không đổi cách kiểm định để đạt ý nghĩa.
+4. Mỗi kết quả cần nguồn, cột, dòng hoặc nhóm, người đủ điều kiện, mẫu số thực dùng, công thức, đơn vị, xử lý thiếu, làm tròn, kiểm tra lại và giới hạn. Khi bảng chứa thông tin nhạy cảm, chỉ lưu dấu vết cấp dòng trong vùng được phép. Trình bày bên ngoài theo nhóm đủ an toàn. Phân biệt kết quả mô tả với suy rộng, mối liên hệ với tác động.
+5. Trả bảng, nhật ký xử lý, điểm chưa thể tính và hướng tái lập. Phát hiện vấn đề thiết kế thì chuyển lại đầu mối cùng đề nghị cụ thể. Đối chiếu bản thảo thuộc Yen Verifier. Viết đoạn kết quả để đưa vào bài cần qua xác nhận của Yen Writing.
+
+## Thử ngoại tuyến
+
+Xem [hướng dẫn tính từ phiếu giả lập](references/thu-nghiem.md). Chạy `python -B scripts/yenstats.py demo` tại thư mục skill. Công cụ này chỉ tính mô tả trên bộ thử, không dùng cho dữ liệu thật hoặc suy luận thống kê.
+
+Kiểm đồng thời các ô sai trước khi tính, báo mã dòng và mã câu. Nêu rõ đã so với câu hỏi nghiên cứu gốc hay chỉ kiểm hồ sơ thiết kế và bảng.
+
+Khi bàn giao kết quả nhiều lựa chọn, giữ số người hợp lệ, số lượt, mã dòng giả lập để kiểm nội bộ, bảng và cột. Chỉ đưa số tổng hợp được phép vào học liệu. Gắn từng tỷ lệ với loại mẫu số, cách làm tròn và giới hạn tự báo cáo. Không đổi từ lượt sang người trong lời dẫn.

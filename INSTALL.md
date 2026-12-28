@@ -1,0 +1,62 @@
+# Cài Yen Academic Suite 0.7.2
+
+Dành cho Codex hoặc trợ lý đang được yêu cầu cài bộ skill trên máy người dùng. Chọn **một** cách cài. Đọc mã trước khi chạy. Giữ nguyên tài liệu và cấu hình của người dùng.
+
+## Kiểm tra trước khi cài
+
+1. Xác định phiên làm việc có thể ghi tệp trên đúng máy người dùng. Nếu chỉ có trình duyệt hoặc môi trường đám mây, gửi đường dẫn bộ cài bên dưới và nêu rõ phần còn thiếu. Không báo đã cài trên máy từ một lần chạy trong môi trường tạm.
+2. Đây là kho riêng tư. Dùng phiên GitHub đã được cấp quyền đọc. Nếu gặp 404 hoặc yêu cầu xác thực, kiểm tra tài khoản, lời mời và quyền truy cập kho. Không yêu cầu người dùng gửi mật khẩu hay token vào chat.
+3. Kiểm tra 12 tên trong [danh sách phát hành](skills/yen-assistant/release.json) tại `~/.agents/skills`, `~/.codex/skills` và `$CODEX_HOME/skills` nếu có. Khi đã có bản trùng tại nhiều nơi, dừng và báo đường dẫn. Giữ nguyên tệp tùy chỉnh. Không xóa hay ghi đè để giải quyết xung đột.
+
+## Windows x64
+
+Ưu tiên [bộ cài ngoại tuyến](https://github.com/trongnguyen13/yen-academic-suite/releases/download/v0.7.2/Yen-Academic-Suite-Windows.zip). Nếu máy có GitHub CLI đang đăng nhập, có thể lấy gói trong một thư mục tạm mới bằng PowerShell.
+
+```powershell
+gh release download v0.7.2 --repo trongnguyen13/yen-academic-suite --pattern Yen-Academic-Suite-Windows.zip
+Get-FileHash -Algorithm SHA256 -LiteralPath .\Yen-Academic-Suite-Windows.zip
+```
+
+Chỉ tiếp tục khi SHA-256 khớp `4963322afc15891dee6225d2ba3b16185ef3a03408c5f0b385960d9705677807`. Nếu không có CLI, người dùng đã đăng nhập GitHub có thể tải từ [trang phát hành](https://github.com/trongnguyen13/yen-academic-suite/releases/tag/v0.7.2).
+
+Giải nén toàn bộ. Khi cài thủ công, nhấp đúp `1-CAI-DAT.cmd`. Khi trợ lý chạy lệnh, dùng PowerShell trong thư mục vừa tải về.
+
+```powershell
+Expand-Archive -LiteralPath .\Yen-Academic-Suite-Windows.zip -DestinationPath .\setup -ErrorAction Stop
+$env:YEN_TEST_AUTOMATION = '1'
+try {
+    & .\setup\1-CAI-DAT.cmd
+    if ($LASTEXITCODE -ne 0) { throw 'Cài đặt chưa thành công' }
+} finally {
+    Remove-Item Env:YEN_TEST_AUTOMATION -ErrorAction SilentlyContinue
+}
+```
+
+Biến trên bỏ qua bước nhấn phím đóng cửa sổ. Bộ cài kiểm Python, jsonschema và khả năng xác thực Draft 2020-12. Nếu cần, bộ cài đặt Python riêng ở `%USERPROFILE%\.yen-academic\py31317-r1` và thêm hướng dẫn dùng Python vào các skill. Không đổi PATH. Máy mới dùng `%USERPROFILE%\.agents\skills`. Bộ cài nhận diện bản cũ, kiểm tra tệp, thử liên kết giữa các skill và chạy mô phỏng trước và sau khi cài.
+
+Kiểm tra mã thoát 0 và dòng `HOAN TAT 12/12`. Với Python riêng, dùng kết quả kiểm tra của bộ cài vì nội dung hướng dẫn đã được điều chỉnh. Không dùng phép so từng byte của `check.py` cho biến thể này.
+
+## macOS, Linux hoặc cài trực tiếp từ mã nguồn
+
+Dùng Python 3.9 trở lên có `jsonschema` hỗ trợ Draft 2020-12. Nếu thiếu thư viện, dùng môi trường ảo riêng của người dùng và cài `jsonschema>=4.18,<5` vào đó. Dùng cùng trình thông dịch cho các lệnh bên dưới và thông báo đường dẫn để người dùng biết khi chạy công cụ. Nếu thiếu Python, báo rõ yêu cầu cài Python phù hợp với máy. Không thay đổi Python hệ thống.
+
+Lấy bản `v0.7.2` vào một thư mục tạm mới bằng Git có quyền đọc kho hoặc tải [mã nguồn](https://github.com/trongnguyen13/yen-academic-suite/archive/refs/tags/v0.7.2.zip) rồi giải nén. Trong thư mục gốc vừa tải, chạy `python -B check.py skills`. Giữ nguyên cách xuống dòng vì bộ chọn mô-đun kiểm tra dấu SHA-256.
+
+Với máy mới, dùng `$skill-installer` của Codex. Thay đường dẫn trình cài bằng vị trí thực tế nếu cần. Ví dụ trong Bash khi Git đã đăng nhập.
+
+```bash
+python "${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-installer/scripts/install-skill-from-github.py" \
+  --repo trongnguyen13/yen-academic-suite --ref v0.7.2 --method git \
+  --dest "$HOME/.agents/skills" --path \
+  skills/yen-assistant skills/yen-literature skills/yen-research \
+  skills/yen-methodology skills/yen-statistics skills/yen-verifier \
+  skills/yen-writing skills/yen-reviewer skills/yen-curriculum \
+  skills/yen-teaching skills/yen-assessment skills/yen-slides
+python -B check.py "$HOME/.agents/skills"
+```
+
+Nếu không có công cụ trên, sao chép nguyên 12 thư mục con của `skills/` từ bản vừa kiểm tra vào thư mục skill cá nhân. Không lồng thêm thư mục trung gian. Nếu đã có một số skill, đối chiếu với bản vừa tải trước, chỉ bổ sung thư mục còn thiếu tại cùng vị trí khi những bản đã có trùng khớp. Nếu khác, dừng và báo tên tệp cho người dùng. Chạy `check.py` với thư mục đích thực tế.
+
+## Bàn giao
+
+Báo số skill đã có, số cài mới, đường dẫn, kết quả kiểm tra và lỗi còn lại. Các tình huống chạy thử dùng dữ liệu giả lập. Khi thành công, mời người dùng thử `$yen-assistant` trong lượt mới. Nếu chưa thấy skill, mở lại Codex. Không bắt đầu phỏng vấn hay tạo hồ sơ khi cài đặt.

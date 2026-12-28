@@ -1,0 +1,99 @@
+{
+  "mode": "simulation",
+  "version": "0.7.1",
+  "project": "DEMO07",
+  "brief": "BR07",
+  "parent": "57541c72db902db7517081f3ceb7fb8845e4dd9fb75f0edcbf2a2834243b88d2",
+  "unit": "BH01",
+  "assumptions": "Giả định 24 học viên học trực tiếp, ghép 12 cặp. Mỗi người có phiếu và máy tính đơn giản.",
+  "alternative": "Nếu không dùng máy chiếu, phát bản chữ cỡ lớn. Có thể trả lời bằng lời và đọc lại bản ghi để xác nhận.",
+  "materials": [
+    {
+      "id": "M1",
+      "title": "Hai cách báo cáo",
+      "kind": "synthetic",
+      "locator": "Tình huống giả lập · M1",
+      "content": "Cùng một phương án nhờ đồng nghiệp hỗ trợ, có người báo cáo 71,4%, có người ghi 45,5%.\nCả hai đều bắt đầu từ số 5."
+    },
+    {
+      "id": "M2",
+      "title": "Câu C1 cho phép chọn nhiều phương án",
+      "kind": "derived",
+      "locator": "DEMO05 · B06 · C1 · Khảo sát giả lập · Điều kiện trả lời",
+      "content": "12 phiếu khảo sát. Có 8 người đủ điều kiện trả lời C1, trong đó 1 người bỏ trống.\n2 người không thuộc diện trả lời, 2 người chưa rõ điều kiện."
+    },
+    {
+      "id": "M3",
+      "title": "Bảng tần số C1",
+      "kind": "derived",
+      "locator": "DEMO05 · B06 · C1 · Khảo sát giả lập · Tần số từng phương án",
+      "content": "Nhờ đồng nghiệp hỗ trợ · 5\nĐiều chỉnh trình tự công việc · 4\nCách khác · 1\nKhông dùng cách nào · 1\nCó 7 người trả lời hợp lệ."
+    },
+    {
+      "id": "M4",
+      "title": "Đọc lại câu kết luận",
+      "kind": "synthetic",
+      "locator": "Câu nháp giả lập · M4",
+      "content": "“Có 71,4% giáo viên nhờ đồng nghiệp và nhờ đó đã giảm áp lực.”\nCâu hỏi chỉ ghi nhận cách ứng phó do người trả lời tự báo cáo."
+    },
+    {
+      "id": "M5",
+      "title": "Phiếu cuối buổi",
+      "kind": "derived",
+      "locator": "DEMO05 · B06 · C1 · Khảo sát giả lập · Phương án PEER",
+      "content": "Trong 7 người trả lời hợp lệ, 5 người chọn nhờ đồng nghiệp. Tổng số lượt chọn các phương án là 11."
+    }
+  ],
+  "activities": [
+    {
+      "id": "A1",
+      "title": "Hai tỷ lệ có thể cùng đúng?",
+      "minutes": 5,
+      "outcome": "CD1",
+      "teacher": "Cho mỗi người ghi một giả thuyết. Giữ lại hai ý kiến khác nhau để đối chiếu cuối bài.",
+      "prompt": "Ghi riêng hai câu hỏi mà 71,4% và 45,5% có thể trả lời. Tạm chưa chọn tỷ lệ đúng.",
+      "material": "M1",
+      "product": "P1"
+    },
+    {
+      "id": "A2",
+      "title": "Ai nằm trong mẫu số?",
+      "minutes": 8,
+      "outcome": "CD1",
+      "teacher": "Vẽ bốn nhóm không trùng nhau. Hỏi vì sao một phiếu đủ điều kiện vẫn có thể bị loại khỏi mẫu số.",
+      "prompt": "Làm việc theo cặp. Lập sơ đồ 12 phiếu, ghi số người trả lời hợp lệ và giải thích cách xử lý ô trống.",
+      "material": "M2",
+      "product": "P2"
+    },
+    {
+      "id": "A3",
+      "title": "Một tử số, hai mẫu số",
+      "minutes": 14,
+      "outcome": "CD2",
+      "teacher": "Mỗi người tính độc lập trước khi đổi phiếu. Nếu hai kết quả giống nhau, yêu cầu đọc tên đơn vị sau mỗi mẫu số.",
+      "prompt": "Lập bảng hai dòng. Tính tỷ lệ theo người và theo lượt chọn của phương án nhờ đồng nghiệp. Làm tròn một chữ số thập phân.",
+      "material": "M3",
+      "product": "P3"
+    },
+    {
+      "id": "A4",
+      "title": "Bảng cho biết điều gì?",
+      "minutes": 10,
+      "outcome": "CD3",
+      "teacher": "Mời từng cặp đối chiếu với C1. Hỏi cần dữ liệu nào để biết áp lực có thay đổi.",
+      "prompt": "Đánh dấu từng phần của câu có thể đối chiếu với bảng. Khoanh phần vượt quá dữ liệu và giải thích.",
+      "material": "M4",
+      "product": "P4"
+    },
+    {
+      "id": "A5",
+      "title": "Viết lại cho đúng phạm vi",
+      "minutes": 8,
+      "outcome": "CD3",
+      "teacher": "Thu phiếu cá nhân. Nếu người học dùng đúng số nhưng thiếu nhóm tham chiếu, yêu cầu bổ sung ngay trong câu.",
+      "prompt": "Viết hai câu gửi nhóm quản lý. Nêu tỷ lệ theo người, giới hạn của kết quả và sửa lại giả thuyết đầu buổi nếu cần.",
+      "material": "M5",
+      "product": "P5"
+    }
+  ]
+}

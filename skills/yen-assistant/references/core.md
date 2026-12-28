@@ -1,0 +1,77 @@
+# Core 0.7.1 · hướng dẫn chạy
+
+Bản cài chứa `scripts/yen.py`, `scripts/yencore.py`, ba lược đồ và các mẫu giả lập. Trong cây nguồn của bộ phát triển, dùng `core/scripts/yen.py` từ gốc dự án. Thay `<cli>` bằng đường dẫn tuyệt đối tới tệp tương ứng. Dùng Python 3.9+ và jsonschema hỗ trợ Draft 2020-12 cho phần hợp đồng. Không cài gói tự động hoặc lược bỏ kiểm tra nếu thiếu. Không cần mạng. Không dùng tệp hay thông tin thật làm dữ liệu mô phỏng.
+
+## Thử nhanh, không giữ trạng thái
+
+```text
+python -B "<cli>" demo
+python -B "<cli>" route verify
+python -B "<cli>" route write --entry direct
+python -B "<cli>" ratio 8 20
+```
+
+Trợ lý nhận diện ý định của người dùng và dùng `route` để đối chiếu lựa chọn. Các mã gồm verify, review, comment, write, rewrite, restore, literature, research, explore, write_review, methodology, statistics, survey, write_results, curriculum, teaching, assessment, slides và classroom. Lệnh ratio chỉ làm số học với một tần số và mẫu số nguyên, làm tròn đến hai chữ số thập phân. Không dùng cho trọng số hay tổng nhiều lựa chọn. Lệnh demo tự chạy trong thư mục tạm, sử dụng bốn phiếu mẫu tĩnh và xoá vùng thử sau khi xong.
+
+## Thử một dự án có thể tiếp tục
+
+Dùng thư mục thử riêng trên ổ cục bộ hỗ trợ liên kết cứng. Không dùng thư mục hồ sơ hoặc đề tài thật. Mọi đầu ra ở dạng JSON. Nếu lệnh lỗi, dừng bước đó. Không đổi trường trạng thái bằng tay. Ví dụ dưới đây dùng dự án mới, các số phiên bản chỉ áp dụng khi không có bước xen giữa.
+
+```text
+python -B "<cli>" --root "<thư mục thử>" --project DEMO01 new
+python -B "<cli>" --root "<thư mục thử>" --project DEMO01 --rev 1 propose summary
+python -B "<cli>" --root "<thư mục thử>" --project DEMO01 status
+python -B "<cli>" --root "<thư mục thử>" --project DEMO01 --rev 2 confirm simulated_author B0002 <simulation_challenge>
+python -B "<cli>" --root "<thư mục thử>" --project DEMO01 status --entry direct
+python -B "<cli>" --root "<thư mục thử>" --project DEMO01 --rev 3 draft D01
+python -B "<cli>" --root "<thư mục thử>" --project DEMO01 --rev 4 verify
+python -B "<cli>" --root "<thư mục thử>" --project DEMO01 --rev 5 dispatch
+python -B "<cli>" --root "<thư mục thử>" --project DEMO01 packet
+python -B "<cli>" --root "<thư mục thử>" --project DEMO01 --rev 6 receive
+```
+
+- Chỉ dùng `simulated_author` trong thử nghiệm đã được phép. Lấy mã lượt, mã bản và revision từ phản hồi mới nhất. Mã này không chứng minh danh tính thật. Chọn `propose short` để thay đổi phạm vi thử, huỷ hiệu lực xác nhận cũ. Trạng thái sau xác nhận có `ask_again=false` cho cả hai điểm vào. Không mở đề tài mới để tiếp tục. `--entry direct` mô phỏng điểm vào trực tiếp, giữ nguyên đầu mối trực tiếp.
+- `draft D01` hoặc `draft D02` chọn đoạn mẫu soạn sẵn. `verify` so mã tệp, phép tính và tham chiếu bảng mẫu. Không sử dụng kết quả này để chứng nhận một bài thật.
+- `dispatch` cấp mã công việc, `packet` xuất yêu cầu và hai tư liệu trong danh sách cho phép. Trước khi chuyển, tự đọc trường tự do, không đưa phán quyết, lịch sử, phiếu trước, tệp trạng thái hoặc hồ sơ vào gói. Khi cần thử phiên thật và được phép, mở một subagent mới với ngữ cảnh trống, chỉ cấp gói, hướng dẫn đúng vai trò của yen-reviewer và lược đồ result. Nếu không tạo được phiên, nói rõ. Không tự nhận đã đọc độc lập.
+- Lệnh `receive` nhận một đối tượng JSON UTF-8 qua đầu vào chuẩn, không phải tên tệp. Dùng đúng trường của lược đồ result, sao đúng mã từ request, gán session_id mới, target luôn draft_only. Ví dụ trong Python có thể dùng `subprocess.run(..., input=phieu_json.encode("utf-8"))`. Với PowerShell hãy bảo đảm dữ liệu gửi qua ống là UTF-8. Không có lệnh phê duyệt bản hoàn thiện.
+- Kết quả `incomplete` cần kiểm tra lý do trước khi thử phiên mới. `revise` cần bản khác và kiểm lại. `pass` chuyển đến vai trò tiếp theo. Lặp `dispatch → packet → receive` theo revision mới nhất cho đến khi đã đọc văn phong, phương pháp, bằng chứng và tổng thể. Chỉ sau vai trò cuối mới đến `draft_only`. Lệnh `status` cho biết bước tiếp theo. Khi không lưu được, không thông báo đã lưu.
+
+Trong bộ mẫu, D01 và D02 là hai bản trọn vẹn. Chuyển bản sẽ bắt đầu lại cả bốn vai trò vì không có bản kê phần sửa. Lịch sử phiếu cũ vẫn còn để chống trùng. Dùng vùng thử mới cho 0.6.0, giữ riêng trạng thái mô phỏng 0.2.0, 0.3.0, 0.4.0 và 0.5.0 với công cụ tương ứng.
+
+Lệnh `route` mô tả kế hoạch chuẩn 2.6.3. Dùng `route write --writing 2.5` để thử đường quay lui. Kế hoạch không chứng minh đã cài skill hay đã có phê duyệt. Kiểm tra các tệp của bản cài trước khi thực hiện.
+
+## Tài liệu và nghiên cứu
+
+```text
+python -B "<cli>" route literature
+python -B "<cli>" route research --entry direct
+python -B "<cli>" route explore
+python -B "<cli>" route write_review
+python -B "<cli>" explore
+```
+
+`route` chỉ cho biết thứ tự dự kiến. Lệnh `explore` chạy lại tìm kiếm trong kho giả lập và kiểm báo cáo trước khi đề xuất câu hỏi mô tả. Chỉ trả JSON, không tạo hồ sơ hay bản thảo. Với việc thật, dùng hướng dẫn chuyên môn tại hai skill cùng cấp, không chuyển tài liệu thật vào lệnh thử.
+
+## Thiết kế và phân tích khảo sát
+
+```text
+python -B "<cli>" route methodology
+python -B "<cli>" route statistics --entry direct
+python -B "<cli>" route survey
+python -B "<cli>" route write_results
+python -B "<cli>" survey
+```
+
+Lệnh `survey` so hai mục tiêu và mã kho mẫu với kết quả của Yen Research, rà thiết kế P06, kiểm phiếu và tính mô tả B06. Cả hai bước đều dùng dữ liệu giả lập. Chưa có phê duyệt thu thập hay viết. Không nhập dữ liệu thật vào lệnh. Khi cần viết, dùng xác nhận của đúng tác giả trong quy trình Yen Writing.
+
+Chạy riêng thống kê chỉ kiểm thiết kế và bảng. Lệnh tổng hợp trả thêm checked_scope=research_design_and_table sau khi so đề tài, câu hỏi và mục tiêu. Không tiếp tục với chủ đề còn version_check. Khi lưu giao qua Yen Writing, kiểm quyền lưu tách khỏi xác nhận phạm vi. Gói giả lập chỉ dùng check-release. Mọi gói đọc cần được sàng lọc trước khi gửi. Nếu người đọc đã thấy kết quả cũ, hủy lượt và thay phiên.
+
+## Xử lý phiên hỏng và kiểm nguồn trong 7.1
+
+Lệnh sources chạy lần kiểm đọc giả lập. Lệnh explore chỉ tái hiện lịch sử. survey và classroom đi qua kiểm phiên bản và quyền mô phỏng trước khi dùng nguồn. Không lệnh nào xác nhận quyền thật.
+
+Khi không thể lấy lại phiếu hợp lệ, chạy lệnh sau với revision hiện tại, mã nhiệm vụ đang chờ và mã phiên thực tế đã cấp. Dùng lý do contaminated, invalid_receipt hoặc unavailable. Không nhập mã giả thay phiên thật.
+
+    python -B "<cli>" --root "<thư mục thử>" --project DEMO01 --rev 7 discard R07 SESSION07 invalid_receipt
+
+Đọc lại status, dùng dispatch với revision mới. Chỉ giao lại cùng vai trò cho phiên mới. Không phát lại mã đã loại. Từ chối phiếu đến muộn. Không tự đếm thêm lượt. Nếu đã có phiếu incomplete hợp lệ, nhận bằng receive theo quy trình cũ.

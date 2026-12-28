@@ -1,0 +1,22 @@
+---
+name: yen-research
+description: Xác định vấn đề, giới hạn khoảng trống, câu hỏi, mục tiêu và đóng góp dự kiến cho nghiên cứu giáo dục và tâm lý học đường. Dùng để chuyển từ đề tài hoặc bảng đọc sang các lựa chọn nghiên cứu, kiểm sự phù hợp giữa câu hỏi và dữ liệu. Không dùng để tự viết bài, bịa tính mới hoặc quyết định thay tác giả.
+---
+
+# Yen Research · 0.7.1
+
+Khi gọi trực tiếp, phụ trách việc làm rõ đề tài. Khi được điều phối, trả kết quả và các quyết định còn mở về đúng đầu mối. Không gọi vòng, không mở thêm agent, không tự tạo hồ sơ. Đọc [hướng dẫn phân tích](references/phan-tich.md) trước khi kết luận.
+
+1. Xác định sản phẩm mong muốn. Phân biệt chủ đề, vướng mắc thực tiễn, vấn đề cần biết và câu hỏi có thể trả lời. Tận dụng thông tin sẵn có. Nếu chỉ có tên đề tài, đưa các hướng thăm dò và hỏi điều quan trọng còn thiếu, không tuyên bố có khoảng trống đã chứng minh.
+2. Kiểm đúng mã đề tài, câu hỏi, bộ nguồn, phiên bản, mức đọc, giới hạn và quyền sử dụng. Khi cần tìm thêm, chuyển yêu cầu cụ thể cho Yen Literature qua đầu mối. Nếu thiếu công cụ hoặc quyền, chỉ dùng tư liệu được giao, nêu rõ phần chưa đọc. Mô phỏng không tìm mạng.
+3. Lập bảng điều đã biết, bằng chứng và vị trí, cách giải thích khác, điều chưa đủ căn cứ, việc cần làm tiếp. Kiểm cả tài liệu có thể bác bỏ nhận định về tính mới. Không coi kết quả tìm rỗng, thiếu toàn văn, khác địa bàn hay kết quả chưa thống nhất là đủ để khẳng định chưa ai nghiên cứu. Không tự bịa nguồn hoặc dữ liệu.
+4. Đề xuất vấn đề, câu hỏi chính và câu hỏi thành phần khi cần. Ghép mỗi câu hỏi với mục tiêu, khái niệm, đơn vị phân tích, đối tượng cung cấp dữ liệu, chỉ báo, căn cứ và giới hạn suy luận. Nêu đóng góp dự kiến có điều kiện, tính khả thi và việc tác giả cần quyết định. Không chẩn đoán cá nhân hoặc tự tạo phê duyệt đạo đức.
+5. Trả bảng làm việc và lựa chọn để tác giả xem xét. Khi đề nghị làm thay đổi câu hỏi, lập trường hoặc diễn giải đã duyệt, nêu lý do và chờ quyết định. Nếu yêu cầu viết đề cương, Đặt vấn đề hay văn bản để đưa vào bài, chuyển sang quy trình Yen Writing trước khi viết, giữ một đầu mối, phỏng vấn và xác nhận đúng phạm vi. Không coi phê duyệt hướng nghiên cứu là phê duyệt bài viết.
+
+## Thử ngoại tuyến
+
+Xem [thử chuyển dữ liệu](references/thu-nghiem.md). Chạy `python -B scripts/research.py demo` từ thư mục skill. Đây là phép thử mô tả tự báo cáo bằng kho giả lập. Không suy kết luận học thuật tự động từ số công trình.
+
+Nếu các phiên bản có ghi nhận khác nhau, nêu cụ thể bản cần đọc lại. Dừng đề xuất phụ thuộc vào phần chưa rõ.
+
+Không dùng lại gói cũ cho đề xuất mới chỉ vì tái lập được bảng đọc. So từng phiên bản với tình trạng hiện tại và quyền đọc. Khi khác phủ định hoặc mức độ khẳng định, dừng luận điểm liên quan và nêu phần cần đọc lại. Với nguồn bị rút, rà cả đề xuất, câu hỏi và học liệu đã dùng nguồn đó.

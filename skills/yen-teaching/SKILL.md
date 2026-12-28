@@ -1,0 +1,18 @@
+---
+name: yen-teaching
+description: Soạn giáo án, kế hoạch bài dạy, kịch bản tập huấn, tình huống thảo luận và phiếu học tập theo chuẩn đầu ra, đối tượng và thời lượng lớp. Phù hợp với Quản lý giáo dục và Tâm lý học đường. Dùng yen-curriculum cho đề cương toàn học phần.
+---
+
+# Yen Teaching · 0.7.1
+
+Bắt đầu từ việc người học cần làm được khi kết thúc buổi học. Dùng lại chuẩn và nội dung được giao. Xác định trình độ, số người, thời lượng thực học, hình thức, điều kiện thiết bị và hỗ trợ tiếp cận. Hỏi phần còn thiếu ảnh hưởng tới thiết kế hoặc nêu giả định nếu được phép. Không mở phỏng vấn viết bài hay onboarding.
+
+1. Chọn minh chứng quan sát được cho từng chuẩn. Tách sản phẩm nhóm với minh chứng cá nhân. Ghi rõ nếu chỉ đủ thời gian luyện tập.
+2. Lập lịch theo phút. Mỗi hoạt động nêu mục đích, điều giảng viên làm, chỉ dẫn có thể đọc cho lớp, cách tổ chức, học liệu, sản phẩm, tín hiệu cần hỗ trợ và cách phản hồi. Tính cả chuyển nhóm và báo cáo. Không bắt buộc mọi bài theo cùng một trình tự.
+3. Soạn đủ vật liệu cho hoạt động được yêu cầu. Tách phiếu người học khỏi gợi ý, đáp án và ghi chú người dạy. Khi dùng nghiên cứu, giữ nguồn, mẫu số, đơn vị, thời điểm và giới hạn. Thiếu căn cứ thì đánh dấu. Không biến số liệu mẫu thành phát hiện thực.
+4. Thử lại lịch, độ phủ chuẩn, độ khó, điều kiện lớp và một cách học tương đương khi thiếu thiết bị. Không yêu cầu trẻ hoặc học viên tiết lộ chuyện riêng. Dùng tình huống hư cấu, cho phép đổi vai hoặc phương thức tham gia. Không chẩn đoán cá nhân.
+5. Trả phần được giao. Với yêu cầu trọn chuyên đề, phối hợp theo phạm vi với Yen Curriculum, Yen Assessment và Yen Slides nếu có. Dùng chung bản bài dạy. Không chuyển lời giải vào bản chiếu. Đầu mối giữ quyền lưu. Không gửi cho lớp hoặc tự duyệt.
+
+Xem [phiếu thực hành](references/thuc-hanh.md) khi cần ví dụ hoặc kiểm mốc thời gian. Người bảo trì chỉ thử dữ liệu giả lập.
+
+Trước khi chuyển việc, lập gói công khai tối thiểu ngay tại đầu mối. So bản chiếu và phiếu phát ra với mã học liệu của từng nhiệm vụ. Giữ tại chỗ lời dẫn riêng, giả định nội bộ và bảng chấm. Nếu có dấu hiệu nội dung riêng lẫn trong một trường công khai, dừng và yêu cầu rà lại. Không tự xóa rồi gửi tiếp.

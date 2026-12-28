@@ -1,0 +1,4 @@
+interface:
+  display_name: "Yen Literature"
+  short_description: "Tìm, sàng lọc và lập bảng bằng chứng cho từng công trình"
+  default_prompt: "Dùng $yen-literature lập bảng tài liệu theo câu hỏi nghiên cứu, ghi rõ phạm vi tìm, phần đã đọc và bằng chứng còn thiếu."

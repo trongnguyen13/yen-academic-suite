@@ -1,0 +1,135 @@
+{
+  "suite": "0.7.2",
+  "phase": "8.2.2",
+  "contracts": {
+    "review": "0.1",
+    "literature": "0.5",
+    "survey": "0.6.1",
+    "delivery": "0.1",
+    "classroom": "0.7.1",
+    "sources": "0.1"
+  },
+  "skills": {
+    "yen-assistant": {
+      "version": "0.7.2",
+      "depends": [
+        "yen-writing",
+        "yen-verifier",
+        "yen-reviewer",
+        "yen-literature",
+        "yen-research",
+        "yen-methodology",
+        "yen-statistics",
+        "yen-curriculum",
+        "yen-teaching",
+        "yen-assessment",
+        "yen-slides"
+      ]
+    },
+    "yen-writing": {
+      "version": "2.6.3",
+      "depends": [
+        "yen-verifier",
+        "yen-reviewer"
+      ]
+    },
+    "yen-reviewer": {
+      "version": "0.7.1",
+      "depends": [
+        "yen-verifier"
+      ]
+    },
+    "yen-verifier": {
+      "version": "0.7.1",
+      "depends": []
+    },
+    "yen-literature": {
+      "version": "0.7.1",
+      "depends": []
+    },
+    "yen-research": {
+      "version": "0.7.1",
+      "depends": [
+        "yen-literature"
+      ]
+    },
+    "yen-methodology": {
+      "version": "0.7.1",
+      "depends": []
+    },
+    "yen-statistics": {
+      "version": "0.7.1",
+      "depends": [
+        "yen-methodology"
+      ]
+    },
+    "yen-curriculum": {
+      "version": "0.7.1",
+      "depends": []
+    },
+    "yen-teaching": {
+      "version": "0.7.1",
+      "depends": [
+        "yen-curriculum"
+      ]
+    },
+    "yen-assessment": {
+      "version": "0.7.1",
+      "depends": [
+        "yen-teaching"
+      ]
+    },
+    "yen-slides": {
+      "version": "0.7.1",
+      "depends": [
+        "yen-teaching"
+      ]
+    }
+  },
+  "legacy_writing": [
+    "2.5",
+    "2.6.0",
+    "2.6.1",
+    "2.6.2"
+  ],
+  "writing_routes": {
+    "write": [
+      "yen-verifier",
+      "yen-reviewer"
+    ],
+    "rewrite": [
+      "yen-verifier",
+      "yen-reviewer"
+    ],
+    "verify": [
+      "yen-verifier"
+    ],
+    "review": [
+      "yen-reviewer"
+    ],
+    "comment": [
+      "yen-reviewer"
+    ],
+    "restore": []
+  },
+  "classroom_routes": {
+    "curriculum": [
+      "yen-curriculum"
+    ],
+    "teaching": [
+      "yen-teaching"
+    ],
+    "assessment": [
+      "yen-assessment"
+    ],
+    "slides": [
+      "yen-slides"
+    ],
+    "classroom": [
+      "yen-curriculum",
+      "yen-teaching",
+      "yen-assessment",
+      "yen-slides"
+    ]
+  }
+}

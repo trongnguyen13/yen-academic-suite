@@ -1,0 +1,4 @@
+interface:
+  display_name: "Yen Verifier"
+  short_description: "Đối chiếu nguồn, lời trích và số liệu theo từng nhận định"
+  default_prompt: "Dùng $yen-verifier kiểm tra các nguồn và số liệu tôi cung cấp, nêu rõ từng chỗ chưa đủ bằng chứng."

@@ -1,0 +1,18 @@
+{
+  "version": "0.1",
+  "mode": "simulation",
+  "project": "DEMO01",
+  "brief": "B02",
+  "task": "R01",
+  "draft": "D01",
+  "evidence": [
+    "E01"
+  ],
+  "role": "style",
+  "session_id": "S01",
+  "verdict": "pass",
+  "target": "draft_only",
+  "checked": "Đã đối chiếu cách diễn đạt và tỷ lệ 8/20 với bảng E01.",
+  "limits": "Ví dụ giả lập một lượt văn phong, không chứng nhận toàn bài.",
+  "issues": []
+}

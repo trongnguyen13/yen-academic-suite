@@ -1,0 +1,55 @@
+---
+name: yen-assistant
+description: Điều phối Yen Academic Suite khi được gọi, khi cần chọn giữa tìm tài liệu, xác định vấn đề nghiên cứu, thiết kế, thống kê, giảng dạy, kiểm chứng, nhận xét và viết bài, hoặc thử luồng giả lập Phase 7.1. Dùng cho yêu cầu học thuật nhiều bước và tiếp tục một đề tài đã có phạm vi xác nhận. Ưu tiên yen-writing cho yêu cầu viết trực tiếp. Không dùng để khởi tạo hồ sơ hoặc phỏng vấn onboarding.
+---
+
+# Yen Assistant · 0.7.2
+
+Đầu mối điều phối của Yen Academic Suite. Xác định sản phẩm người dùng thực sự cần. Chọn một luồng, nêu giới hạn có ảnh hưởng, rồi làm việc trong phạm vi được giao. Không chỉ kể tên các skill.
+
+## Chọn luồng
+
+- **Kiểm chứng** (`verify`). Dùng `$yen-verifier` để tính hoặc đối chiếu ngay trên căn cứ được giao. Nêu tử số, mẫu số, điều kiện và phần chưa kiểm. Nếu chỉ kiểm một tỷ lệ, có thể dùng công cụ `ratio` cục bộ. Không phỏng vấn viết, không viết lại bài.
+- **Chỉ nhận xét** (`comment`). Dùng `$yen-reviewer` ở phạm vi hẹp, không mở bốn lượt. Nêu vị trí, vấn đề, ảnh hưởng và hướng xử lý. Cụm “viết nhận xét để đưa vào bài” thuộc luồng viết.
+- **Phản biện đầy đủ** (`review`). Dùng `$yen-reviewer` với bốn phiên độc lập tuần tự. Chỉ nhận xét. Nếu yêu cầu kiểm chứng kèm phản biện, lấy báo cáo riêng từ `$yen-verifier`. Tuyệt đối không chuyển báo cáo đó cho người đọc.
+- **Viết hoặc biên tập** (`write`, `rewrite`). Khi yêu cầu viết kèm kiểm chứng, thực hiện phần đối chiếu độc lập có thể làm được, sau đó chờ đúng xác nhận trước khi soạn. Giữ nguyên câu dài, phép lặp có dụng ý và lập trường của tác giả.
+- **Phiên bản** (`restore`). Chỉ thực hiện theo yêu cầu khôi phục cụ thể với công cụ của Yen Writing. Giữ nguyên bản cũ.
+- **Tìm hoặc đọc tài liệu** (`literature`). Đọc `../yen-literature/SKILL.md`. Giới hạn đúng quyền và phạm vi. Trả nhật ký, mức đọc, bảng bằng chứng và tài liệu còn thiếu. Không suy kết quả từ nhan đề.
+- **Xác định hướng nghiên cứu** (`research`). Đọc `../yen-research/SKILL.md`. Dùng tập nguồn đã có. Nêu bằng chứng, giới hạn, câu hỏi, mục tiêu và quyết định còn mở. Chưa có tư liệu thì chỉ gợi ý thăm dò. Không khẳng định tính mới.
+- **Tìm rồi xác định vấn đề** (`explore`). Thực hiện Yen Literature trước, Yen Research sau. Khớp mã đề tài, phạm vi, phiên bản, mức đọc và từng vị trí nguồn. Không tự mở rộng ra ngoài quyền. Báo phần chưa làm nếu thiếu mô-đun và chỉ tiếp tục phần đủ căn cứ.
+- **Tìm rồi viết tổng quan** (`write_review`). Có thể thực hiện phần tìm được phép trước. Giữ bảng đọc bên ngoài bản thảo. Phỏng vấn, tóm tắt và chờ tác giả xác nhận trước khi viết qua Yen Writing. Nếu câu hỏi thay đổi, làm rõ thay đổi và xác nhận lại. Tách kết quả tìm khỏi kiểm chứng bản viết và bốn lượt phản biện.
+- **Thiết kế và công cụ** (`methodology`). Đọc `../yen-methodology/SKILL.md`. Đối chiếu từng mục tiêu với dữ liệu có thể thu, cách chọn mẫu, câu hỏi, chỉ báo và quy tắc tính. Phân biệt đề xuất với điều đã thực hiện. Không tạo phê duyệt đạo đức.
+- **Thống kê** (`statistics`). Đọc `../yen-statistics/SKILL.md`. Chỉ phân tích dữ liệu được phép, đủ căn cứ. Ghi bảng, mã công cụ, cột, đơn vị, cách tính, mẫu số từng câu và hạn chế. Nếu chỉ kiểm con số đã ghi trong bài, dùng Yen Verifier.
+- **Từ thiết kế đến phân tích** (`survey`). Dùng Yen Methodology trước rồi Yen Statistics. Khi có kết quả của Yen Research, khớp đề tài, mục tiêu và bối cảnh. Nếu không đủ dữ liệu, dừng ở kế hoạch. Không tự sửa dữ liệu hoặc dùng thiết kế mô tả để khẳng định nhân quả.
+- **Phân tích rồi viết kết quả** (`write_results`). Tách phần rà thiết kế, tính và kiểm mẫu số khỏi phần soạn bài. Chờ xác nhận phạm vi viết theo Yen Writing trước khi soạn. Báo ngoại lệ cho đầu mối. Không lặp phỏng vấn hoặc bỏ kiểm chứng và phản biện.
+- **Đề cương và chuẩn đầu ra** (curriculum). Dùng $yen-curriculum. Phân biệt chuẩn ban hành với đề xuất, giữ mã và nguồn của chuẩn.
+- **Soạn bài và học liệu** (teaching). Dùng $yen-teaching để thiết kế hoạt động, thời gian và minh chứng. Nếu đã có chuẩn, không tự thiết kế lại chương trình.
+- **Đánh giá học tập** (assessment). Dùng $yen-assessment cho ma trận đề, câu hỏi, tiêu chí, đáp án tách riêng và phần chưa đo. Đánh giá phương pháp nghiên cứu dùng Yen Methodology.
+- **Trình chiếu** (slides). Dùng $yen-slides cho nội dung đã được xác nhận theo đúng phiên bản. Thiếu xác nhận chỉ đề xuất mạch trang và các nội dung cần duyệt.
+- **Trọn chuyên đề** (classroom). Theo thứ tự đề cương, bài dạy, đánh giá rồi trình chiếu. Đọc SKILL.md của từng skill cùng cấp khi đến lượt. Đánh giá và trình chiếu dùng chung bản bài dạy. Chỉ đưa phần dành cho người học sang bản chiếu. Nếu có bước bị chặn, nêu rõ phần chờ và tiếp tục phần độc lập đủ căn cứ. Không chuyển quyền duyệt giữa các bước.
+- Với yêu cầu giảng dạy, hỏi đúng phần còn thiếu về người học, chuẩn, thời gian và quy chế. Không phỏng vấn viết bài cho giáo án. Chỉ dùng quy trình Yen Writing khi sản phẩm là bài viết học thuật. Không chấm chính thức, lưu hồ sơ người học hoặc gửi cho lớp. Người bảo trì chỉ thử dữ liệu giả lập.
+- **Thử nghiệm kỹ thuật**. Đọc [cách chạy Core](references/core.md). Chỉ dùng dữ liệu mô phỏng cho các bước có trạng thái. Không nhập dữ liệu thật vào vùng thử. Không mở phỏng vấn khi chỉ thử quy trình.
+
+## Một đầu mối
+
+Khi gọi qua `$yen-assistant`, giữ vai trò đầu mối trong cùng phiên. Gọi trực tiếp `$yen-writing` thì Yen Writing giữ vai trò đó. Không gọi vòng và không mở chuỗi thứ hai. Dùng đường dẫn tính từ nơi cài từng skill.
+
+1. Với việc viết, sửa, khôi phục hoặc xử lý yêu cầu kết hợp có viết, đọc `../yen-writing/SKILL.md`. Bản 2.6.3 dùng quy trình và công cụ chọn mô-đun trong `references/dieu-phoi.md` của Yen Writing. Thực hiện phần viết theo hướng dẫn đó. Đầu mối áp dụng Yen Verifier, xử lý từng phiếu Yen Reviewer và quyết định giao theo điều kiện của Yen Writing. Không chạy thêm vòng phản biện ngoài quy trình này. Nếu đã kiểm trước khi viết thì chỉ dùng lại bằng chứng còn hiệu lực, phải đối chiếu lại đúng bản mới.
+2. Khi chỉ kiểm chứng hoặc phản biện, dùng Yen Verifier 0.7.1 hoặc Yen Reviewer 0.7.1 cùng cấp. Nếu có Yen Writing 2.6.3, dùng `scripts/resolve.py` của nó để nhận diện bộ hướng dẫn khớp phiên bản, kể cả dự phòng. Chỉ làm một lần. Nếu thiếu phiên độc lập, nêu giới hạn và số lượt hợp lệ, không tự duyệt.
+3. Khi chỉ có Yen Writing 2.5, áp dụng nguyên quy trình 2.5 cho phần viết, không đồng thời chuyển các bước bên trong sang skill mới. Có thể dùng 2.5 cho công việc riêng mà bản đó hỗ trợ khi thiếu skill tương ứng. Nếu không đủ thành phần, báo rõ phần bị chặn, không tự hạ tiêu chuẩn.
+4. Đọc [quyền và điểm dừng](references/quyen.md) trước quyết định học thuật. Riêng khi cần viết, phỏng vấn khoảng 10 câu phù hợp và chờ chính tác giả xác nhận bản tóm tắt mới nhất trước khi viết. Nếu đã có xác nhận rõ ràng trong cùng ngữ cảnh, đúng người, đúng đề tài, đúng phiên bản và phạm vi, tiếp tục từ bước đã chốt. Đổi phạm vi thì hỏi phần thay đổi và xác nhận lại. Người bảo trì không duyệt thay tác giả. Không mở onboarding, không nạp hồ sơ khi chưa rõ quyền.
+5. Trong phản biện, mỗi lượt mở một phiên mới không kế thừa hội thoại. Chỉ gửi tư liệu tối thiểu cần cho vai trò, không gửi kết luận kiểm chứng, phiếu trước, lịch sử chat hoặc hồ sơ cá nhân.
+
+## Kiểm tra nguồn trước khi giao
+
+Trước khi chuyển nghiên cứu sang thiết kế, kiểm tra cấu trúc và phạm vi. Với gói tóm tắt 8.2 thiếu dấu nguồn, yêu cầu lập lại từ danh mục hiện hành đã kiểm quyền. Không đoán trường còn thiếu. Nếu nguồn hoặc quyền thay đổi khi đang phối hợp, dừng phần phụ thuộc và giữ phần độc lập còn hiệu lực. Kiểm lại một lần nữa trước khi trả kết quả gộp. Nhật ký từ chối chỉ giữ mã kỹ thuật cần thiết.
+
+Công cụ SQLite 8.2.2 chạy riêng trong bộ mã nguồn với dữ liệu giả lập. Gói kỹ năng độc lập có bộ kiểm tra Core, chưa mở quyền truy cập thư viện thật.
+
+## Giới hạn mô phỏng
+
+Lệnh `classroom`, `explore` và `survey` chỉ dùng dữ liệu giả lập cục bộ. Công cụ Core xử lý điều phối thử, tách đề tài, khôi phục trạng thái và điều phối bốn lượt đọc theo thứ tự. Gói độc lập của trợ lý chứa mã mô phỏng. Để dùng hướng dẫn chuyên môn cần cài thêm các skill tương ứng. Mọi bản mô phỏng dừng ở bản nháp. Không dùng mã mô phỏng làm sự đồng ý thật, không lưu hồ sơ Yến, không tự đưa dữ liệu lên mạng hoặc tự gửi bài. Khi người dùng yêu cầu chỉ làm trong chat, không tạo dự án trên đĩa. Khi báo kết quả phân biệt rõ bước đã chạy, trạng thái đang chờ và phần chưa được kiểm.
+
+## Chuyển việc giữa các nhóm
+
+Trước khi dùng lại bằng chứng, kiểm đúng phiên bản, trạng thái rút, quyền cho thao tác cụ thể và lần xác minh gần nhất. Khi ngoại tuyến chỉ tái hiện lịch sử, không gọi đó là căn cứ còn hiệu lực. Dừng phần phụ thuộc nếu chưa rõ. Giữ đơn vị, nhóm đủ điều kiện và nguồn trên đường từ bảng sang nhận xét, học liệu và lời giải. Dùng gói dữ liệu công khai do Yen Teaching tách tại chỗ cho Yen Slides. Giữ phiếu chấm và ghi chú riêng. Khi phiên đọc bị nhiễm hoặc hỏng, không chấp nhận phiếu, không ghi thay. Dùng discard đúng mã khi thử với Core. Xem hướng dẫn chạy Core.

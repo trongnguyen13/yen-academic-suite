@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Giao một lượt đọc",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": "0.1"
+    },
+    "mode": {
+      "enum": [
+        "simulation",
+        "live"
+      ]
+    },
+    "project": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_-]{1,39}$"
+    },
+    "brief": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_-]{1,39}$"
+    },
+    "task": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_-]{1,39}$"
+    },
+    "draft": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_-]{1,39}$"
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Z][A-Z0-9_-]{1,39}$"
+      },
+      "uniqueItems": true,
+      "minItems": 1
+    },
+    "role": {
+      "enum": [
+        "style",
+        "method",
+        "evidence",
+        "overall"
+      ]
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 600
+    },
+    "restrictions": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 600
+    },
+    "permissions": {
+      "const": "read_only"
+    },
+    "session": {
+      "const": "fresh"
+    }
+  },
+  "required": [
+    "version",
+    "mode",
+    "project",
+    "brief",
+    "task",
+    "draft",
+    "evidence",
+    "role",
+    "scope",
+    "restrictions",
+    "permissions",
+    "session"
+  ],
+  "additionalProperties": false
+}

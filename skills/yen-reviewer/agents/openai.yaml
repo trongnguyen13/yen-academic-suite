@@ -1,0 +1,4 @@
+interface:
+  display_name: "Yen Reviewer"
+  short_description: "Phản biện độc lập theo bốn vai trò, nêu lỗi và căn cứ"
+  default_prompt: "Dùng $yen-reviewer phản biện độc lập bản thảo tôi cung cấp, báo riêng từng lượt và giữ câu dài, lặp từ có chủ đích."

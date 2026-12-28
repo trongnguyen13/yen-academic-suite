@@ -1,0 +1,4 @@
+interface:
+  display_name: "Yen Research"
+  short_description: "Xây dựng câu hỏi, mục tiêu và đánh giá căn cứ của khoảng trống"
+  default_prompt: "Dùng $yen-research đối chiếu đề tài với bằng chứng đã có, đề xuất câu hỏi và mục tiêu, nêu giới hạn và điều tôi cần quyết định."

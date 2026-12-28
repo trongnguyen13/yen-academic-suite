@@ -1,0 +1,4 @@
+interface:
+  display_name: "Yen Writing – Trợ lý viết học thuật"
+  short_description: "Soát tiếng Việt học thuật, giữ giọng tác giả và kiểm chứng"
+  default_prompt: "Dùng $yen-writing để trao đổi về đề tài, chỉ ra những điểm cần làm rõ và chờ tôi xác nhận yêu cầu trước khi viết."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Yen Curriculum"
+  short_description: "Thiết kế đề cương và ma trận chuẩn đầu ra"
+  default_prompt: "Dùng $yen-curriculum để lập đề cương chuyên đề và nối chuẩn đề xuất với minh chứng."

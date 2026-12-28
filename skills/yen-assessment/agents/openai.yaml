@@ -1,0 +1,4 @@
+interface:
+  display_name: "Yen Assessment"
+  short_description: "Xây dựng ma trận đề, câu hỏi và tiêu chí đánh giá"
+  default_prompt: "Dùng $yen-assessment để lập ma trận câu hỏi và chỉ ra chuẩn chưa được đo."

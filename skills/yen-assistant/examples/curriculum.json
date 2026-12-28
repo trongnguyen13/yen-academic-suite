@@ -1,0 +1,45 @@
+{
+  "mode": "simulation",
+  "version": "0.7.1",
+  "project": "DEMO07",
+  "brief": "BR07",
+  "course": "CD07",
+  "title": "Đọc kết quả khảo sát trong quản lý giáo dục",
+  "status": "proposed",
+  "audience": "Học viên cao học Quản lý giáo dục",
+  "prerequisites": "Biết tính phần trăm và đọc bảng tần số.",
+  "aim": "Dùng đúng mẫu số khi trình bày khảo sát cho phép chọn nhiều phương án.",
+  "minutes": 45,
+  "outcomes": [
+    {
+      "id": "CD1",
+      "performance": "Phân biệt người được hỏi, người trả lời hợp lệ và lượt chọn.",
+      "evidence": "Phiếu ghi đơn vị đếm và lý do chọn mẫu số.",
+      "action": "DISTINGUISH"
+    },
+    {
+      "id": "CD2",
+      "performance": "Tính và giải thích hai tỷ lệ cho cùng một phương án.",
+      "evidence": "Bảng hai phép chia, tỷ lệ và nhãn đơn vị.",
+      "action": "CALCULATE"
+    },
+    {
+      "id": "CD3",
+      "performance": "Viết một nhận xét đúng phạm vi tự báo cáo, chỉ ra điều chưa thể suy ra.",
+      "evidence": "Đoạn nhận xét cá nhân có giới hạn diễn giải.",
+      "action": "INTERPRET"
+    }
+  ],
+  "units": [
+    {
+      "id": "BH01",
+      "title": "Năm người nhờ hỗ trợ chiếm bao nhiêu phần trăm?",
+      "minutes": 45,
+      "outcomes": [
+        "CD1",
+        "CD2",
+        "CD3"
+      ]
+    }
+  ]
+}

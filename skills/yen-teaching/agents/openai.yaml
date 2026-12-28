@@ -1,0 +1,4 @@
+interface:
+  display_name: "Yen Teaching"
+  short_description: "Soạn kế hoạch bài dạy, hoạt động và phiếu học tập"
+  default_prompt: "Dùng $yen-teaching để thiết kế buổi học 45 phút với hoạt động và phiếu học tập."

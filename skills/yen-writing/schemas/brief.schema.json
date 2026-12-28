@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Phạm vi viết",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": "0.1"
+    },
+    "mode": {
+      "enum": [
+        "simulation",
+        "live"
+      ]
+    },
+    "project": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_-]{1,39}$"
+    },
+    "brief": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_-]{1,39}$"
+    },
+    "owner": {
+      "enum": [
+        "yen-assistant",
+        "yen-writing"
+      ]
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 600
+    },
+    "limitations": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 600
+    },
+    "status": {
+      "enum": [
+        "pending",
+        "confirmed"
+      ]
+    },
+    "approval": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "by": {
+              "const": "academic_user"
+            },
+            "brief": {
+              "type": "string",
+              "pattern": "^[A-Z][A-Z0-9_-]{1,39}$"
+            },
+            "decision": {
+              "type": "string",
+              "pattern": "^[A-Z][A-Z0-9_-]{1,39}$"
+            }
+          },
+          "required": [
+            "by",
+            "brief",
+            "decision"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  },
+  "required": [
+    "version",
+    "mode",
+    "project",
+    "brief",
+    "owner",
+    "scope",
+    "limitations",
+    "status",
+    "approval"
+  ],
+  "additionalProperties": false,
+  "if": {
+    "properties": {
+      "status": {
+        "const": "confirmed"
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "approval": {
+        "type": "object",
+        "properties": {
+          "by": {
+            "const": "academic_user"
+          },
+          "brief": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_-]{1,39}$"
+          },
+          "decision": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_-]{1,39}$"
+          }
+        },
+        "required": [
+          "by",
+          "brief",
+          "decision"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "approval": {
+        "type": "null"
+      }
+    }
+  }
+}
