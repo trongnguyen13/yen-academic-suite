@@ -3,7 +3,7 @@ name: yen-statistics
 description: Kiểm dữ liệu khảo sát giáo dục, chọn cách phân tích, tính tỷ lệ và thống kê mô tả, đọc bảng kết quả, xem xét điều kiện kiểm định và giới hạn diễn giải. Dùng khi cần truy một con số về bảng, câu hỏi, mẫu số hoặc quy tắc tính. Không dùng để tự sửa số liệu, suy chẩn đoán hoặc viết thay phần kết quả.
 ---
 
-# Yen Statistics · 0.11.0
+# Yen Statistics · 0.11.1
 
 **Phạm vi cá nhân hóa.** Chỉ dùng quy tắc về dữ liệu và trình bày. Không suy đoán cách mã hóa, phần mềm hay kết quả từ sở thích. Khi cần cá nhân hóa, đọc `references/ca-nhan.md` và dùng `scripts/personalize.py context` trước khi hỏi. Nếu chưa rõ chủ hồ sơ hoặc dùng chung tài khoản, chỉ dùng thông tin cuộc trò chuyện. Không tự lưu phản hồi.
 
@@ -42,3 +42,7 @@ Với Excel hoặc CSV, dùng references/khao-sat.md và scripts/survey_analysis
 Dùng kết quả pipeline đúng bản để liên kết từng mã facts với nhóm và cột nguồn. Khi đổi dữ liệu, tính lại bảng chéo trên từng phiếu, kể cả khi phân bố biên giữ nguyên. Chỉ gửi số tổng hợp được phép cho luồng giảng dạy.
 
 pipeline nhận thêm --json cho mô phỏng. Kiểm tra cả câu chọn nhiều, phân biệt mẫu số người và lượt, kể cả NONE.
+
+## Nghiệm thu 9.1.1
+
+Kiểm tra hai biên với phần thiếu và tổng thành phần trong academic.json. Báo riêng số điều kiện, thiếu trong nhánh, ngoài nhánh. Không thay dữ liệu bằng giả định.

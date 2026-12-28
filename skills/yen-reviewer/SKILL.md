@@ -3,7 +3,7 @@ name: yen-reviewer
 description: Phản biện độc lập bản thảo nghiên cứu giáo dục, báo lỗi theo vị trí và giới hạn bằng chứng. Dùng cho yêu cầu phản biện toàn diện, một lượt đọc chuyên biệt hoặc khi đầu mối giao một vai trò. Không dùng để tự viết lại bài.
 ---
 
-# Yen Reviewer · 0.11.0
+# Yen Reviewer · 0.11.1
 
 **Phạm vi cá nhân hóa.** Không bao giờ mở hồ sơ khi phản biện. Người điều phối phải sàng lọc cả chỉ dẫn và tư liệu bằng screen trước khi giao, đọc thủ công để phát hiện phần bị bỏ sót. Khi thấy cảnh báo, dừng ở vị trí được nêu, không tự sửa bản gốc. Người đọc chỉ dùng gói đã làm sạch.
 
@@ -57,3 +57,7 @@ Với bản khảo sát, người đọc độc lập chỉ dùng bản sạch v
 READ là việc chờ đọc. Hồ sơ liên kết là tài liệu nội bộ của đầu mối, không chuyển cho phiên đọc độc lập. Không dùng dấu kết quả mô phỏng để tính lượt phản biện.
 
 Đọc lại những dòng đổi và ảnh hưởng gián tiếp. Kết quả so tệp không thay lượt phản biện độc lập.
+
+## Nghiệm thu 9.1.1
+
+Thử trên bản sạch theo bốn vai trò tuần tự. Để bộ lỗi chuẩn và báo cáo kiểm máy ở ngoài gói đọc. Tách lượt đọc lại, lượt chưa đủ và lỗi mới khỏi số lượt hợp lệ.

@@ -1,4 +1,4 @@
-# Core 0.11.0 · hướng dẫn chạy
+# Core 0.11.1 · hướng dẫn chạy
 
 Bản cài chứa `scripts/yen.py`, `scripts/yencore.py`, ba lược đồ và các mẫu giả lập. Trong cây nguồn của bộ phát triển, dùng `core/scripts/yen.py` từ gốc dự án. Thay `<cli>` bằng đường dẫn tuyệt đối tới tệp tương ứng. Dùng Python 3.9+ và jsonschema hỗ trợ Draft 2020-12 cho phần hợp đồng. Không cài gói tự động hoặc lược bỏ kiểm tra nếu thiếu. Không cần mạng. Không dùng tệp hay thông tin thật làm dữ liệu mô phỏng.
 
@@ -38,7 +38,7 @@ python -B "<cli>" --root "<thư mục thử>" --project DEMO01 --rev 6 receive
 
 Trong bộ mẫu, D01 và D02 là hai bản trọn vẹn. Chuyển bản sẽ bắt đầu lại cả bốn vai trò vì không có bản kê phần sửa. Lịch sử phiếu cũ vẫn còn để chống trùng. Dùng vùng thử mới cho 0.6.0, giữ riêng trạng thái mô phỏng 0.2.0, 0.3.0, 0.4.0 và 0.5.0 với công cụ tương ứng.
 
-Lệnh `route` mô tả kế hoạch chuẩn 2.6.10. Dùng `route write --writing 2.5` để thử đường quay lui. Kế hoạch không chứng minh đã cài skill hay đã có phê duyệt. Kiểm tra các tệp của bản cài trước khi thực hiện.
+Lệnh `route` mô tả kế hoạch chuẩn 2.6.11. Dùng `route write --writing 2.5` để thử đường quay lui. Kế hoạch không chứng minh đã cài skill hay đã có phê duyệt. Kiểm tra các tệp của bản cài trước khi thực hiện.
 
 ## Tài liệu và nghiên cứu
 
@@ -104,3 +104,11 @@ Mở index.html nội bộ, kiểm từng dòng và cảnh báo. Tài liệu ng�
 Dùng scripts/instruments.json để xem cấu trúc, chủ đề, quy tắc chọn nhiều, câu thử, hoạt động và mã gắn số. Với ALGV01 lấy structure, bổ sung project, mode simulation, product article và instrument ALGV01 để lập plan. Phiếu JSON phẳng chứa project, mode, instrument và groups, mỗi nhóm là danh sách dòng theo tên cột như CSV. Có thể dùng JSON khảo sát 0.6.1 của mẫu ALGV90 đúng thiết kế đã khóa. Không nhập JSON dữ liệu thật. Các nguồn phải khớp từng mã phiếu trên cột phân tích. Giữ X ngoài nhánh, trống khi thiếu, NONE đứng riêng. Không mã hóa trống bằng toàn số 0. GV.PEER.ratio là phân số theo người. GV.C1.PEER_ratio và GV.C1.PEER_pct tính trên tổng lượt kể cả NONE.
 
 Hồ sơ 1.0 còn đọc được để truy vết. Khi đổi cấu hình, tạo mốc mới. Với 1.1, delta.impact là phạm vi phải rà, delta.actual là thay đổi ở nội dung đã đối chiếu, changed_files là thay đổi byte kể cả dấu phiên bản. LINE gồm dấu dòng và các trị số cần có. Kiểm tra tệp ngoài hồ sơ bằng audit-materials. Mọi khác biệt, kể cả biên tập chữ, đều phải đọc lại. Cần chạy lại dossier với bảng liên kết nếu thay bản thảo. Không khẳng định nội dung chưa gắn mã, ý nghĩa, giá trị thang đo, tính xác thực nguồn hoặc tính hiệu quả của biện pháp.
+
+## Kiểm soát học thuật 9.1.1
+
+Hồ sơ 1.2 vẫn đọc được mốc 1.0 và 1.1. Đổi cấu hình thì bắt đầu mốc mới. Danh mục dùng trong dossier phải đúng phiên bản mẫu được khóa. Khi có nguồn mới, dừng để kiểm tra quyền, nội dung và thiết kế tương ứng trước khi cập nhật cấu hình. Công cụ không tự nhận tài liệu khoa học thay cho tư liệu mô phỏng.
+
+Mở academic.md và academic.json. Đọc questions.missing theo từng câu hỏi, sensitivity theo mẫu số và text_changes theo dòng cũ, mới. Ví dụ chi tiết chỉ liên kết với hai phiếu minh họa DN200 trong cấu hình. Kiểm tự động có giới hạn về cách viết, tổng, cách biểu diễn số, tham chiếu và từ ngữ nhân quả. Báo cả nhận định phủ định để người đọc xem ngữ cảnh. Không dùng manual_review để xác nhận đúng nghĩa.
+
+Dùng pilot --study ALGV90 --instrument ALGV01 --check sheet.json --register index.json. Tệp chỉ mục có project, instrument và records. Ví dụ một bản ghi trong records là {"EV1":{"file":"thu.md","sha256":"...","lines":{"GV.C1":3}}}. Chỉ dùng văn bản khử định danh cùng thư mục. located xác nhận dòng tồn tại đúng bản, unverified báo phần chưa tra được, duplicate_codes báo dùng chung mã. Luôn đọc minh chứng thực tế. Không cấp quyền khảo sát tự động.

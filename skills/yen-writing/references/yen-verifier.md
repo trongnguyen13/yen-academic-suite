@@ -1,4 +1,4 @@
-# Yen Verifier · 0.11.0
+# Yen Verifier · 0.11.1
 
 **Phạm vi cá nhân hóa.** Không mở hồ sơ cá nhân dù gọi riêng hay qua trợ lý. Chỉ đối chiếu với nguồn được phép và quy tắc kiểm chứng chung.
 
@@ -33,3 +33,7 @@ Với báo cáo chuyển cho Yen Writing, mỗi mã nhận định phải có k�
 Truy LINE_ về đúng nhóm, cột, mốc và phép tính. So đúng điều kiện của từng phát biểu, đánh dấu điểm chưa liên kết, thu hồi kết quả phụ thuộc khi mẫu số hoặc bản nguồn thay đổi.
 
 Kiểm tra từng dòng có mã và chạy audit-materials trên bản sao bài, trang chiếu và đáp án. Báo riêng số ngoài mã.
+
+## Nghiệm thu 9.1.1
+
+Ghi riêng số liệu, nguồn, lập luận, nguyên nhân và phạm vi. Tín hiệu tự động cần đối chiếu ngữ cảnh. Đánh dấu tổng sai, câu đổi mẫu số và ví dụ không khớp.

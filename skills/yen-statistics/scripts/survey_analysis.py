@@ -224,7 +224,7 @@ def verify_article(plan,facts,document,checks):
     return dict(sha256=source.sha(document),unlinked=quality.unlinked(lines,checks),entries=output,checks_hash=digest(checks),
                 mismatch=[k for k,v in output.items() if not v["matched"]])
 
-def analyze(plan,workbook=None,files=None,article=None,checks=None,previous=None,authorized=False,roles=None,data_json=None):
+def analyze(plan,workbook=None,files=None,article=None,checks=None,previous=None,authorized=False,roles=None,data_json=None,internal=False):
     design.validate(plan)
     if plan["instrument"]=="DN-GDCN 2.0":
         base=design.dn()
@@ -276,6 +276,9 @@ def analyze(plan,workbook=None,files=None,article=None,checks=None,previous=None
         report["warnings"]=quality.warnings(data)
         report["warning_source"]=primary
     report["data_hash"]=digest({k:sorted([r for _,r in records],key=lambda r:r[plan["id"]]) for k,records in data.items()})
+    if internal and article and cfg.get("examples") and plan["mode"]=="simulation" and plan["project"]=="DN200":
+        ids={x["id"] for x in cfg["examples"]}
+        report["_examples"]={r["ID"]:[r["A7_x"],r["A7_n"]] for _,r in data["GV"] if r["ID"] in ids}
     results,facts=describe(plan,data)
     if a and b:need((results,facts)==describe(plan,b),"Kết quả hai định dạng không khớp.")
     report.update(results=results,facts=facts,stage="await_author",sources_matched=len(sources)>1)

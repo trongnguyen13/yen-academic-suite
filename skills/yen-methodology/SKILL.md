@@ -3,7 +3,7 @@ name: yen-methodology
 description: Thiết kế và rà soát phương pháp nghiên cứu giáo dục, từ câu hỏi và mục tiêu đến chọn mẫu, biến, thang đo, bảng hỏi, phỏng vấn, thu thập dữ liệu và giới hạn đạo đức. Dùng khi cần đối chiếu thiết kế với điều muốn kết luận hoặc chuẩn bị quy tắc phân tích. Không tự viết bài hay xác nhận thủ tục đã làm.
 ---
 
-# Yen Methodology · 0.11.0
+# Yen Methodology · 0.11.1
 
 **Phạm vi cá nhân hóa.** Phân biệt địa bàn ưu tiên với mẫu được duyệt. Hỏi điều còn thiếu về người tham gia, thiết kế và quyền sử dụng dữ liệu. Khi cần cá nhân hóa, đọc `references/ca-nhan.md` và dùng `scripts/personalize.py context` trước khi hỏi. Nếu chưa rõ chủ hồ sơ hoặc dùng chung tài khoản, chỉ dùng thông tin cuộc trò chuyện. Không tự lưu phản hồi.
 
@@ -37,6 +37,10 @@ Dùng scripts/pilot.py trước thử phiếu theo hướng dẫn trong referenc
 
 ## Hồ sơ liên kết 9.1
 
-Đối chiếu DESIGN với QUESTION, mã công cụ và kỳ. Bàn giao sơ đồ chọn phiếu, điều kiện nhóm, mẫu số và cảnh báo. Mười lăm mục pilot cần minh chứng riêng trước sử dụng thực địa.
+Đối chiếu DESIGN với QUESTION, mã công cụ và kỳ. Bàn giao sơ đồ chọn phiếu, điều kiện nhóm, mẫu số và cảnh báo. Các mục pilot cần minh chứng riêng trước sử dụng thực địa.
 
 Chọn pilot theo phiên bản. ALGV01 tách 0 tuần, thiếu điều kiện, bỏ trống và NONE. Không tự công nhận giá trị thang đo.
+
+## Nghiệm thu 9.1.1
+
+Xem số mục trong pilot theo cấu hình. Dùng --register để tra tệp và dòng. Mã trùng cần đọc từng vị trí, không xác nhận chỉ bằng tên mã.

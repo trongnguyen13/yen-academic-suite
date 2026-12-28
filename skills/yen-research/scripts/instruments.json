@@ -1179,28 +1179,28 @@
             "title": "Chọn nhóm tham chiếu",
             "kind": "synthetic",
             "locator": "Bài tập mô phỏng · M2",
-            "content": "B21 có {{GV.B21.x}} phiếu ghi đã lưu kết quả. Trong đó {{GV.GH21.row_Đ}} phiếu trả lời rõ việc đối chiếu. Có {{GV.GH21.n}} phiếu trả lời rõ cả B21 và B22."
+            "content": "Phiếu giáo viên · Từ đầu học kỳ đến ngày khảo sát. B21 có {{GV.B21.x}} phiếu ghi đã lưu kết quả. Trong đó {{GV.GH21.row_Đ}} phiếu trả lời rõ việc đối chiếu. Có {{GV.GH21.n}} phiếu trả lời rõ cả B21 và B22. B21 hỏi việc ghi kết quả. B22 hỏi việc đối chiếu với tiêu chí."
           },
           {
             "id": "M3",
             "title": "Một tử số, hai câu hỏi",
             "kind": "synthetic",
             "locator": "Bài tập mô phỏng · M3",
-            "content": "Có {{GV.GH21.cell_Đ_Đ}} phiếu ghi đã làm cả hai việc. Nhóm trả lời rõ cả hai câu có {{GV.GH21.n}} phiếu. Trong nhóm này, {{GV.GH21.row_Đ}} phiếu đã ghi kết quả."
+            "content": "Phiếu giáo viên · Từ đầu học kỳ đến ngày khảo sát. Có {{GV.GH21.cell_Đ_Đ}} phiếu ghi đã làm cả hai việc. Nhóm trả lời rõ cả hai câu có {{GV.GH21.n}} phiếu. Trong nhóm này, {{GV.GH21.row_Đ}} phiếu đã ghi kết quả."
           },
           {
             "id": "M4",
             "title": "Tìm điều cần hỏi lại",
             "kind": "synthetic",
             "locator": "Bài tập mô phỏng · M4",
-            "content": "Trong {{GV.GH21.cell_Đ_C}} phiếu đã ghi nhưng chưa đối chiếu, {{GV.GH21.B03_C}} phiếu chưa xác định tiêu chí ở B03 và {{GV.GH21.B03_Đ}} phiếu đã xác định. Các mã khác chiếm {{GV.GH21.other}} phiếu."
+            "content": "Phiếu giáo viên · Từ đầu học kỳ đến ngày khảo sát. Trong {{GV.GH21.cell_Đ_C}} phiếu đã ghi nhưng chưa đối chiếu, {{GV.GH21.B03_C}} phiếu chưa xác định tiêu chí ở B03 và {{GV.GH21.B03_Đ}} phiếu đã xác định. Các mã khác chiếm {{GV.GH21.other}} phiếu."
           },
           {
             "id": "M5",
             "title": "Phiếu cuối buổi",
             "kind": "synthetic",
             "locator": "Bài tập mô phỏng · M5",
-            "content": "Trong {{GV.GH21.row_Đ}} phiếu đã ghi và có đủ hai câu, {{GV.GH21.cell_Đ_C}} phiếu cho biết chưa đối chiếu với tiêu chí."
+            "content": "Phiếu giáo viên · Từ đầu học kỳ đến ngày khảo sát. Trong {{GV.GH21.row_Đ}} phiếu đã ghi và có đủ hai câu, {{GV.GH21.cell_Đ_C}} phiếu cho biết chưa đối chiếu với tiêu chí."
           }
         ],
         "activities": [
@@ -1220,7 +1220,7 @@
             "minutes": 8,
             "outcome": "CD1",
             "teacher": "Vẽ hai tập giao nhau. Giữ riêng câu trả lời chưa rõ.",
-            "prompt": "Phân biệt ba nhóm. Bao nhiêu phiếu đã ghi nhưng chưa trả lời rõ về đối chiếu?",
+            "prompt": "Vẽ sơ đồ và ghi số phiếu. Phân biệt ba nhóm. Bao nhiêu phiếu đã ghi nhưng chưa trả lời rõ về đối chiếu?",
             "material": "M2",
             "product": "P2"
           },
@@ -1268,14 +1268,14 @@
             "activity": "A2",
             "product": "P2",
             "outcome": "CD1",
-            "prompt": "Phân biệt ba nhóm. Bao nhiêu phiếu đã ghi nhưng chưa trả lời rõ về đối chiếu?",
-            "key": "Còn {{GV.GH21.unknown}} phiếu đã ghi nhưng chưa có câu trả lời rõ về đối chiếu. Không quy nhóm này thành chưa thực hiện.",
+            "prompt": "Vẽ sơ đồ và ghi số phiếu. Phân biệt ba nhóm. Bao nhiêu phiếu đã ghi nhưng chưa trả lời rõ về đối chiếu?",
+            "key": "Nhóm đã ghi có {{GV.B21.x}} phiếu, nhóm đủ cặp có {{GV.GH21.n}} phiếu, phần giao có {{GV.GH21.row_Đ}} phiếu. Còn {{GV.GH21.unknown}} phiếu đã ghi nhưng chưa có câu trả lời rõ về đối chiếu. Không quy nhóm này thành chưa thực hiện.",
             "criteria": [
               {
                 "id": "T1",
                 "focus": "Xác định nhóm",
                 "absent": "Thiếu hoặc sai nội dung.",
-                "partial": "Có căn cứ nhưng thiếu giải thích.",
+                "partial": "Nêu được hai nhóm nhưng chưa giải thích nhóm còn lại.",
                 "met": "Nêu đúng ba nhóm và không gộp câu chưa rõ."
               }
             ],
@@ -1288,20 +1288,20 @@
             "product": "P3",
             "outcome": "CD2",
             "prompt": "Tính tỷ lệ cùng làm cả hai việc trong nhóm đủ cặp và tỷ lệ đã đối chiếu trong nhóm đã ghi có đủ cặp.",
-            "key": "Cả hai việc trên toàn bộ cặp là {{GV.GH21.cell_Đ_Đ}}/{{GV.GH21.n}}. Đã đối chiếu trong nhóm đã ghi đủ thông tin là {{GV.GH21.cell_Đ_Đ}}/{{GV.GH21.row_Đ}}.",
+            "key": "Cả hai việc trên toàn bộ cặp là {{GV.GH21.cell_Đ_Đ}}/{{GV.GH21.n}} ({{GV.GH21.all_pct}}). Đã đối chiếu trong nhóm đã ghi đủ thông tin là {{GV.GH21.cell_Đ_Đ}}/{{GV.GH21.row_Đ}} ({{GV.GH21.given_pct}}).",
             "criteria": [
               {
                 "id": "T2",
                 "focus": "Tính toán",
                 "absent": "Thiếu hoặc sai nội dung.",
-                "partial": "Có căn cứ nhưng thiếu giải thích.",
+                "partial": "Tính đúng một phân số và một tỷ lệ.",
                 "met": "Tính đúng từng phép chia hoặc giải thích khi không tính được."
               },
               {
                 "id": "T3",
                 "focus": "Đơn vị",
                 "absent": "Thiếu hoặc sai nội dung.",
-                "partial": "Có căn cứ nhưng thiếu giải thích.",
+                "partial": "Ghi đúng một trong hai đơn vị hoặc nhóm tham chiếu.",
                 "met": "Nêu đúng hai nhóm tham chiếu."
               }
             ],
@@ -1324,14 +1324,14 @@
                 "id": "T4",
                 "focus": "Phạm vi nhận xét",
                 "absent": "Thiếu hoặc sai nội dung.",
-                "partial": "Có căn cứ nhưng thiếu giải thích.",
+                "partial": "Nêu đúng số nhưng thiếu phạm vi phiếu.",
                 "met": "Ghi đơn vị phiếu và điều kiện chọn."
               },
               {
                 "id": "T5",
                 "focus": "Giới hạn suy luận",
                 "absent": "Thiếu hoặc sai nội dung.",
-                "partial": "Có căn cứ nhưng thiếu giải thích.",
+                "partial": "Nêu điều cần biết nhưng chưa giải thích giới hạn của phiếu.",
                 "met": "Đặt câu hỏi cụ thể, không suy ra nguyên nhân."
               }
             ],
@@ -1407,7 +1407,43 @@
         "GH21.B03_C",
         "GH21.B03_Đ"
       ]
-    }
+    },
+    "questions": {
+      "Mức thực hiện theo nhóm": [
+        "GV.A6.n",
+        "GV.A7.pooled",
+        "GV.A7.median_pct",
+        "QL.A6.n",
+        "QL.A7.pooled",
+        "QL.A7.median_pct"
+      ],
+      "Ghi và đối chiếu": [
+        "GV.GH21.n",
+        "GV.GH21.cell_Đ_Đ",
+        "GV.GH21.cell_Đ_C",
+        "QL.GH21.n",
+        "QL.GH21.cell_Đ_Đ",
+        "QL.GH21.cell_Đ_C"
+      ]
+    },
+    "examples": [
+      {
+        "id": "MP-GV-014",
+        "pair": [
+          1,
+          5
+        ],
+        "phrase": "một trong năm lượt"
+      },
+      {
+        "id": "MP-GV-011",
+        "pair": [
+          14,
+          16
+        ],
+        "phrase": "mười bốn trong mười sáu lượt"
+      }
+    ]
   },
   "ALGV01": {
     "instrument": "ALGV01",
@@ -1793,28 +1829,28 @@
             "title": "Từ phiếu ban đầu đến mẫu số",
             "kind": "synthetic",
             "locator": "Bài tập mô phỏng · M2",
-            "content": "Trong {{GV.N}} phiếu mô phỏng, {{GV.P1.code_0}} phiếu ghi rõ không có tuần nào chịu áp lực, {{GV.P1.missing}} phiếu thiếu số tuần. Thêm {{GV.PEER.missing}} phiếu đi vào nhánh ứng phó nhưng bỏ trống."
+            "content": "Phiếu giáo viên · Bốn tuần làm việc gần nhất. Trong {{GV.N}} phiếu mô phỏng, {{GV.P1.code_0}} phiếu ghi rõ không có tuần nào chịu áp lực, {{GV.P1.missing}} phiếu thiếu số tuần. Thêm {{GV.PEER.missing}} phiếu đi vào nhánh ứng phó nhưng bỏ trống."
           },
           {
             "id": "M3",
             "title": "Đồng nghiệp được chọn bao nhiêu lần?",
             "kind": "synthetic",
             "locator": "Bài tập mô phỏng · M3",
-            "content": "{{GV.PEER.n}} người trả lời tạo {{GV.C1.selections}} lượt đánh dấu. Có {{GV.PEER.x}} người chọn trao đổi với đồng nghiệp. Tổng lượt bao gồm {{GV.NONE.x}} dấu ở mục không dùng cách nào trong danh sách."
+            "content": "Phiếu giáo viên · Bốn tuần làm việc gần nhất. {{GV.PEER.n}} người trả lời tạo {{GV.C1.selections}} lượt đánh dấu. Có {{GV.PEER.x}} người chọn trao đổi với đồng nghiệp. Tổng lượt bao gồm {{GV.NONE.x}} dấu ở mục không dùng cách nào trong danh sách. Có thể chọn nhiều cách. Mục không dùng cách nào đứng riêng."
           },
           {
             "id": "M4",
             "title": "Đọc hai câu trên cùng phiếu",
             "kind": "synthetic",
             "locator": "Bài tập mô phỏng · M4",
-            "content": "Có {{GV.JOINT.n}} phiếu trả lời rõ cả hai câu. Trong đó {{GV.JOINT.cell_4_1}} phiếu vừa đánh dấu mức 4 về khối lượng công việc vừa chọn đồng nghiệp."
+            "content": "Phiếu giáo viên · Bốn tuần làm việc gần nhất. Có {{GV.JOINT.n}} phiếu trả lời rõ cả hai câu. Trong đó {{GV.JOINT.cell_4_1}} phiếu vừa đánh dấu mức 4 về khối lượng công việc vừa chọn đồng nghiệp. L1 hỏi mức áp lực trong bốn tuần. C1 hỏi việc đã làm ở lần gần nhất có áp lực."
           },
           {
             "id": "M5",
             "title": "Điều chưa được đo",
             "kind": "synthetic",
             "locator": "Bài tập mô phỏng · M5",
-            "content": "{{GV.PEER.x}} trong {{GV.PEER.n}} phiếu hợp lệ ghi có trao đổi với đồng nghiệp. Phiếu hỏi cách đã dùng trong lần gần nhất có áp lực."
+            "content": "Phiếu giáo viên · Bốn tuần làm việc gần nhất. {{GV.PEER.x}} trong {{GV.PEER.n}} phiếu hợp lệ ghi có trao đổi với đồng nghiệp. Phiếu hỏi cách đã dùng trong lần gần nhất có áp lực."
           }
         ],
         "activities": [
@@ -1834,7 +1870,7 @@
             "minutes": 8,
             "outcome": "CD1",
             "teacher": "Vẽ ba ô loại trừ riêng biệt. Chưa đưa đáp số.",
-            "prompt": "Phân biệt ba nhóm bị loại và giải thích vì sao chọn mẫu số khi tính tỷ lệ ứng phó theo người.",
+            "prompt": "Vẽ sơ đồ và ghi số phiếu. Phân biệt ba nhóm bị loại và giải thích vì sao chọn mẫu số khi tính tỷ lệ ứng phó theo người.",
             "material": "M2",
             "product": "P2"
           },
@@ -1853,7 +1889,7 @@
             "title": "Đọc hai câu trên cùng phiếu",
             "minutes": 10,
             "outcome": "CD3",
-            "teacher": "Nhấn mạnh hai cửa sổ quan sát và cách dùng từ.",
+            "teacher": "Nhấn mạnh hai cửa sổ quan sát và cách dùng từ. Nếu học viên gán nguyên nhân, mời nêu một sự việc khác cũng có thể xảy ra trong bốn tuần.",
             "prompt": "Có thể xác định lần hỏi đồng nghiệp là để xử lý đúng nguồn áp lực này không? Vì sao?",
             "material": "M4",
             "product": "P4"
@@ -1882,14 +1918,14 @@
             "activity": "A2",
             "product": "P2",
             "outcome": "CD1",
-            "prompt": "Phân biệt ba nhóm bị loại và giải thích vì sao chọn mẫu số khi tính tỷ lệ ứng phó theo người.",
-            "key": "Số phiếu đủ điều kiện là {{GV.N}} − {{GV.P1.code_0}} − {{GV.P1.missing}} = {{GV.P1.x}}. Trừ {{GV.PEER.missing}} phiếu bỏ trống còn {{GV.PEER.n}} phiếu hợp lệ.",
+            "prompt": "Vẽ sơ đồ và ghi số phiếu. Phân biệt ba nhóm bị loại và giải thích vì sao chọn mẫu số khi tính tỷ lệ ứng phó theo người.",
+            "key": "Số phiếu đủ điều kiện là {{GV.N}} − {{GV.P1.code_0}} − {{GV.P1.missing}} = {{GV.P1.x}}. Trừ {{GV.PEER.missing}} phiếu bỏ trống còn {{GV.PEER.n}} phiếu hợp lệ. Nhóm ghi 0 tuần ở ngoài nhánh, nhóm thiếu số tuần chưa xác định điều kiện. Phiếu đủ điều kiện nhưng bỏ trống không được tính là đã trả lời.",
             "criteria": [
               {
                 "id": "T1",
                 "focus": "Xác định nhóm",
                 "absent": "Thiếu hoặc sai.",
-                "partial": "Có căn cứ nhưng chưa đủ.",
+                "partial": "Nêu được hai nhóm nhưng chưa giải thích nhóm còn lại.",
                 "met": "Phân biệt đủ ba nhóm trước khi xác định mẫu số."
               }
             ],
@@ -1908,14 +1944,14 @@
                 "id": "T2",
                 "focus": "Tính toán",
                 "absent": "Thiếu hoặc sai.",
-                "partial": "Có căn cứ nhưng chưa đủ.",
+                "partial": "Tính đúng một phân số và một tỷ lệ.",
                 "met": "Tính đúng hai tỷ lệ và làm tròn."
               },
               {
                 "id": "T3",
                 "focus": "Đơn vị",
                 "absent": "Thiếu hoặc sai.",
-                "partial": "Có căn cứ nhưng chưa đủ.",
+                "partial": "Ghi đúng một trong hai đơn vị hoặc nhóm tham chiếu.",
                 "met": "Ghi rõ đơn vị người và lượt đánh dấu."
               }
             ],
@@ -1938,14 +1974,14 @@
                 "id": "T4",
                 "focus": "Phạm vi nhận xét",
                 "absent": "Thiếu hoặc sai.",
-                "partial": "Có căn cứ nhưng chưa đủ.",
+                "partial": "Nêu đúng số nhưng thiếu phạm vi phiếu.",
                 "met": "Giữ đúng phạm vi phiếu tự báo cáo."
               },
               {
                 "id": "T5",
                 "focus": "Giới hạn suy luận",
                 "absent": "Thiếu hoặc sai.",
-                "partial": "Có căn cứ nhưng chưa đủ.",
+                "partial": "Nêu điều cần biết nhưng chưa giải thích giới hạn của phiếu.",
                 "met": "Chưa thể khẳng định hiệu quả khi thiếu kết quả sau ứng phó."
               }
             ],
@@ -1993,6 +2029,30 @@
     "summary": [
       "Trong {{GV.N}} phiếu, có {{GV.P1.x}} phiếu đủ điều kiện. {{GV.P1.code_0}} phiếu ghi 0 tuần, {{GV.P1.missing}} phiếu thiếu số tuần và {{GV.PEER.missing}} phiếu đủ điều kiện bỏ trống C1.",
       "Trao đổi với đồng nghiệp · {{GV.PEER.ratio}} phiếu ({{GV.PEER.pct}}), {{GV.C1.PEER_ratio}} lượt ({{GV.C1.PEER_pct}}), kể cả {{GV.NONE.x}} lượt NONE trong tổng số."
-    ]
+    ],
+    "questions": {
+      "Số tuần": [
+        "GV.P1.code_0",
+        "GV.P1.code_1",
+        "GV.P1.code_2",
+        "GV.P1.code_3",
+        "GV.P1.code_4",
+        "GV.P1.missing"
+      ],
+      "Từng nguồn áp lực": [
+        "GV.L1.ratio",
+        "GV.L2.ratio",
+        "GV.L3.ratio"
+      ],
+      "Ứng phó": [
+        "GV.PEER.x",
+        "GV.PLAN.x",
+        "GV.REST.x",
+        "GV.HELP.x",
+        "GV.NONE.x",
+        "GV.PEER.n",
+        "GV.C1.selections"
+      ]
+    }
   }
 }

@@ -19,6 +19,10 @@ def prepare(cfg,r):
             n=nums[0]-sum(nums[1:])
             need(n>=0,"Sai cân đối nhóm phiếu.")
             facts[g+"."+name]=str(n)
+    if "GV.GH21.n" in facts:
+        from survey_analysis import percent
+        for key,den in (("all_pct","n"),("given_pct","row_Đ")):
+            facts["GV.GH21."+key]=percent(int(facts["GV.GH21.cell_Đ_Đ"]),int(facts["GV.GH21."+den]))
     return facts
 
 def build(project,brief,cfg,facts):
@@ -38,6 +42,9 @@ def build(project,brief,cfg,facts):
         q["key"]=render(q["key"],facts)
         if any(int(facts[k])==0 for k in q.pop("denominators",[])):
             q["key"]="Không chia khi mẫu số bằng 0. Kiểm tra từng nhóm riêng."
+        q["key"]=q["key"].replace(" = —"," (mẫu số chỉ có một, không báo %)").replace("(—)","(chỉ nêu phân số)")
+        if q["id"]=="Q3" and any(facts[k]=="0" for k in keys if k.endswith((".row_Đ",".n"))):
+            q["key"]="Chưa có phiếu đủ thông tin để diễn giải. Cần xem lại điều kiện và số câu bỏ trống."
     lesson["parent"]=z.curriculum.evaluate(course)["fingerprint"]
     t=z.teaching.evaluate(dict(upstream=course,spec=lesson))
     exam["parent"]=t["fingerprint"]
@@ -48,6 +55,10 @@ def build(project,brief,cfg,facts):
     pages=sections(slides)
     for i,m in enumerate(lesson["materials"],1):
         need(escape(m["content"]) in pages["SLIDE"+str(i)],"Sai nội dung trang chiếu.")
+    for q in exam["questions"]:
+        need(q["key"] not in slides,"Lộ đáp án trên trang chiếu.")
+        a=next(x for x in lesson["activities"] if x["id"]==q["activity"])
+        need(q["prompt"]==a["prompt"] and q["material"]==a["material"],"Lệch yêu cầu giữa bài tập và câu chấm.")
     return result,course,lesson,exam,slides,bindings
 
 def sections(html):

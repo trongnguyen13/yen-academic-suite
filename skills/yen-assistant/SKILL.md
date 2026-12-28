@@ -3,7 +3,7 @@ name: yen-assistant
 description: Điều phối Yen Academic Suite khi được gọi, khi cần chọn giữa tìm tài liệu, xác định vấn đề nghiên cứu, thiết kế, thống kê, giảng dạy, kiểm chứng, nhận xét và viết bài, hoặc thử luồng giả lập Phase 7.1. Dùng cho yêu cầu học thuật nhiều bước và tiếp tục một đề tài đã có phạm vi xác nhận. Ưu tiên yen-writing cho yêu cầu viết trực tiếp. Quản lý hồ sơ đề tài, ma trận nhất quán, truy nguồn và đánh giá tác động thay đổi. Hỗ trợ kiểm tra cập nhật, sao lưu, khôi phục bộ skill, xuất và nhập hồ sơ cá nhân. Không dùng để khởi tạo hồ sơ hoặc phỏng vấn onboarding.
 ---
 
-# Yen Assistant · 0.11.0
+# Yen Assistant · 0.11.1
 
 **Phạm vi cá nhân hóa.** Dùng đúng phần việc đích trước mỗi bước. Nếu chỉ định tuyến, không mở hồ sơ. Chỉ đọc chỉ tiêu tự khai khi được yêu cầu lập kế hoạch. Đừng chuyển nguyên hồ sơ cho các skill khác. Khi người dùng sửa lặp lại, dùng quy trình xem trước phản hồi trong hướng dẫn cá nhân hóa. Khi cần cá nhân hóa, đọc `references/ca-nhan.md` và dùng `scripts/personalize.py context` trước khi hỏi. Nếu chưa rõ chủ hồ sơ hoặc dùng chung tài khoản, chỉ dùng thông tin cuộc trò chuyện. Không tự lưu phản hồi.
 
@@ -44,8 +44,8 @@ Với CSV, Excel hoặc yêu cầu chuyển khảo sát thành bài, đọc [quy
 
 Khi gọi qua `$yen-assistant`, giữ vai trò đầu mối trong cùng phiên. Gọi trực tiếp `$yen-writing` thì Yen Writing giữ vai trò đó. Không gọi vòng và không mở chuỗi thứ hai. Dùng đường dẫn tính từ nơi cài từng skill.
 
-1. Với việc viết, sửa, khôi phục hoặc xử lý yêu cầu kết hợp có viết, đọc `../yen-writing/SKILL.md`. Bản 2.6.10 dùng quy trình và công cụ chọn mô-đun trong `references/dieu-phoi.md` của Yen Writing. Thực hiện phần viết theo hướng dẫn đó. Đầu mối áp dụng Yen Verifier, xử lý từng phiếu Yen Reviewer và quyết định giao theo điều kiện của Yen Writing. Không chạy thêm vòng phản biện ngoài quy trình này. Nếu đã kiểm trước khi viết thì chỉ dùng lại bằng chứng còn hiệu lực, phải đối chiếu lại đúng bản mới.
-2. Khi chỉ kiểm chứng hoặc phản biện, dùng Yen Verifier 0.11.0 hoặc Yen Reviewer 0.11.0 cùng cấp. Nếu có Yen Writing 2.6.10, dùng `scripts/resolve.py` của nó để nhận diện bộ hướng dẫn khớp phiên bản, kể cả dự phòng. Chỉ làm một lần. Nếu thiếu phiên độc lập, nêu giới hạn và số lượt hợp lệ, không tự duyệt.
+1. Với việc viết, sửa, khôi phục hoặc xử lý yêu cầu kết hợp có viết, đọc `../yen-writing/SKILL.md`. Bản 2.6.11 dùng quy trình và công cụ chọn mô-đun trong `references/dieu-phoi.md` của Yen Writing. Thực hiện phần viết theo hướng dẫn đó. Đầu mối áp dụng Yen Verifier, xử lý từng phiếu Yen Reviewer và quyết định giao theo điều kiện của Yen Writing. Không chạy thêm vòng phản biện ngoài quy trình này. Nếu đã kiểm trước khi viết thì chỉ dùng lại bằng chứng còn hiệu lực, phải đối chiếu lại đúng bản mới.
+2. Khi chỉ kiểm chứng hoặc phản biện, dùng Yen Verifier 0.11.1 hoặc Yen Reviewer 0.11.1 cùng cấp. Nếu có Yen Writing 2.6.11, dùng `scripts/resolve.py` của nó để nhận diện bộ hướng dẫn khớp phiên bản, kể cả dự phòng. Chỉ làm một lần. Nếu thiếu phiên độc lập, nêu giới hạn và số lượt hợp lệ, không tự duyệt.
 3. Khi chỉ có Yen Writing 2.5, áp dụng nguyên quy trình 2.5 cho phần viết, không đồng thời chuyển các bước bên trong sang skill mới. Có thể dùng 2.5 cho công việc riêng mà bản đó hỗ trợ khi thiếu skill tương ứng. Nếu không đủ thành phần, báo rõ phần bị chặn, không tự hạ tiêu chuẩn.
 4. Đọc [quyền và điểm dừng](references/quyen.md) trước quyết định học thuật. Riêng khi cần viết, rà khoảng 10 nội dung phỏng vấn, chỉ hỏi phần còn thiếu và chờ chính tác giả xác nhận bản tóm tắt mới nhất trước khi viết. Nếu đã có xác nhận rõ ràng trong cùng ngữ cảnh, đúng người, đúng đề tài, đúng phiên bản và phạm vi, tiếp tục từ bước đã chốt. Đổi phạm vi thì hỏi phần thay đổi và xác nhận lại. Người bảo trì không duyệt thay tác giả. Không mở onboarding, không nạp hồ sơ khi chưa rõ quyền.
 5. Trong phản biện, mỗi lượt mở một phiên mới không kế thừa hội thoại. Chỉ gửi tư liệu tối thiểu cần cho vai trò, không gửi kết luận kiểm chứng, phiếu trước, lịch sử chat hoặc hồ sơ cá nhân.
@@ -79,3 +79,7 @@ Dùng pilot để lập hồ sơ thử công cụ. Trước khi phân tích, ch�
 Dùng lệnh dossier trong references/core.md cho hồ sơ thử liên kết 12 skill. Một đề tài, một bản nguồn và một đầu mối. Đọc lại cảnh báo, kiểm tra thay đổi trên bản mới trước khi dùng lại sản phẩm. Không mở dữ liệu thật bằng lệnh này.
 
 Dùng cấu hình theo công cụ, kiểm tra các nguồn và chạy audit-materials cho bản sao trước bàn giao.
+
+## Nghiệm thu 9.1.1
+
+Mở academic.md và academic.json trước bàn giao. Khi đổi cấu hình, tạo mốc mới. Ghi riêng phát hiện chặn, cảnh báo và câu chưa nối.

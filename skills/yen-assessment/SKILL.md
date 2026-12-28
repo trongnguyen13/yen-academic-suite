@@ -3,7 +3,7 @@ name: yen-assessment
 description: Xây dựng và rà ma trận đề, câu hỏi, đáp án, bảng tiêu chí đánh giá (rubric), thang điểm và phản hồi học tập dựa trên chuẩn đầu ra và minh chứng. Không dùng cho chẩn đoán tâm lý, kiểm chứng nguồn hoặc phản biện bài báo.
 ---
 
-# Yen Assessment · 0.11.0
+# Yen Assessment · 0.11.1
 
 **Phạm vi cá nhân hóa.** Chọn minh chứng theo người học và chuẩn đã xác nhận. Không điều chỉnh điểm số theo sở thích. Khi cần cá nhân hóa, đọc `references/ca-nhan.md` và dùng `scripts/personalize.py context` trước khi hỏi. Nếu chưa rõ chủ hồ sơ hoặc dùng chung tài khoản, chỉ dùng thông tin cuộc trò chuyện. Không tự lưu phản hồi.
 
@@ -29,3 +29,7 @@ Rà đề công khai với cả đáp án ngắn, số kèm đơn vị, dấu th
 Truy từ từng câu hỏi tới hoạt động và chuẩn, so bản bài dạy, kiểm thang và gợi ý chấm. Không gửi đáp án hoặc hướng dẫn chấm sang học liệu người học.
 
 Đối chiếu từng đáp án của bản sao rubric.json theo mã Q, tách thay đổi phiên bản khỏi thay đổi đáp án.
+
+## Nghiệm thu 9.1.1
+
+Đối chiếu từng tiêu chí với bài tập. Thử lời giải đúng, đúng một phần và đổi mẫu số. Khi n bằng 0 hoặc 1, giải thích thay vì in phép tính thiếu.
