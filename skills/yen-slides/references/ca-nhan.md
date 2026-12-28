@@ -58,3 +58,7 @@ Xem lại nghĩa và điều kiện áp dụng. Bỏ đề xuất đã có ý t�
 
 
 Sau khi ghi, kiểm tra saved và verified. Quy tắc mới thuộc nhóm đang bật sẽ được xét ở nhiệm vụ phù hợp tiếp theo. Nhóm chưa bật vẫn tắt. Không tự bật nhóm khi học từ phản hồi, không giữ lịch sử ngầm giữa các phiên. Phản hồi dùng access owner riêng, không dùng auto.
+
+## Văn phong theo thể loại · 9.3
+
+Khi task là writing, thêm genre (article, conference, thesis hoặc report) và part (intro, theory, results, discussion, conclusion hoặc whole) đã xác định. Khi viết cả bài, lọc riêng theo từng phần cần thiết. Nếu chưa rõ, bỏ trường chưa rõ. Quy ước từ mẫu chỉ cấp khi đủ phạm vi. Quy ước toàn bài được dùng trong các phần cùng thể loại. Bài mẫu, danh mục và lịch sử phiên bản không đi theo gói xuất. Chỉ yen-assistant cùng yen-writing xử lý các yêu cầu riêng về bài mẫu. Không dò thư viện khi làm các nhiệm vụ khác.

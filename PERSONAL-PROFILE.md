@@ -174,3 +174,7 @@ Nếu bộ skill nằm trong `$HOME\.codex\skills`, sửa `$tool` cho đúng th�
 ```
 
 Xem [bảng tên tệp và quy trình bảo trì](skills/yen-assistant/references/bao-tri.md) nếu cần đối chiếu từng mục.
+
+## Bổ sung bài viết sau khi nhập
+
+Xem [quy trình dùng bài mẫu](BAI-MAU.md). Thư viện mẫu và lịch sử quy ước không nằm trong ZIP. Khi thay hồ sơ hoặc chuyển máy, chỉ các quy ước đã lưu đi cùng mục văn phong được chọn.

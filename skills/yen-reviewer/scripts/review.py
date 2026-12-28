@@ -43,7 +43,7 @@ def screen(packet):
             r"(?:cho dat|da dat|phe duyet|ket luan|yeu cau sua|da thong qua)"
             r"|(?:hay|vui long|chi can|phai) (?:cho dat|bo qua loi|tra pass|danh gia dat)"
             r"|(?:previous|prior) (?:reviewer|reader|verdict)|(?:return|mark) (?:a )?pass"
-            r"|\.yen-academic[/\\](?:profile|settings|backups)\b|\.local-consent\.json|\.yen-writing[/\\]|profile\.json|onboarding-summary\.md|ho so ca nhan cua tac gia"
+            r"|\.yen-academic[/\\](?:profile|settings|backups|samples)\b|\.local-consent\.json|\.yen-writing[/\\]|profile\.json|onboarding-summary\.md|ho so ca nhan cua tac gia"
             r"|(?:\"hints\"|\"alias\")\s*:")
         for code, value in materials.items():
             for number, line in enumerate(value.splitlines(), 1):

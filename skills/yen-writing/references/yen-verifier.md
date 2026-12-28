@@ -1,4 +1,4 @@
-# Yen Verifier · 0.12.1
+# Yen Verifier · 0.13.0
 
 **Phạm vi cá nhân hóa.** Không dò thư mục hồ sơ cũ, mới, bản sao hay quyền kích hoạt. Không mở hồ sơ cá nhân dù gọi riêng hay qua trợ lý. Chỉ đối chiếu với nguồn được phép và quy tắc kiểm chứng chung.
 

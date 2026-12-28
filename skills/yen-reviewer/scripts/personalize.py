@@ -108,7 +108,7 @@ def stored_rule(text, code):
     return None
 
 
-def project(section, text, skill, known):
+def project(section, text, skill, known, writing=None):
     """Project the supported v2 Markdown sections. Never forward the entire file."""
     result = {}
     for code, (domain, rule) in RULES.items():
@@ -123,6 +123,14 @@ def project(section, text, skill, known):
             cells = [c.strip() for c in line.strip("| ").split("|")]
             if len(cells) != 5 or not re.fullmatch(prefix + r"\d+", cells[0]):
                 continue
+            if section=="style" and cells[2].startswith("Mẫu ") and writing is not None:
+                genres={"article":"bài báo","report":"báo cáo","thesis":"luận văn","conference":"tham luận"}
+                parts={"whole":"toàn bài","intro":"đặt vấn đề","theory":"cơ sở lý luận",
+                       "results":"kết quả","discussion":"thảo luận","conclusion":"kết luận"}
+                genre,part=writing
+                if genre not in genres or part not in parts or not any(
+                        cells[4].startswith(genres[genre]+" · "+parts[x]+".") for x in (part,"whole")):
+                    continue
             if skill == "statistics" and cells[0] not in ("HT01", "HT03", "HT05"):
                 continue
             if skill == "literature" and cells[0] not in ("HT01", "HT02", "HT05"):
@@ -334,9 +342,10 @@ def manage_consent(action, req, folder):
 
 
 def context(entry, req, folder=None):
-    check(set(req) <= {"task", "access", "alias", "known", "audience", "purpose", "skip"})
+    check(set(req) <= {"task", "access", "alias", "known", "audience", "purpose", "skip", "genre", "part"})
     task = req.get("task", entry)
     check(task in ROUTES and (entry == "assistant" or task == entry))
+    check(task=="writing" or not ({"genre","part"} & set(req)))
     sections, fields = ROUTES[task]
     if req.get("purpose") == "plan":
         check(task == "assistant")
@@ -377,7 +386,7 @@ def context(entry, req, folder=None):
         for section in selected:
             raw = read_file(folder / FILES[section])
             if raw:
-                hints = project(section, raw.decode("utf-8-sig"), task, known)
+                hints = project(section, raw.decode("utf-8-sig"), task, known, (req.get("genre"),req.get("part")))
                 if hints:
                     result["hints"][section] = hints
         result["state"] = "local" if result["hints"] else "no_matching_hints"

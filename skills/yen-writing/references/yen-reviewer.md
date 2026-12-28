@@ -1,4 +1,4 @@
-# Yen Reviewer · 0.12.1
+# Yen Reviewer · 0.13.0
 
 **Phạm vi cá nhân hóa.** Không dò thư mục hồ sơ cũ, mới, bản sao hay quyền kích hoạt. Không bao giờ mở hồ sơ khi phản biện. Người điều phối phải sàng lọc cả chỉ dẫn và tư liệu bằng screen trước khi giao, đọc thủ công để phát hiện phần bị bỏ sót. Khi thấy cảnh báo, dừng ở vị trí được nêu, không tự sửa bản gốc. Người đọc chỉ dùng gói đã làm sạch.
 

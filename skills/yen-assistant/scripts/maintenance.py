@@ -267,6 +267,19 @@ def recover(root, state):
     return {"restored": info["before"]}
 
 
+def install_directory(source, target):
+    # Windows can briefly hold a freshly scanned staging directory open.
+    import time
+    for attempt in range(4):
+        try:
+            return source.rename(target)
+        except PermissionError as err:
+            if (getattr(err, "winerror", None) != 5 or attempt == 3
+                    or not safe(source).is_dir() or safe(target).exists()):
+                raise
+            time.sleep(0.1 * (attempt + 1))
+
+
 def deploy(root, data, exe=sys.executable, private=False, rollback=False, expected=None):
     root = safe(root.absolute())
     state = state_dir(root)
@@ -330,7 +343,7 @@ def deploy(root, data, exe=sys.executable, private=False, rollback=False, expect
             for n in NAMES:
                 if n in existing:
                     (root / n).rename(work / "old" / n)
-                (stage / n).rename(root / n)
+                install_directory(stage / n, root / n)
             require(read_tree(work / "old") == old and read_tree(root) == data, "Tệp thay đổi trong lúc cài")
             smoke(root, exe)
             if len(existing) == len(NAMES):
