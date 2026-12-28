@@ -1,4 +1,4 @@
-"""Yen Academic Core 0.8.5. Local simulation only. No profile access."""
+"""Yen Academic Core 0.8.6. Local simulation only. No profile access."""
 import hashlib
 import json
 import os
@@ -232,7 +232,7 @@ def validator(kind):
 
 def validate(kind, data):
     require(validator(kind).is_valid(data), "Sai cấu trúc hợp đồng " + kind + ".")
-    require(data["mode"] == MODE, "Core 0.7.1 chỉ nhận mô phỏng.")
+    require(data["mode"] == MODE, "Core mô phỏng chỉ nhận mô phỏng.")
     if kind in ("review", "brief"):
         require(data["scope"] in SCOPES.values() and data.get("restrictions", data.get("limitations")) == LIMIT,
                 "Gói đọc chỉ dùng nội dung mô phỏng đã định trước.")

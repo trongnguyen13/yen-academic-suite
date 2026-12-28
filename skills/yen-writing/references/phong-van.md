@@ -4,7 +4,7 @@ Mục đích là hiểu điều tác giả muốn làm rõ, những gì thực s
 
 ## Cách trao đổi
 
-- Nói ngắn gọn rằng sẽ hỏi khoảng 10 câu, sau đó tóm tắt để tác giả xác nhận trước khi viết. Mỗi lượt thường hỏi 2–4 câu có liên quan, đánh số liên tục rồi chờ trả lời. Nếu tác giả thích, có thể hỏi từng câu hoặc gửi cả nhóm một lần.
+- Rà khoảng 10 nội dung của bài. Điền trước phần đã rõ, chỉ hỏi phần còn thiếu hoặc xung đột. Tóm tắt để tác giả xác nhận trước khi viết. Mỗi lượt thường hỏi 2–4 câu có liên quan, đánh số liên tục rồi chờ trả lời. Nếu tác giả thích, có thể hỏi từng câu hoặc gửi cả nhóm một lần.
 - Đọc tài liệu trước khi hỏi. Với đề cương chi tiết, điền sẵn điều đã rõ vào từng câu tương ứng, cho phép xác nhận nhiều mục cùng lúc và tập trung trao đổi vào những lựa chọn còn mở. Đừng yêu cầu tác giả chép lại tài liệu. Không biến việc xác nhận từng mục thành xác nhận cuối cùng.
 - Dựa vào câu trả lời để chọn câu sau. Nếu tác giả chưa quyết định, đưa ra vài lựa chọn ngắn gắn với đề tài, nói rõ hệ quả của mỗi lựa chọn. Khi tác giả giao quyền lựa chọn, nêu phương án đề xuất trong bản tóm tắt để họ duyệt. Không tự quyết thay tác giả về sự kiện, kết quả, số liệu hay tài liệu đã dùng.
 

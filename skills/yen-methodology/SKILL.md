@@ -3,7 +3,9 @@ name: yen-methodology
 description: Thiết kế và rà soát phương pháp nghiên cứu giáo dục, từ câu hỏi và mục tiêu đến chọn mẫu, biến, thang đo, bảng hỏi, phỏng vấn, thu thập dữ liệu và giới hạn đạo đức. Dùng khi cần đối chiếu thiết kế với điều muốn kết luận hoặc chuẩn bị quy tắc phân tích. Không tự viết bài hay xác nhận thủ tục đã làm.
 ---
 
-# Yen Methodology · 0.7.1
+# Yen Methodology · 0.8.6
+
+**Phạm vi cá nhân hóa.** Phân biệt địa bàn ưu tiên với mẫu được duyệt. Hỏi điều còn thiếu về người tham gia, thiết kế và quyền sử dụng dữ liệu. Khi cần cá nhân hóa, đọc `references/ca-nhan.md` và dùng `scripts/personalize.py context` trước khi hỏi. Nếu chưa rõ chủ hồ sơ hoặc dùng chung tài khoản, chỉ dùng thông tin cuộc trò chuyện. Không tự lưu phản hồi.
 
 Gọi trực tiếp thì chịu trách nhiệm phần phương pháp. Khi được điều phối, dùng yêu cầu đã rõ và trả bảng cùng điểm cần quyết định về đầu mối. Đọc [hướng dẫn thiết kế](references/thiet-ke.md). Không gọi vòng, tự mở agent, tạo hồ sơ hay mở phỏng vấn viết khi chỉ tư vấn.
 

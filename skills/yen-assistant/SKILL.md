@@ -3,7 +3,9 @@ name: yen-assistant
 description: Điều phối Yen Academic Suite khi được gọi, khi cần chọn giữa tìm tài liệu, xác định vấn đề nghiên cứu, thiết kế, thống kê, giảng dạy, kiểm chứng, nhận xét và viết bài, hoặc thử luồng giả lập Phase 7.1. Dùng cho yêu cầu học thuật nhiều bước và tiếp tục một đề tài đã có phạm vi xác nhận. Ưu tiên yen-writing cho yêu cầu viết trực tiếp. Hỗ trợ kiểm tra cập nhật, sao lưu, khôi phục bộ skill, xuất và nhập hồ sơ cá nhân. Không dùng để khởi tạo hồ sơ hoặc phỏng vấn onboarding.
 ---
 
-# Yen Assistant · 0.8.5
+# Yen Assistant · 0.8.6
+
+**Phạm vi cá nhân hóa.** Dùng đúng phần việc đích trước mỗi bước. Nếu chỉ định tuyến, không mở hồ sơ. Chỉ đọc chỉ tiêu tự khai khi được yêu cầu lập kế hoạch. Đừng chuyển nguyên hồ sơ cho các skill khác. Khi người dùng sửa lặp lại, dùng quy trình xem trước phản hồi trong hướng dẫn cá nhân hóa. Khi cần cá nhân hóa, đọc `references/ca-nhan.md` và dùng `scripts/personalize.py context` trước khi hỏi. Nếu chưa rõ chủ hồ sơ hoặc dùng chung tài khoản, chỉ dùng thông tin cuộc trò chuyện. Không tự lưu phản hồi.
 
 Đầu mối điều phối của Yen Academic Suite. Xác định sản phẩm người dùng thực sự cần. Chọn một luồng, nêu giới hạn có ảnh hưởng, rồi làm việc trong phạm vi được giao. Không chỉ kể tên các skill.
 
@@ -38,10 +40,10 @@ Khi kiểm tra phiên bản, nâng cấp hoặc khôi phục **bộ skill**, xem
 
 Khi gọi qua `$yen-assistant`, giữ vai trò đầu mối trong cùng phiên. Gọi trực tiếp `$yen-writing` thì Yen Writing giữ vai trò đó. Không gọi vòng và không mở chuỗi thứ hai. Dùng đường dẫn tính từ nơi cài từng skill.
 
-1. Với việc viết, sửa, khôi phục hoặc xử lý yêu cầu kết hợp có viết, đọc `../yen-writing/SKILL.md`. Bản 2.6.3 dùng quy trình và công cụ chọn mô-đun trong `references/dieu-phoi.md` của Yen Writing. Thực hiện phần viết theo hướng dẫn đó. Đầu mối áp dụng Yen Verifier, xử lý từng phiếu Yen Reviewer và quyết định giao theo điều kiện của Yen Writing. Không chạy thêm vòng phản biện ngoài quy trình này. Nếu đã kiểm trước khi viết thì chỉ dùng lại bằng chứng còn hiệu lực, phải đối chiếu lại đúng bản mới.
-2. Khi chỉ kiểm chứng hoặc phản biện, dùng Yen Verifier 0.7.1 hoặc Yen Reviewer 0.7.1 cùng cấp. Nếu có Yen Writing 2.6.3, dùng `scripts/resolve.py` của nó để nhận diện bộ hướng dẫn khớp phiên bản, kể cả dự phòng. Chỉ làm một lần. Nếu thiếu phiên độc lập, nêu giới hạn và số lượt hợp lệ, không tự duyệt.
+1. Với việc viết, sửa, khôi phục hoặc xử lý yêu cầu kết hợp có viết, đọc `../yen-writing/SKILL.md`. Bản 2.6.4 dùng quy trình và công cụ chọn mô-đun trong `references/dieu-phoi.md` của Yen Writing. Thực hiện phần viết theo hướng dẫn đó. Đầu mối áp dụng Yen Verifier, xử lý từng phiếu Yen Reviewer và quyết định giao theo điều kiện của Yen Writing. Không chạy thêm vòng phản biện ngoài quy trình này. Nếu đã kiểm trước khi viết thì chỉ dùng lại bằng chứng còn hiệu lực, phải đối chiếu lại đúng bản mới.
+2. Khi chỉ kiểm chứng hoặc phản biện, dùng Yen Verifier 0.8.6 hoặc Yen Reviewer 0.8.6 cùng cấp. Nếu có Yen Writing 2.6.4, dùng `scripts/resolve.py` của nó để nhận diện bộ hướng dẫn khớp phiên bản, kể cả dự phòng. Chỉ làm một lần. Nếu thiếu phiên độc lập, nêu giới hạn và số lượt hợp lệ, không tự duyệt.
 3. Khi chỉ có Yen Writing 2.5, áp dụng nguyên quy trình 2.5 cho phần viết, không đồng thời chuyển các bước bên trong sang skill mới. Có thể dùng 2.5 cho công việc riêng mà bản đó hỗ trợ khi thiếu skill tương ứng. Nếu không đủ thành phần, báo rõ phần bị chặn, không tự hạ tiêu chuẩn.
-4. Đọc [quyền và điểm dừng](references/quyen.md) trước quyết định học thuật. Riêng khi cần viết, phỏng vấn khoảng 10 câu phù hợp và chờ chính tác giả xác nhận bản tóm tắt mới nhất trước khi viết. Nếu đã có xác nhận rõ ràng trong cùng ngữ cảnh, đúng người, đúng đề tài, đúng phiên bản và phạm vi, tiếp tục từ bước đã chốt. Đổi phạm vi thì hỏi phần thay đổi và xác nhận lại. Người bảo trì không duyệt thay tác giả. Không mở onboarding, không nạp hồ sơ khi chưa rõ quyền.
+4. Đọc [quyền và điểm dừng](references/quyen.md) trước quyết định học thuật. Riêng khi cần viết, rà khoảng 10 nội dung phỏng vấn, chỉ hỏi phần còn thiếu và chờ chính tác giả xác nhận bản tóm tắt mới nhất trước khi viết. Nếu đã có xác nhận rõ ràng trong cùng ngữ cảnh, đúng người, đúng đề tài, đúng phiên bản và phạm vi, tiếp tục từ bước đã chốt. Đổi phạm vi thì hỏi phần thay đổi và xác nhận lại. Người bảo trì không duyệt thay tác giả. Không mở onboarding, không nạp hồ sơ khi chưa rõ quyền.
 5. Trong phản biện, mỗi lượt mở một phiên mới không kế thừa hội thoại. Chỉ gửi tư liệu tối thiểu cần cho vai trò, không gửi kết luận kiểm chứng, phiếu trước, lịch sử chat hoặc hồ sơ cá nhân.
 
 ## Kiểm tra nguồn trước khi giao

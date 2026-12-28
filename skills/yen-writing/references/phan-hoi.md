@@ -1,5 +1,7 @@
 # Phản hồi và hồ sơ tác giả
 
+Khi làm việc với 0.8.6, áp dụng quy trình cá nhân hóa trước. Dùng kết quả đã lọc theo nhiệm vụ. Không mở lại tệp gốc để vượt phạm vi khi lệnh trả session_only, isolated hoặc unavailable. Khi ghi theo phản hồi lặp, dùng bản xem trước của Yen Assistant và chỉ ghi sau xác nhận. Yêu cầu chỉnh, xem hoặc quên quy ước cụ thể áp dụng quy trình riêng bên dưới.
+
 ## Ba phạm vi
 
 Khi làm việc trên máy cá nhân, dùng tệp Markdown UTF-8 tách khỏi mã skill. Ký hiệu `~` chỉ thư mục nhà của người dùng hiện tại. Chỉ đọc tệp có sẵn đúng tác giả và đề tài. Nếu nhiều người dùng chung tài khoản, chưa tách được tác giả hoặc chưa xác định nơi lưu riêng, không nạp hồ sơ chung. Dùng yêu cầu trong cuộc trao đổi, hỏi về nơi lưu riêng nếu tác giả muốn ghi nhớ.

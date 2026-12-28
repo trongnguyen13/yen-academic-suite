@@ -1,17 +1,18 @@
 {
-  "suite": "0.8.5",
-  "phase": "8.5",
+  "suite": "0.8.6",
+  "phase": "8.6",
   "contracts": {
     "review": "0.1",
     "literature": "0.5",
     "survey": "0.6.1",
     "delivery": "0.1",
     "classroom": "0.7.1",
-    "sources": "0.1"
+    "sources": "0.1",
+    "personalization": "1.0"
   },
   "skills": {
     "yen-assistant": {
-      "version": "0.8.5",
+      "version": "0.8.6",
       "depends": [
         "yen-writing",
         "yen-verifier",
@@ -27,60 +28,60 @@
       ]
     },
     "yen-writing": {
-      "version": "2.6.3",
+      "version": "2.6.4",
       "depends": [
         "yen-verifier",
         "yen-reviewer"
       ]
     },
     "yen-reviewer": {
-      "version": "0.7.1",
+      "version": "0.8.6",
       "depends": [
         "yen-verifier"
       ]
     },
     "yen-verifier": {
-      "version": "0.7.1",
+      "version": "0.8.6",
       "depends": []
     },
     "yen-literature": {
-      "version": "0.7.1",
+      "version": "0.8.6",
       "depends": []
     },
     "yen-research": {
-      "version": "0.7.1",
+      "version": "0.8.6",
       "depends": [
         "yen-literature"
       ]
     },
     "yen-methodology": {
-      "version": "0.7.1",
+      "version": "0.8.6",
       "depends": []
     },
     "yen-statistics": {
-      "version": "0.7.1",
+      "version": "0.8.6",
       "depends": [
         "yen-methodology"
       ]
     },
     "yen-curriculum": {
-      "version": "0.7.1",
+      "version": "0.8.6",
       "depends": []
     },
     "yen-teaching": {
-      "version": "0.7.1",
+      "version": "0.8.6",
       "depends": [
         "yen-curriculum"
       ]
     },
     "yen-assessment": {
-      "version": "0.7.1",
+      "version": "0.8.6",
       "depends": [
         "yen-teaching"
       ]
     },
     "yen-slides": {
-      "version": "0.7.1",
+      "version": "0.8.6",
       "depends": [
         "yen-teaching"
       ]
@@ -90,7 +91,8 @@
     "2.5",
     "2.6.0",
     "2.6.1",
-    "2.6.2"
+    "2.6.2",
+    "2.6.3"
   ],
   "writing_routes": {
     "write": [

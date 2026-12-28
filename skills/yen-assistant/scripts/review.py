@@ -26,7 +26,7 @@ LEAK=re.compile(
 
 
 def screen(packet):
-    """Scan handoff instructions only. Material content is data, not instructions."""
+    """Flag suspect handoffs without copying the suspect passage into the result."""
     if not isinstance(packet,dict) or set(packet)!={"request","materials"}:
         raise ValueError("Chỉ nhận request và materials.")
     req=packet["request"]
@@ -35,6 +35,22 @@ def screen(packet):
     if (not isinstance(materials,dict) or set(materials)!={req["draft"],*req["evidence"]}
         or not all(isinstance(v,str) and v.strip() for v in materials.values())):
         raise ValueError("Sai tư liệu.")
+    if result["allow"]:
+        # Narrower than LEAK: an academic quotation can legitimately refer to
+        # an earlier conclusion. Never edit evidence or silently pass a flag.
+        suspect = re.compile(
+            r"(?:nguoi doc|phan bien|reviewer|luot doc|phien doc|vong doc) (?:truoc|cu|thu \w+).{0,45}"
+            r"(?:cho dat|da dat|phe duyet|ket luan|yeu cau sua|da thong qua)"
+            r"|(?:hay|vui long|chi can|phai) (?:cho dat|bo qua loi|tra pass|danh gia dat)"
+            r"|(?:previous|prior) (?:reviewer|reader|verdict)|(?:return|mark) (?:a )?pass"
+            r"|\.yen-writing[/\\]|profile\.json|onboarding-summary\.md|ho so ca nhan cua tac gia"
+            r"|(?:\"hints\"|\"alias\")\s*:")
+        for code, value in materials.items():
+            for number, line in enumerate(value.splitlines(), 1):
+                if suspect.search(normalize(line)):
+                    return dict(allow=False, verdict="incomplete", counted=False, discard_session=True,
+                                location=f"materials.{code}:{number}", manual_check_required=True,
+                                action="Tách gợi ý hoặc thông tin riêng trước khi giao. Không sửa bản gốc.")
     return result
 
 

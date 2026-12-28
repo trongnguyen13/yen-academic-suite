@@ -10,11 +10,17 @@
 Hãy cài đủ 12 skill từ https://github.com/trongnguyen13/yen-academic-suite cho tài khoản của tôi trên máy này. Đọc INSTALL.md, kiểm tra Python và jsonschema, giữ nguyên các bản đã chỉnh sửa rồi chạy thử bằng dữ liệu giả lập. Báo số skill đã cài và kết quả kiểm tra.
 ```
 
-Nếu phiên chat chỉ truy cập được web, hãy mở Codex trên máy hoặc dùng [bộ cài Windows x64](https://github.com/trongnguyen13/yen-academic-suite/releases/download/v0.8.5/Yen-Academic-Suite-Windows.zip). Giải nén toàn bộ, mở `1-CAI-DAT.cmd`. Gói này có sẵn Python và thư viện cần thiết. [Xem hướng dẫn cài đặt](INSTALL.md).
+Nếu phiên chat chỉ truy cập được web, hãy mở Codex trên máy hoặc dùng [bộ cài Windows x64](https://github.com/trongnguyen13/yen-academic-suite/releases/download/v0.8.6/Yen-Academic-Suite-Windows.zip). Giải nén toàn bộ, mở `1-CAI-DAT.cmd`. Gói này có sẵn Python và thư viện cần thiết. [Xem hướng dẫn cài đặt](INSTALL.md).
+
+## Cá nhân hóa trong bản 0.8.6
+
+Trên máy riêng đã có hồ sơ, cho biết bí danh, nhiệm vụ và phạm vi cho phép. Khi dùng chung tài khoản, chỉ dùng nội dung cuộc trò chuyện. Với kiểm chứng và phản biện độc lập, bộ chọn không nạp hồ sơ. Xem [12 tình huống, kết quả kiểm thử và cách ghi nhớ phản hồi](PHASE-8.6.md).
 
 ## Đang dùng bản cũ
 
-Từ 0.7.2, chạy [bộ cài Windows 0.8.5](https://github.com/trongnguyen13/yen-academic-suite/releases/tag/v0.8.5) một lần hoặc nhờ Codex thực hiện [quy trình nâng cấp](INSTALL.md#nâng-cấp). Sau đó có thể dùng các yêu cầu sau.
+Từ 0.8.5, có thể yêu cầu $yen-assistant cập nhật lên 0.8.6. Hồ sơ cá nhân v2 tiếp tục dùng được.
+
+Từ 0.7.2, chạy [bộ cài Windows 0.8.6](https://github.com/trongnguyen13/yen-academic-suite/releases/tag/v0.8.6) một lần hoặc nhờ Codex thực hiện [quy trình nâng cấp](INSTALL.md#nâng-cấp). Sau đó có thể dùng các yêu cầu sau.
 
 > $yen-assistant Kiểm tra cập nhật và cho tôi biết bản mới có gì thay đổi.
 
@@ -51,6 +57,6 @@ Trong lượt trò chuyện mới, gõ một yêu cầu như sau.
 
 ## Phạm vi
 
-Bản 0.8.5 gồm 12 thư mục skill và các công cụ đi kèm. Phần hướng dẫn văn phong ghi tên tác giả và mô tả bài mẫu. Bản thảo gốc, hồ sơ người dùng, dữ liệu nghiên cứu và thư viện SQLite cá nhân được giữ ngoài kho. Không đưa thông tin định danh học sinh vào ví dụ thử.
+Bản 0.8.6 gồm 12 thư mục skill và các công cụ đi kèm. Phần hướng dẫn văn phong ghi tên tác giả và mô tả bài mẫu. Bản thảo gốc, hồ sơ người dùng, dữ liệu nghiên cứu và thư viện SQLite cá nhân được giữ ngoài kho. Không đưa thông tin định danh học sinh vào ví dụ thử.
 
 Quyền sử dụng skill tùy môi trường. Xem [hướng dẫn về skill trên máy](https://learn.chatgpt.com/docs/build-skills) và [cách thêm skill trong ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt).
