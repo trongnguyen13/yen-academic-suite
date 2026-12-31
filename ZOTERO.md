@@ -36,4 +36,6 @@ Dùng Python theo SKILL.md chạy `scripts/library.py zotero` của yen-assistan
 | outside_root, path, manual_ocr, pdf_unreadable | Kiểm tra quyền thư mục, tải bản cục bộ hoặc đọc thủ công. |
 | oversize | Chọn ít PDF hơn. Tối đa 20 MB và 300 trang mỗi PDF, tổng 100 MB và 12 triệu ký tự mỗi lượt. |
 
-Đồng bộ một chiều theo yêu cầu. Không ghi vào Zotero, không đồng bộ đám mây hoặc chạy OCR. Tìm kiếm chỉ trả ứng viên cần kiểm chứng.
+Đồng bộ một chiều theo yêu cầu. Luồng đồng bộ không ghi vào Zotero, không đồng bộ đám mây hoặc chạy OCR. Tìm kiếm chỉ trả ứng viên cần kiểm chứng.
+
+Xem [luồng riêng tạo bộ sưu tập và phân loại](SAP-XEP.md) nếu muốn thay đổi trong Zotero sau khi duyệt.

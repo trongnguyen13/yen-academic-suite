@@ -7,7 +7,10 @@ def main(action):
     if action=='studio':
         runpy.run_path(str(HOME/'service.py'),run_name='__main__')
         return
-    if action=='zotero':
+    if action=='organize':
+        from organize import run
+        data=run(json.loads(sys.stdin.buffer.read(1200000)))
+    elif action=='zotero':
         from zconnect import handle
         data=handle(json.loads(sys.stdin.buffer.read(1200000)))
     elif action=='catalog':

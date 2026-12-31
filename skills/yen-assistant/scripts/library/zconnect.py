@@ -6,7 +6,7 @@ from urllib.request import url2pathname
 import http.client,json,os,re,subprocess,sys,sqlite3,hashlib
 from catalogue import local,intake,digest
 def sha(o):return digest(json.dumps(o,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode())
-def installed():
+def locations():
     paths=[]
     for folder in ('ProgramFiles','ProgramFiles(x86)','LOCALAPPDATA'):
         if os.getenv(folder):
@@ -28,7 +28,8 @@ def installed():
                                 try:paths.append(Path(winreg.QueryValueEx(entry,'InstallLocation')[0])/'zotero.exe')
                                 except OSError:pass
                 except OSError:pass
-    return any(p.is_absolute() and p.is_file() for p in paths)
+    return paths
+def installed():return any(p.is_absolute() and p.is_file() for p in locations())
 def manager():
     if os.name=='nt' and os.getenv('LOCALAPPDATA'):
         f=Path(os.environ['LOCALAPPDATA'])/'Microsoft/WindowsApps/winget.exe'
