@@ -12,6 +12,17 @@
 
 Để dùng 12 skill và PDF riêng, không cần cài Zotero. Không thay đổi gói Python hoặc cài Zotero khi mở Codex.
 
+
+## Chỉ thêm bài mới và giữ các PDF cũ
+
+> $yen-assistant Tôi vừa thêm PDF vào Zotero. Hãy cho tôi xem bài nào sẽ được thêm vào danh sách tra cứu của đề tài. Giữ các bài cũ, chờ tôi duyệt.
+
+**Đọc một lần** thì chỉ dùng tệp được chỉ định cho yêu cầu hiện tại. **Lưu để tìm lại** tạo một bản tra cứu trên máy, cần chọn đúng nơi lưu và duyệt. **Phân loại trong Zotero** là việc riêng, có thể sửa nhóm và từ khóa sau khi được duyệt. Khi chỉ có PDF trên máy, không cần cài Zotero.
+
+Nếu thêm bài, trợ lý nêu số PDF thêm, giữ, thay đổi, gỡ, bài trùng và bài chưa kiểm lại. Chỉ giữ bản tra cứu cũ, chưa xác nhận tệp gốc vẫn như trước. Tài liệu đã bị rút quyền phải được xử lý riêng. Không tự chuyển sang thay thế danh sách. Ví dụ, nếu một bài bị thiếu trong bộ sưu tập, hãy đối chiếu bài đó trước khi tiếp tục. Việc gỡ khỏi danh sách tra cứu không xóa PDF gốc.
+
+[Chi tiết kỹ thuật dành cho trợ lý](skills/yen-assistant/references/zotero.md)
+
 ## Kiểm tra trước khi cài
 
 > $yen-assistant Kiểm tra tình trạng Zotero và thư viện. Nếu thiếu Zotero, giải thích cách cài và chờ tôi chọn. Không mở bộ sưu tập khi tôi chưa yêu cầu.
@@ -25,6 +36,8 @@ Trên Windows x64, nếu đồng ý, dùng WinGet để tải gói DigitalSchola
 Mở Zotero 10 trở lên, chọn **Settings → Advanced → Allow other applications on this computer to communicate with Zotero**. Chạy lại kiểm tra. Khi bật, ứng dụng khác trên máy cũng có thể đọc thư viện. Không chuyển tiếp cổng 23119. Có thể tắt sau phiên làm việc. Không cần khóa API hoặc mật khẩu. Khi đổi hồ sơ hoặc máy chủ, kiểm tra lại bộ sưu tập. [Zotero Local API](https://www.zotero.org/support/dev/web_api/v3/local_api).
 
 ## Đưa PDF đã chọn vào chỉ mục
+
+Khi làm mới toàn bộ danh sách thay vì thêm lẻ, xem trước mọi mục bị gỡ.
 
 1. Chọn đúng đề tài và bộ sưu tập. Để xem thử, bạn có thể dùng mã đề tài `QLGD` hoặc thay bằng mã của mình.
 2. Nhờ trợ lý liệt kê thông tin bài và tên hoặc mã các PDF đính kèm. Chỉ cấp quyền đọc tệp đã chọn trong đúng thư mục. Không chọn cả ổ đĩa.

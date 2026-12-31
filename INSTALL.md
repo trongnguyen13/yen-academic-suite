@@ -1,6 +1,6 @@
-# Cài Yen Academic Suite 0.14.3
+# Cài Yen Academic Suite 0.15.0
 
-**Nếu bạn đang dùng Windows x64**, [tải bộ cài 0.14.3](https://github.com/trongnguyen13/yen-academic-suite/releases/download/v0.14.3/Yen-Academic-Suite-Windows.zip), giải nén toàn bộ rồi mở `1-CAI-DAT.cmd`. Sau khi thấy `HOAN TAT 12/12`, mở phiên Codex mới. [Chọn câu lệnh cài mới](README.md#cài-mới) hoặc [cập nhật bản đang dùng](README.md#cập-nhật-trên-cùng-máy) nếu bạn muốn Codex thực hiện.
+**Nếu bạn đang dùng Windows x64**, [tải bộ cài 0.15.0](https://github.com/trongnguyen13/yen-academic-suite/releases/download/v0.15.0/Yen-Academic-Suite-Windows.zip), giải nén toàn bộ rồi mở `1-CAI-DAT.cmd`. Sau khi thấy `HOAN TAT 12/12`, mở phiên Codex mới. [Chọn câu lệnh cài mới](README.md#cài-mới) hoặc [cập nhật bản đang dùng](README.md#cập-nhật-trên-cùng-máy) nếu bạn muốn Codex thực hiện.
 
 Phần dưới dành cho Codex hoặc người hỗ trợ cài đặt. Chọn **một** cách cài. Đọc mã trước khi chạy. Giữ nguyên tài liệu và cấu hình của người dùng.
 
@@ -14,12 +14,12 @@ Phần dưới dành cho Codex hoặc người hỗ trợ cài đặt. Chọn **
 
 ## Nâng cấp
 
-Nếu đang dùng từ 0.8.5 với GitHub CLI và quyền đọc kho, có thể yêu cầu $yen-assistant cập nhật bộ skill lên 0.14.3 sau khi kiểm tra phiên bản. Cũng có thể dùng bộ cài Windows hoặc gói ngoại tuyến bên dưới. Giữ nguyên hồ sơ đã có. Không cần tạo, xuất hay nhập lại hồ sơ trên cùng máy.
+Nếu đang dùng từ 0.8.5 với GitHub CLI và quyền đọc kho, có thể yêu cầu $yen-assistant cập nhật bộ skill lên 0.15.0 sau khi kiểm tra phiên bản. Cũng có thể dùng bộ cài Windows hoặc gói ngoại tuyến bên dưới. Giữ nguyên hồ sơ đã có. Không cần tạo, xuất hay nhập lại hồ sơ trên cùng máy.
 
-Khi máy đã có 0.7.2, dùng bộ cài Windows bên dưới hoặc tải mã nguồn v0.14.3 và [gói 12 skill](https://github.com/trongnguyen13/yen-academic-suite/releases/download/v0.14.3/Yen-Academic-Suite-Skills-v0.14.3.zip) từ cùng bản phát hành. Không chép đè bằng tay. Chạy lệnh sau ở thư mục mã nguồn bản mới với Python có jsonschema, thay đường dẫn ZIP bằng vị trí đã tải.
+Khi máy đã có 0.7.2, dùng bộ cài Windows bên dưới hoặc tải mã nguồn v0.15.0 và [gói 12 skill](https://github.com/trongnguyen13/yen-academic-suite/releases/download/v0.15.0/Yen-Academic-Suite-Skills-v0.15.0.zip) từ cùng bản phát hành. Không chép đè bằng tay. Chạy lệnh sau ở thư mục mã nguồn bản mới với Python có jsonschema, thay đường dẫn ZIP bằng vị trí đã tải.
 
 ```bash
-python -B -X utf8 skills/yen-assistant/scripts/maintenance.py install Yen-Academic-Suite-Skills-v0.14.3.zip --sha256 5cae411363c62b4caf8cdbe028ee0b4e39fbb1c705cd9c8db4a7dc0eca8703a1
+python -B -X utf8 skills/yen-assistant/scripts/maintenance.py install Yen-Academic-Suite-Skills-v0.15.0.zip --sha256 3ca0e36233a073c964a69a42f4ab0665280e6670722a21fb18d7645fce3a8b75
 python -B -X utf8 skills/yen-assistant/scripts/maintenance.py status
 ```
 
@@ -27,14 +27,14 @@ Từ 0.8.5, xem [hướng dẫn cập nhật, khôi phục và chuyển hồ sơ
 
 ## Windows x64
 
-Ưu tiên [bộ cài ngoại tuyến](https://github.com/trongnguyen13/yen-academic-suite/releases/download/v0.14.3/Yen-Academic-Suite-Windows.zip). Nếu máy có GitHub CLI đang đăng nhập, có thể lấy gói trong một thư mục tạm mới bằng PowerShell.
+Ưu tiên [bộ cài ngoại tuyến](https://github.com/trongnguyen13/yen-academic-suite/releases/download/v0.15.0/Yen-Academic-Suite-Windows.zip). Nếu máy có GitHub CLI đang đăng nhập, có thể lấy gói trong một thư mục tạm mới bằng PowerShell.
 
 ```powershell
-gh release download v0.14.3 --repo trongnguyen13/yen-academic-suite --pattern Yen-Academic-Suite-Windows.zip
+gh release download v0.15.0 --repo trongnguyen13/yen-academic-suite --pattern Yen-Academic-Suite-Windows.zip
 Get-FileHash -Algorithm SHA256 -LiteralPath .\Yen-Academic-Suite-Windows.zip
 ```
 
-Chỉ tiếp tục khi SHA-256 khớp `ee3f51b09330d42d61f2fd3808e5eb5f350fb7ad971d23302df9c9e4ff153a29`. Nếu không có CLI, người dùng đã đăng nhập GitHub có thể tải từ [trang phát hành](https://github.com/trongnguyen13/yen-academic-suite/releases/tag/v0.14.3).
+Chỉ tiếp tục khi SHA-256 khớp `1b686b957bb9d5bd8b0de61ff75c91e5da78ba0f657b0245f88e1b255f542665`. Nếu không có CLI, người dùng đã đăng nhập GitHub có thể tải từ [trang phát hành](https://github.com/trongnguyen13/yen-academic-suite/releases/tag/v0.15.0).
 
 Giải nén toàn bộ. Khi cài thủ công, nhấp đúp `1-CAI-DAT.cmd`. Khi trợ lý chạy lệnh, dùng PowerShell trong thư mục vừa tải về.
 
@@ -57,13 +57,13 @@ Kiểm tra mã thoát 0 và dòng `HOAN TAT 12/12`. Với Python riêng, dùng k
 
 Dùng Python 3.9 trở lên có `jsonschema` hỗ trợ Draft 2020-12. Nếu thiếu thư viện, dùng môi trường ảo riêng của người dùng và cài `jsonschema>=4.18,<5` vào đó. Dùng cùng trình thông dịch cho các lệnh bên dưới và thông báo đường dẫn để người dùng biết khi chạy công cụ. Nếu thiếu Python, báo rõ yêu cầu cài Python phù hợp với máy. Không thay đổi Python hệ thống.
 
-Lấy bản `v0.14.3` vào một thư mục tạm mới bằng Git có quyền đọc kho hoặc tải [mã nguồn](https://github.com/trongnguyen13/yen-academic-suite/archive/refs/tags/v0.14.3.zip) rồi giải nén. Trong thư mục gốc vừa tải, chạy `python -B check.py skills`. Giữ nguyên cách xuống dòng vì bộ chọn mô-đun kiểm tra dấu SHA-256.
+Lấy bản `v0.15.0` vào một thư mục tạm mới bằng Git có quyền đọc kho hoặc tải [mã nguồn](https://github.com/trongnguyen13/yen-academic-suite/archive/refs/tags/v0.15.0.zip) rồi giải nén. Trong thư mục gốc vừa tải, chạy `python -B check.py skills`. Giữ nguyên cách xuống dòng vì bộ chọn mô-đun kiểm tra dấu SHA-256.
 
 Với máy mới, dùng `$skill-installer` của Codex. Thay đường dẫn trình cài bằng vị trí thực tế nếu cần. Ví dụ trong Bash khi Git đã đăng nhập.
 
 ```bash
 python "${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-installer/scripts/install-skill-from-github.py" \
-  --repo trongnguyen13/yen-academic-suite --ref v0.14.3 --method git \
+  --repo trongnguyen13/yen-academic-suite --ref v0.15.0 --method git \
   --dest "$HOME/.agents/skills" --path \
   skills/yen-assistant skills/yen-literature skills/yen-research \
   skills/yen-methodology skills/yen-statistics skills/yen-verifier \

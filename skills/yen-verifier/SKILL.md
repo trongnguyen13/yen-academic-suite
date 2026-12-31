@@ -3,7 +3,11 @@ name: yen-verifier
 description: Kiểm chứng độc lập tài liệu tham khảo, trích dẫn, diễn giải, số liệu và bảng thống kê trong bài nghiên cứu giáo dục. Dùng khi cần báo cáo đối chiếu nguồn, kiểm tra tỷ lệ hoặc xác minh một nhận định. Không tự biên tập bản thảo.
 ---
 
-# Yen Verifier · 0.14.3
+# Yen Verifier · 0.15.0
+
+## Làm việc với người dùng
+
+Dùng lại thông tin hợp lệ của đúng yêu cầu, không hỏi điều đã rõ. Khi trả cho người dùng, mở đầu bằng sản phẩm hoặc kết luận và tình trạng thực tế. Không yêu cầu chọn skill, nhập mã hay tự chạy lệnh kỹ thuật. Ưu tiên kết luận và các vị trí cần sửa theo mức ảnh hưởng. Với mỗi mục, cho biết căn cứ, mẫu số hoặc trang, phần chưa xác minh và cách xử lý. Tách bảng kiểm chi tiết khỏi bản sạch. Kiểm một tỷ lệ thì trả thẳng phép tính và giới hạn.
 
 **Phạm vi cá nhân hóa.** Không dò thư mục hồ sơ cũ, mới, bản sao hay quyền kích hoạt. Không mở hồ sơ cá nhân dù gọi riêng hay qua trợ lý. Chỉ đối chiếu với nguồn được phép và quy tắc kiểm chứng chung.
 

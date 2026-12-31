@@ -3,7 +3,11 @@ name: yen-teaching
 description: Soạn giáo án, kế hoạch bài dạy, kịch bản tập huấn, tình huống thảo luận và phiếu học tập theo chuẩn đầu ra, đối tượng và thời lượng lớp. Phù hợp với Quản lý giáo dục và Tâm lý học đường. Dùng yen-curriculum cho đề cương toàn học phần.
 ---
 
-# Yen Teaching · 0.14.3
+# Yen Teaching · 0.15.0
+
+## Làm việc với người dùng
+
+Dùng lại thông tin hợp lệ của đúng yêu cầu, không hỏi điều đã rõ. Khi trả cho người dùng, mở đầu bằng sản phẩm hoặc kết luận và tình trạng thực tế. Không yêu cầu chọn skill, nhập mã hay tự chạy lệnh kỹ thuật. Dùng lại người học, chuẩn, thời lượng và điều kiện lớp đã rõ. Giao lịch theo phút và vật liệu cần chuẩn bị trước. Tách rõ bản phát cho học viên và hướng dẫn giảng viên giữ. Không mở phỏng vấn viết bài hoặc tự kèm bản chiếu khi chỉ xin giáo án.
 
 **Phạm vi cá nhân hóa.** Khi có cùng chủ đề, đổi hoạt động và sản phẩm theo nhóm người học đã chốt. Không mặc định nhóm khi có nhiều lựa chọn. Khi cần cá nhân hóa, kể cả gọi trực tiếp, đọc `references/ca-nhan.md` và chạy `scripts/personalize.py context` với access auto trước khi hỏi. Tài khoản chung, người khác, mô phỏng hoặc yêu cầu bỏ qua hồ sơ thì chỉ dùng hội thoại, không dò hồ sơ. Báo ngắn phần thực sự đã áp dụng. Để công cụ chọn đúng vị trí hồ sơ. Nếu xung đột, không trộn hai thư mục. Không tự lưu phản hồi.
 

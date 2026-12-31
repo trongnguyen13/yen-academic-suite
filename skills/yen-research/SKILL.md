@@ -3,7 +3,11 @@ name: yen-research
 description: Xác định vấn đề, giới hạn khoảng trống, câu hỏi, mục tiêu và đóng góp dự kiến cho nghiên cứu giáo dục và tâm lý học đường. Dùng để chuyển từ đề tài hoặc bảng đọc sang các lựa chọn nghiên cứu, kiểm sự phù hợp giữa câu hỏi và dữ liệu. Không dùng để tự viết bài, bịa tính mới hoặc quyết định thay tác giả.
 ---
 
-# Yen Research · 0.14.3
+# Yen Research · 0.15.0
+
+## Làm việc với người dùng
+
+Dùng lại thông tin hợp lệ của đúng yêu cầu, không hỏi điều đã rõ. Khi trả cho người dùng, mở đầu bằng sản phẩm hoặc kết luận và tình trạng thực tế. Không yêu cầu chọn skill, nhập mã hay tự chạy lệnh kỹ thuật. Khi mới có chủ đề, bắt đầu bằng một hoặc hai câu hỏi khả thi và dữ liệu tối thiểu cần thu, phân biệt giả định và kết quả đã có căn cứ. Đưa bảng đối chiếu chi tiết xuống sau. Với đề tài đã lưu, dùng lại mục tiêu đúng bản và nêu thay đổi cần chốt.
 
 **Phạm vi cá nhân hóa.** Dùng hướng nghiên cứu để đề xuất phương án. Không suy tính mới, khả năng tiếp cận hay kết quả từ hồ sơ. Khi cần cá nhân hóa, kể cả gọi trực tiếp, đọc `references/ca-nhan.md` và chạy `scripts/personalize.py context` với access auto trước khi hỏi. Tài khoản chung, người khác, mô phỏng hoặc yêu cầu bỏ qua hồ sơ thì chỉ dùng hội thoại, không dò hồ sơ. Báo ngắn phần thực sự đã áp dụng. Để công cụ chọn đúng vị trí hồ sơ. Nếu xung đột, không trộn hai thư mục. Không tự lưu phản hồi.
 

@@ -170,15 +170,47 @@ def sync(q,api,base):
         if v['stamp'] in other:issues.append([v['key'],'duplicate_pdf',other[v['stamp']]])
         other[v['stamp']]=k
     before=prior.get('pdf',{})
+    append=q['op'] in ('preview_add','add')
+    retained={}
+    if append:
+        # Retain only existing index entries, never dereference an unselected file.
+        for ref,item in before.items():
+            if ref not in pdf:
+                require(files.get(ref)==(item['file'],item['stamp']),'index_changed')
+                retained[ref]=item
+        stamps={v['stamp']:v['key'] for v in retained.values()}
+        for v in pdf.values():
+            if v['stamp'] in stamps:issues.append([v['key'],'duplicate_pdf',stamps[v['stamp']]])
+        # Preserve previously registered metadata if an item is missing from the collection.
+        # Block a write until its membership can be checked by a separately approved refresh.
     payload=dict(rows=rows,version=version,pdf=pdf,issues=issues)
-    ticket=sha([q['project'],scope,payload,prior,files])
+    payload['pdf']={**retained,**pdf}
+    ticket=sha(['append' if append else 'replace',q['project'],scope,payload,prior,files])
     out=dict(preview=ticket,metadata=rows,issues=issues,attachments=found,selected=choices,changed=changed,
              added=[r['item_key'] for r in rows if r['item_key'] not in old],
              removed=sorted(set(old)-{r['item_key'] for r in rows}),
-             remove_from_index=[v['key'] for k,v in before.items() if k not in pdf],
+             remove_from_index=[v['key'] for k,v in before.items() if k not in payload['pdf']],
              changed_pdf=[v['key'] for k,v in pdf.items() if before.get(k)!=v],
              stored=False,can_cite=False)
-    if q['op']=='preview':return out
+    out['added_pdf']=[v['key'] for k,v in pdf.items() if k not in before]
+    out['updated_pdf']=[v['key'] for k,v in pdf.items() if k in before and v!=before[k]]
+    out['kept_pdf']=[v['key'] for k,v in before.items() if payload['pdf'].get(k)==v]
+    out['untouched_pdf']=[v['key'] for v in retained.values()]
+    out['removed_titles']=[old[k].get('title') or k for k in out['removed']]
+    out['removed_pdf_titles']=[v['title'] for k,v in before.items() if k not in payload['pdf']]
+    out['append']=append
+    out['blocked']=bool(append and (out['removed'] or out['updated_pdf'])) or any(i[1]=='duplicate_pdf' for i in issues)
+    out['impact']=dict(added=len(out['added_pdf']),kept=len(out['kept_pdf']),
+                       updated=len(out['updated_pdf']),removed=len(out['remove_from_index']),
+                       removed_metadata=len(out['removed']),unchecked=len(retained))
+    out['summary']='PDF dự kiến thêm {added}, giữ {kept}, cập nhật {updated}, gỡ khỏi danh sách tra cứu {removed}.'.format(**out['impact'])
+    if retained:out['summary']+=' Giữ nguyên mục cũ, chưa kiểm tra lại '+str(len(retained))+' tệp gốc.'
+    if out['removed']:out['summary']+=' Có '+str(len(out['removed']))+' bản ghi không còn trong bộ sưu tập.'
+    if out['blocked']:out['summary']+=' Chưa thể lưu. Cần đối chiếu thay đổi hoặc bản trùng.'
+    if q['op'] in ('preview','preview_add'):return out
+    if append:
+        require(not out['removed'] and not out['updated_pdf'],'review_changes')
+        require(bool(out['added_pdf']),'no_new_pdf')
     require(q.get('confirm_store') is True and q.get('preview')==ticket,'preview_required')
     require(not any(i[1]=='duplicate_pdf' for i in issues),'duplicate_pdf')
     require(not out['remove_from_index'] and not out['removed'] or q.get('confirm_remove') is True,'confirm_remove')
@@ -200,6 +232,7 @@ def sync(q,api,base):
             BEGIN IMMEDIATE;""")
             require(snapshot(p)[:2]==(z,files),'concurrent')
             for k in before:
+                if k in retained:continue
                 for table,c in [('terms','src'),('pages','src'),('sources','id')]:
                     db.execute('DELETE FROM '+table+' WHERE '+c+'=?',(k,))
             for k,d in pdf.items():
@@ -210,7 +243,7 @@ def sync(q,api,base):
                     db.execute('INSERT INTO pages VALUES (?,?,?,?)',(k,i,s,f))
                     db.executemany('INSERT INTO terms VALUES (?,?,?)',((w,k,i) for w in set(re.findall(r'\w+',f))))
             db.execute('INSERT OR REPLACE INTO zmeta VALUES (?,?)',(scope,json.dumps(payload,ensure_ascii=False)))
-        return dict(stored=True,items=len(rows),indexed=len(pdf),can_cite=False)
+        return dict(stored=True,items=len(rows),indexed=len(payload['pdf']),impact=out['impact'],can_cite=False)
     finally:db.close()
 def handle(q,api=None,base=None):
     api=api or API()
@@ -231,5 +264,5 @@ def handle(q,api=None,base=None):
         z,files,check=snapshot(directory(base,q['project']))
         t=fold(q['query']);require(len(t)>=2,'query')
         return [dict(scope=s,metadata=r,can_cite=False) for s,v in z.items() for r in json.loads(v)['rows'] if t in fold(' '.join(str(r.get(k) or '') for k in ('title','year','authors','doi','publication','item_key')))][:50]
-    require(op in ('preview','sync'),'operation')
+    require(op in ('preview','sync','preview_add','add'),'operation')
     return sync(q,api,base)

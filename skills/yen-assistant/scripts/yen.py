@@ -89,7 +89,16 @@ def entry(argv=None):
     import project as registry
     register.add_argument("operation",choices=registry.READS+registry.WRITES)
     register.add_argument("item",nargs="?")
+    cmds.add_parser("assist",help="Gợi ý bước tiếp theo từ yêu cầu tiếng Việt.")
+    cmds.add_parser("resume",help="Tìm hồ sơ đã cho phép theo tên và xem tiến độ.")
     a=parser.parse_args(argv)
+    if a.action in ('assist','resume'):
+        import everyday
+        raw=sys.stdin.buffer.read(65537)
+        core.require(len(raw)<=65536,'Hãy rút gọn yêu cầu.')
+        q=json.loads(raw.decode('utf-8-sig'))
+        core.require(isinstance(q,dict),'Cần một yêu cầu.')
+        return everyday.assist(q) if a.action=='assist' else everyday.resume(a.root,q)
     if a.action=="audit-materials":return dossier.audit(a)
     if a.action=="dossier":return dossier.make(a)
     if a.action=="dependencies":return dossier.trace(a.file,a.key,a.impact)

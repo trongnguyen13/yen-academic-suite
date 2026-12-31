@@ -8,6 +8,8 @@ Ví dụ yêu cầu tự nhiên
 - “Nếu đổi B20 thì bảng và biện pháp nào cần xem lại? Chỉ xem trước.”
 - “Truy nhận định này về bảng, biến, nguồn và trang rồi báo chỗ chưa đủ căn cứ.”
 
+Để tìm hồ sơ theo tên và xem ba dòng tiến độ, dùng [hướng dẫn tiếp tục đề tài](cong-viec.md) trước khi yêu cầu mã. Chỉ tìm trong phạm vi được phép.
+
 ## Cách dùng
 
 Chạy từ thư mục yen-assistant. Dùng đường dẫn tuyệt đối. Với lệnh ghi, chuyển một đối tượng JSON UTF-8 vào stdin. Đọc lại status và chọn đúng mã, không tự chọn đề tài gần nhất khi có nhiều đề tài. Hỏi thông tin còn thiếu. Giữ quy trình phỏng vấn và xác nhận của Yen Writing khi viết.

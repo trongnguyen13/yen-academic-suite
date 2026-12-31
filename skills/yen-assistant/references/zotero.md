@@ -2,6 +2,22 @@
 
 Để dùng 12 skill và PDF riêng, không cần cài Zotero. Không thay đổi gói Python hoặc cài Zotero khi mở Codex.
 
+
+## Chỉ thêm bài mới và giữ các PDF cũ
+
+> $yen-assistant Tôi vừa thêm PDF vào Zotero. Hãy cho tôi xem bài nào sẽ được thêm vào danh sách tra cứu của đề tài. Giữ các bài cũ, chờ tôi duyệt.
+
+**Đọc một lần** thì chỉ dùng tệp được chỉ định cho yêu cầu hiện tại. **Lưu để tìm lại** tạo một bản tra cứu trên máy, cần chọn đúng nơi lưu và duyệt. **Phân loại trong Zotero** là việc riêng, có thể sửa nhóm và từ khóa sau khi được duyệt. Khi chỉ có PDF trên máy, không cần cài Zotero.
+
+Nếu thêm bài, trợ lý nêu số PDF thêm, giữ, thay đổi, gỡ, bài trùng và bài chưa kiểm lại. Chỉ giữ bản tra cứu cũ, chưa xác nhận tệp gốc vẫn như trước. Tài liệu đã bị rút quyền phải được xử lý riêng. Không tự chuyển sang thay thế danh sách. Ví dụ, nếu một bài bị thiếu trong bộ sưu tập, hãy đối chiếu bài đó trước khi tiếp tục. Việc gỡ khỏi danh sách tra cứu không xóa PDF gốc.
+
+### Chỉ dẫn cho trợ lý khi thêm
+
+- Trong `scripts/library.py zotero`, dùng `op:preview_add` với cùng quyền, server, collection, project, parents, root và pdf của luồng xem trước. Chỉ chọn PDF mới. Không tự yêu cầu quyền cho các tệp cũ. Đọc summary, impact, issues và danh sách thay đổi. Kiểm cả thay đổi siêu dữ liệu, nêu tên bài liên quan, lưu ý dữ liệu tra cứu chưa mã hóa và phạm vi lưu trước khi xin phép. Nếu chưa chọn PDF, chỉ liệt kê. no_new_pdf nghĩa là chưa chọn bài mới hoặc bài đã có, không thử ghi lại. Không ghi khi không có nhu cầu thêm.
+- Khi blocked, gặp review_changes, index_changed, trùng tệp hoặc có mục bị gỡ, dừng và rà lại. Nếu được xác nhận đúng bản xem trước còn hiệu lực, dùng `op:add`, giữ nguyên tham số, truyền preview và confirm_store true. Không tự đổi sang sync. Kiểm tra cụm từ trong phần đã được phép. Đối chiếu tệp gốc trước khi trích dẫn.
+- Chỉ dùng preview rồi sync khi người dùng muốn thay thế hoặc làm mới toàn bộ danh sách. Duyệt riêng từng thay đổi gỡ, nêu rõ removed_titles và removed_pdf_titles. Quyền thêm không cấp quyền gỡ. Các bước xem trước của hai thao tác không thay thế được nhau.
+
+
 ### Câu lệnh cho Yến
 
 > $yen-assistant Kiểm tra tình trạng Zotero và thư viện. Nếu thiếu Zotero, giải thích cách cài và chờ tôi chọn. Không mở bộ sưu tập khi tôi chưa yêu cầu.
