@@ -4,6 +4,8 @@ Trợ lý tiếng Việt cho nghiên cứu và giảng dạy. **Chỉ cần nh�
 
 [**Tải bộ cài Windows x64**](https://github.com/trongnguyen13/yen-academic-suite/releases/latest/download/Yen-Academic-Suite-Windows.zip) · [Cập nhật](#cập-nhật-trên-cùng-máy) · [Chuyển máy](PERSONAL-PROFILE.md) · [Hướng dẫn cài chi tiết](INSTALL.md)
 
+**[Bắt đầu sử dụng Zotero trong 5 phút](ZOTERO-5-PHUT.md)** · Thêm một PDF, phân loại và tìm lại trang cần trích dẫn.
+
 ## Thử một công việc
 
 ```text

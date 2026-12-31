@@ -1,6 +1,6 @@
 # Tìm và sắp xếp tài liệu trong Zotero
 
-[Trang chính](README.md) · [Cài Zotero và kiểm tra kết nối](ZOTERO.md) · [Dùng PDF trên máy](THU-VIEN.md)
+[Trang chính](README.md) · [Zotero trong 5 phút](ZOTERO-5-PHUT.md) · [Cài Zotero và kiểm tra kết nối](ZOTERO.md) · [Dùng PDF trên máy](THU-VIEN.md)
 
 Bạn có thể tìm và đọc tài liệu trực tiếp trong Zotero mà không cần mở Codex. Chỉ cần kết nối Local API khi muốn bộ skill làm việc với thư viện Zotero.
 

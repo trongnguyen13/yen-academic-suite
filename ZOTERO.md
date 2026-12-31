@@ -1,6 +1,6 @@
 # Kết nối Zotero và lập chỉ mục PDF
 
-[Trang chính](README.md) · [Tự tìm, lưu và phân loại bài](SAP-XEP.md) · [Dùng PDF riêng](THU-VIEN.md)
+[Trang chính](README.md) · [Zotero trong 5 phút](ZOTERO-5-PHUT.md) · [Tự tìm, lưu và phân loại bài](SAP-XEP.md) · [Dùng PDF riêng](THU-VIEN.md)
 
 **Chọn việc bạn cần làm**
 
