@@ -3,7 +3,7 @@ name: yen-assessment
 description: Xây dựng và rà ma trận đề, câu hỏi, đáp án, bảng tiêu chí đánh giá (rubric), thang điểm và phản hồi học tập dựa trên chuẩn đầu ra và minh chứng. Không dùng cho chẩn đoán tâm lý, kiểm chứng nguồn hoặc phản biện bài báo.
 ---
 
-# Yen Assessment · 0.13.1
+# Yen Assessment · 0.14.0
 
 **Phạm vi cá nhân hóa.** Chọn minh chứng theo người học và chuẩn đã xác nhận. Không điều chỉnh điểm số theo sở thích. Khi cần cá nhân hóa, kể cả gọi trực tiếp, đọc `references/ca-nhan.md` và chạy `scripts/personalize.py context` với access auto trước khi hỏi. Tài khoản chung, người khác, mô phỏng hoặc yêu cầu bỏ qua hồ sơ thì chỉ dùng hội thoại, không dò hồ sơ. Báo ngắn phần thực sự đã áp dụng. Để công cụ chọn đúng vị trí hồ sơ. Nếu xung đột, không trộn hai thư mục. Không tự lưu phản hồi.
 
@@ -33,3 +33,7 @@ Truy từ từng câu hỏi tới hoạt động và chuẩn, so bản bài dạ
 ## Nghiệm thu 9.1.1
 
 Đối chiếu từng tiêu chí với bài tập. Thử lời giải đúng, đúng một phần và đổi mẫu số. Khi n bằng 0 hoặc 1, giải thích thay vì in phép tính thiếu.
+
+## Thư viện học thuật · Phase 9.4.7
+
+Khi cần tra cứu thư viện hoặc thử phối hợp 12 skill, đọc `../yen-assistant/references/thu-vien.md` tính từ thư mục skill (riêng yen-assistant dùng `references/thu-vien.md`). Kiểm quyền theo đề tài và thao tác. Tách ứng viên khỏi minh chứng, xác minh lại trang, chiều liên hệ, nhóm, đơn vị và mẫu số. Giữ câu dài rõ nghĩa và lặp có chủ đích. Nêu riêng vế thiếu căn cứ, không tự rút gọn. Không đưa nguồn thật vào xưởng mô phỏng. Người phản biện chỉ đọc gói được giao, không tự mở kho hay hồ sơ.

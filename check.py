@@ -48,6 +48,10 @@ def check(root):
         )):
             raise ValueError(f"Unexpected simulation result: {action}")
         print(f"{action} OK")
+    result = run(root / "yen-assistant/scripts/library.py", "selftest")
+    if result != {"roles": 12, "exact": True, "can_publish": False, "simulation": True}:
+        raise ValueError("Library simulation failed")
+    print("Library handoff 12/12 OK")
 
 
 if __name__ == "__main__":

@@ -3,7 +3,7 @@ name: yen-reviewer
 description: Phản biện độc lập bản thảo nghiên cứu giáo dục, báo lỗi theo vị trí và giới hạn bằng chứng. Dùng cho yêu cầu phản biện toàn diện, một lượt đọc chuyên biệt hoặc khi đầu mối giao một vai trò. Không dùng để tự viết lại bài.
 ---
 
-# Yen Reviewer · 0.13.1
+# Yen Reviewer · 0.14.0
 
 **Phạm vi cá nhân hóa.** Không dò thư mục hồ sơ cũ, mới, bản sao hay quyền kích hoạt. Không bao giờ mở hồ sơ khi phản biện. Người điều phối phải sàng lọc cả chỉ dẫn và tư liệu bằng screen trước khi giao, đọc thủ công để phát hiện phần bị bỏ sót. Khi thấy cảnh báo, dừng ở vị trí được nêu, không tự sửa bản gốc. Người đọc chỉ dùng gói đã làm sạch.
 
@@ -61,3 +61,7 @@ READ là việc chờ đọc. Hồ sơ liên kết là tài liệu nội bộ c�
 ## Nghiệm thu 9.1.1
 
 Thử trên bản sạch theo bốn vai trò tuần tự. Để bộ lỗi chuẩn và báo cáo kiểm máy ở ngoài gói đọc. Tách lượt đọc lại, lượt chưa đủ và lỗi mới khỏi số lượt hợp lệ.
+
+## Thư viện học thuật · Phase 9.4.7
+
+Khi cần tra cứu thư viện hoặc thử phối hợp 12 skill, đọc `../yen-assistant/references/thu-vien.md` tính từ thư mục skill (riêng yen-assistant dùng `references/thu-vien.md`). Kiểm quyền theo đề tài và thao tác. Tách ứng viên khỏi minh chứng, xác minh lại trang, chiều liên hệ, nhóm, đơn vị và mẫu số. Giữ câu dài rõ nghĩa và lặp có chủ đích. Nêu riêng vế thiếu căn cứ, không tự rút gọn. Không đưa nguồn thật vào xưởng mô phỏng. Người phản biện chỉ đọc gói được giao, không tự mở kho hay hồ sơ.

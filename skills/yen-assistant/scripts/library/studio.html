@@ -1,0 +1,126 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Xưởng bản nháp · 9.4.7</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f4ee;color:#1b3540;font:16px/1.55 "Segoe UI",Arial,sans-serif}header{background:#153d40;color:white;border-bottom:4px solid #c5a360}main,header>div{max-width:1180px;margin:auto;padding:22px 28px}header p{color:#dceae7;margin:0}small,.tag{color:#596c73;font-size:14px}header small{color:#f1d896;letter-spacing:2px;font-weight:600}h1,h2,h3,p{margin:0 0 .58em}h1,h2{font-family:"Times New Roman",serif;font-weight:500;line-height:1.25}h1{font-size:clamp(27px,4vw,37px);margin:.18em 0}h2{font-size:26px}h3{font-size:17px}a{color:#075f66;text-underline-offset:3px}article,aside,.box{background:white;border:1px solid #d4ddda;border-radius:12px;padding:20px;min-width:0;margin-bottom:16px}button,input,textarea,select{font:inherit;max-width:100%;padding:8px 12px;border:1px solid #a5bab7;border-radius:7px;color:inherit;background:white}button,select,summary{cursor:pointer}button:hover,button.on,.primary{background:#11645e;color:white;border-color:#11645e}button:disabled{opacity:.6;cursor:wait}label{display:block}textarea{width:100%;resize:vertical}.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.grid{display:grid;grid-template-columns:232px minmax(0,1fr);gap:16px;align-items:start}.cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px}.flow{display:grid;gap:4px}.flow button{text-align:left;font-size:15px;border-color:transparent;padding:6px 9px}.flow button:not(.on):not(:hover){background:#f1f6f4}aside{padding:12px}.note,.warn,.ok{padding:10px 14px;border-left:4px solid #c19750;background:#fbf4e4;margin:12px 0}.warn{border-color:#a7523b;background:#fff0e9;color:#76341f}.ok{border-color:#127468;background:#eaf5f1}summary{font-weight:600;color:#125a58}details{margin:12px 0}pre{white-space:pre-wrap;font:14px/1.5 Consolas,monospace;max-height:460px;overflow:auto}pre,.sample,p,div{overflow-wrap:anywhere}.sample{white-space:pre-wrap;font:19px/1.7 "Times New Roman",serif}mark{background:#ffe5a0;color:#273b3e}hr{border:0;border-top:1px solid #d6dfdc;margin:18px 0}#status{font-weight:600}#result{scroll-margin-top:10px}#stage[hidden],[hidden]{display:none!important}table{width:100%;border-collapse:collapse}td,th{text-align:left;vertical-align:top;padding:7px;border-bottom:1px solid #dde4e6}#roles{min-width:0}@media(max-width:750px){.grid,.cols{grid-template-columns:1fr;gap:0}main,header>div,article,.box{padding:14px}.flow{grid-template-columns:1fr 1fr}.flow button{font-size:14px}.sample{font-size:17px}h2{font-size:22px}}\n#createForm input:not([type=checkbox]){display:block;width:100%;margin:4px 0 12px}#specinfo{margin:10px 0}#changes .sample{max-height:395px;overflow:auto}\n</style>
+<header><div><small>YEN ACADEMIC SUITE   /   9.4.7</small><h1>Từ bảng khảo sát đến bài giảng</h1><p>Chỉ nhập văn bản giả lập. Máy này lưu lịch sử bản nháp trong SQLite. Đóng cửa sổ lệnh để dừng.</p></div></header>
+<main><details class="box" id="createForm"><summary>Khai báo đề tài và nguồn giả lập mới</summary>
+<p>Mỗi giáo viên trả lời một lần về số tuần thực hiện hoạt động trong bốn tuần gần nhất. Không nhập tên cá nhân hoặc số liệu thật.</p>
+<div class="cols"><div><label>Mã đề tài <input id="code" placeholder="VD · TUV"></label><label>Tên đề tài <input id="title" placeholder="Hỗ trợ học sinh"></label><label>Giáo viên thuộc nhóm nào? <input id="scope" placeholder="tiểu học chủ nhiệm lớp"></label><label>Vai trò các bên <input id="rolespec" placeholder="Giáo viên hỗ trợ học sinh"></label></div>
+<div><label>Trong 4 tuần làm việc gần nhất, có bao nhiêu tuần thầy/cô đã…
+<textarea id="action" rows="2" placeholder="trao đổi riêng với học sinh về việc học"></textarea></label>
+<label>Cụm từ muốn giữ <input id="term" placeholder="trao đổi riêng với học sinh"></label>
+<label>Số phiếu ở mức 0, 1, 2, 3, 4 tuần và trống <input id="counts" placeholder="5, 10, 20, 30, 35, 4"></label></div></div>
+<label><input type="checkbox" id="sim"> Đây là số liệu mô phỏng. Dựng phiếu từ sáu tần số này.</label>
+<button id="preview">Xem câu hỏi và phạm vi</button><div id="specinfo"></div>
+<button hidden class="primary" id="create">Xác nhận và tạo đề tài</button></details><div class="box"><h2>Giao việc bằng tiếng Việt</h2>
+<textarea id="ask" rows="2" aria-label="Yêu cầu">Tìm các tài liệu về kế hoạch giáo dục cá nhân, so sánh các nguồn rồi soạn bài giảng 30 phút.</textarea>
+<div class="bar"><button id="route" class="primary">Xác định công việc</button><span id="plan"></span></div>
+<div class="bar"><select id="project" aria-label="Đề tài"><option value="IEP">Kế hoạch giáo dục cá nhân</option><option value="JOB">Áp lực nghề nghiệp</option></select>
+<select id="variant" aria-label="Mạch câu"><option value="0">Cách 1 · Nhắc lại thuật ngữ</option><option value="1">Cách 2 · Nhắc lại phạm vi</option></select>
+<span id="version"></span><button id="grant">Mở nguồn giả lập trong 1 giờ</button><button id="revoke">Thu hồi</button><button id="revision"></button></div>
+<div id="status" role="status"></div></div>
+<div id="stage" hidden><div class="cols">
+<article><h2>Bản tác giả</h2><small id="stamp"></small>
+<small>Sao chép một đoạn từ trang kết quả hoặc nhập lời văn mô phỏng. Bấm Đối chiếu để xem từng câu và từng vế.</small><textarea rows="10"  class="sample" id="draft" aria-label="Bản đang sửa"></textarea>
+<div class="bar"><button id="save">Lưu ngay</button><button id="inspect">Đối chiếu</button><span id="size"></span></div>
+<small>Chọn mốc bên dưới để đối chiếu hoặc phục hồi.</small><div class="bar"><select id="history" aria-label="Mốc đã lưu"></select><button id="restore">Phục hồi thành bản mới</button></div>
+<details><summary>Mốc gốc chỉ đọc</summary><div id="base" class="sample"></div></details>
+<div class="bar"><button id="draftcopy">Lấy bản nguyên văn</button><button id="reviewcopy">Lấy phiếu đọc từng vế</button></div>
+<div id="changes"></div><label id="choice" class="note" hidden><input type="checkbox" id="keep"> Tôi đã đọc cảnh báo về cách diễn đạt và muốn giữ nguyên lời văn này. Lựa chọn này không bỏ qua lỗi số liệu.</label></article>
+<article><h2>Căn cứ cho lời bình</h2><p id="people"></p><p id="facts"></p><button id="csv">Xem bảng CSV</button> <button id="pdf">Xem bảng gốc PDF</button>
+<div id="contrast" class="note"></div><details><summary>Nhóm được chọn và nhóm bị loại</summary><div id="sources"></div></details>
+<label><input id="approval" type="checkbox"> Tôi đã đọc các khác biệt, chọn bảng chính cho lời bình và bài tập, giữ nguyên bản đang sửa trong lần chạy này.</label>
+<button class="primary" id="run">Chạy 12 skill</button><p id="progress" role="status"></p>
+<small>Mỗi lần đổi đề tài, cách viết hoặc bản số liệu, hãy kiểm tra lại căn cứ. Nguồn chưa phân xử được sẽ dừng trước bước viết.</small></article>
+</div><div class="grid" id="outputs" hidden><aside><div id="roles" class="flow"></div></aside><article id="result"></article></div></div>
+</main><script>const $=id=>document.getElementById(id),roles='assistant literature research methodology statistics verifier writing reviewer curriculum teaching assessment slides'.split(' '),names=['Điều phối','Đọc tài liệu','Câu hỏi nghiên cứu','Phương pháp','Thống kê','Kiểm chứng','Viết','Phản biện','Đề cương','Bài giảng','Đánh giá','Trang chiếu'];
+const label=r=>names[roles.indexOf(r)], put=(i,v)=>$(i).textContent=v,show=(id,on)=>$(id).hidden=!on;
+function add(el,tag,t,cls=''){const x=document.createElement(tag);x.textContent=t;x.className=cls;el.append(x);return x}
+function nav(role,act){let el=$('roles');el.replaceChildren();roles.forEach((r,i)=>{let b=add(el,'button',String(i+1).padStart(2,'0')+'  '+names[i],r===role?'on':'');b.id='r-'+r;b.onclick=()=>act(r)})}
+function render(q){
+ const el=$('result');el.replaceChildren();add(el,'small','$yen-'+q.role+'   /   '+q.location);
+ add(el,'h2',q.title);let body=add(el,'div','','sample')
+ if(q.role==='writing'){const t=q.detail.comparison;let at=0;for(const m of q.body.matchAll(new RegExp(t.phrase.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'giu'))){body.append(q.body.slice(at,m.index));add(body,'mark',m[0]);at=m.index+m[0].length}body.append(q.body.slice(at));add(el,'div','“'+t.phrase+'” · '+t.before+' → '+t.after+' lần. Lời văn khi chuyển bước vẫn nguyên vẹn. Mốc đối chiếu có '+t.base_count+' lần nhắc.','ok')}
+ else if(q.role==='slides'){for(let p of q.detail.pages){add(el,'h3',p.title+' · '+p.minutes+' phút');add(el,'div',p.body,'sample');add(el,'p',p.prompt,'note')}}
+ else body.textContent=q.body;
+ let details=add(el,'details','');add(details,'summary','Xem dữ liệu của skill');add(details,'pre',JSON.stringify(q.role==='slides'?{pages:q.detail.pages}:q.detail,null,2));
+ add(el,'small','Mô phỏng · Chưa duyệt học thuật · Không dùng để trích dẫn hoặc công bố.')
+}
+
+let projects=[],confirmation=null,only=false,blocked=false,k='IEP',v=0,g,doc,role='writing',dirty=false,timer,busy=false;
+const edit=$('draft'),ok=$('approval')
+async function api(op,data={}){let res=await fetch('/lab',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({op,project:k,variant:v,epoch:g?.epoch,...data})});if(!res.ok)throw Error(await res.text()||'Yêu cầu bị từ chối.');return ['pdf','csv'].includes(op)?res.blob():res.json()}
+function note(t,w=false){put('status',t);$('status').className=w?'warn':'ok'}
+function invalidate(){$('keep').checked=false;show('choice',false);ok.checked=false;show('outputs',false);$('result').replaceChildren();$('roles').replaceChildren();put('progress','');$('changes').replaceChildren()}
+function size(){let n=[...edit.value].length;put('size',n.toLocaleString('vi')+' / 100.000 ký tự');return n}
+function loadDoc(d){doc=d;edit.value=d.text;dirty=false;size();invalidate()
+ show('pdf',d.has_pdf);put('people',d.roles);put('base',d.base);put('facts',d.facts);put('contrast',d.synthesis.summary)
+ put('stamp',d.location+' · Mốc '+d.seq);let a=$('sources');a.replaceChildren()
+ for(let r of d.synthesis.used)add(a,'p',r.locations.map(s=>s.locator).join(' / ')+' · '+r.a+'/'+r.n+' · '+r.pct)
+ for(let t of d.synthesis.excluded)add(a,'p',t)
+ let h=$('history');h.replaceChildren();for(let i of d.history)add(h,'option','#'+i.seq+' · '+i.reason+' · '+i.size+' ký tự · '+new Date(i.moment*1000).toLocaleTimeString('vi')).value=i.seq
+ add(h,'option','0 · Bản gốc').value=0;h.value='0'
+}
+async function save(){
+ clearTimeout(timer);if(!dirty)return;
+ if(size()>100000)throw Error('Vượt 100.000 ký tự. Chưa lưu, hãy giữ bản sao và chia đoạn.')
+ let target=$('history').value,text=edit.value,caret=edit.selectionStart,end=edit.selectionEnd,scroll=edit.scrollTop;
+ let d=await api('save',{seq:doc.seq,text});loadDoc(d);$('history').value=target;edit.setSelectionRange(caret,end);edit.scrollTop=scroll;note('Đã lưu mốc '+d.seq+'. Bản gốc vẫn được giữ.')
+}
+async function refresh(op='state'){
+ g=await api(op);show('revision',projects.find(m=>m.code===k)?.two);invalidate();show('stage',g.active);show('grant',!g.active);show('revoke',g.active);
+ put('version','Bảng v'+g.rev);put('revision',g.rev===1?'Đổi sang bảng v2':'Về bảng v1');
+ if(g.active){loadDoc(await api('load'));note('Đang dùng '+doc.source+' · bản '+g.rev+' · mốc '+doc.seq)}
+ else{doc=null;edit.value='';for(let i of ['base','people','stamp','sources','history','facts','contrast'])$(i).replaceChildren();note('Chưa mở nguồn. Mỗi bản số liệu có lịch sử riêng.')}
+}
+function controls(lock){document.querySelectorAll('button,select,input').forEach(x=>x.disabled=lock);edit.readOnly=lock}
+async function act(fn){if(busy)return;busy=true;controls(true)
+ try{await save();await fn()}catch(e){put('progress',e.message);note(e.message,true);$('project').value=k;$('variant').value=v;show('outputs',false)}
+ finally{busy=false;controls(false)}}
+edit.oninput=()=>{dirty=true;invalidate();clearTimeout(timer);let full=size()>100000;note(full?'Vượt 100.000 ký tự. Chưa lưu. Hãy giữ bản sao và chia đoạn.':'Chưa lưu…',full);if(!full)timer=setTimeout(()=>act(async()=>{}),750)}
+window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=''}}
+for(const id of ['project','variant'])$(id).onchange=()=>act(async()=>{k=$('project').value;v=+$('variant').value;role='writing';only=false;blocked=false;put('run','Chạy 12 skill');put('plan','');await refresh()})
+$('route').onclick=()=>act(async()=>{let r=await api('route',{text:$('ask').value});put('plan',r.ready?r.roles.slice().reverse().map(label).join(' → ')+' · '+r.message:r.message);
+ if(!r.ready){blocked=true;invalidate();note('Cần làm rõ yêu cầu.',true);return}
+ only=r.only;blocked=false;put('run',only?'Kiểm chứng riêng':'Chạy 12 skill');k=r.project;v=r.variant??v;role=r.role;$('project').value=k;$('variant').value=v;await refresh()})
+for(let op of ['grant','revoke','revision'])$(op).onclick=()=>act(()=>refresh(op==='revision'?g.rev===1?'upgrade':'reset':op))
+$('save').onclick=()=>act(async()=>note('Đã lưu mốc '+doc.seq))
+$('restore').onclick=()=>{const target=+$('history').value;act(async()=>{loadDoc(await api('restore',{target,seq:doc.seq}));note('Đã phục hồi thành mốc '+doc.seq)})}
+$('pdf').onclick=()=>act(async()=>{let a=document.createElement('a');a.href=URL.createObjectURL(await api('pdf'));a.download=doc.source+'-v'+g.rev+'.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)})
+$('history').onchange=()=>invalidate()
+$('ask').oninput=()=>{blocked=true;invalidate();put('plan','Bấm Xác định công việc để xem phạm vi mới.')}
+async function inspect(){
+ let x=await api('inspect',{text:doc.text,only,target:+$('history').value}),a=$('changes');a.replaceChildren()
+ let inline=add(a,'div','','sample');let raw=Array.from(x.text),start=0
+ for(let r of x.rows){inline.append(raw.slice(start,r.start).join(''));if(['read','issue'].includes(r.level))add(inline,'mark',r.text);else inline.append(r.text);start=r.end}inline.append(raw.slice(start).join(''))
+ add(a,'small','Màu vàng chỉ câu đang chờ kiểm chứng. Không tự cắt hay đổi câu. Các vế phụ thuộc cần đọc cùng câu.')
+ for(let r of x.rows)if(r.clauses.length>1){let det=add(a,'details','');add(det,'summary','Câu '+r.number+' · Xem từng vế trong ngữ cảnh');for(let c of r.clauses){add(det,'p',c.text);add(det,'small',c.reason)}}
+ add(a,'h3',x.hold?'Còn câu cần đọc lại':'Khớp trong phạm vi bảng chính')
+ show('choice',x.style_review)
+ if(x.style.equivalent&&!x.style.same)add(a,'p','Chỉ khác cách trình bày trong phạm vi so sánh. Bản lưu giữ nguyên từng ký tự.','ok')
+ if(x.style.purposes.length){let b=add(a,'details','');add(b,'summary','Vai trò có thể có của từng lần nhắc');for(let p of x.style.purposes){add(b,'small','Câu '+p.sentence+' · “'+p.phrase+'” · '+p.purpose);add(b,'p',p.excerpt)}}
+ add(a,'small','So với mốc '+$('history').value+' · Vị trí và chức năng gợi ý, cần đọc trong ngữ cảnh.')
+ for(let f of x.focus){let b=add(a,'details','');add(b,'summary','Câu '+(f.old||'∅')+' → '+(f.new||'∅'));for(let side of ['before','after'])f[side].forEach((c,i)=>{add(b,'small',(side==='before'?'Trước':'Sau')+' · Vế '+(i+1)+' · '+c.roles.join(', '));add(b,'p',c.text)});for(let t of f.alerts)add(b,'p',t,'note')}
+ for(let s of x.style.phrases){const loc=l=>l.map(([c,v])=>c+'.'+v).join(', ')||'∅';add(a,'p','“'+s.phrase+'” · câu.vế '+loc(s.before)+' → '+loc(s.after))}
+ for(let s of x.style.changes.concat(x.style.signals))add(a,'div',s,'note')
+ for(let e of x.style.edits)add(a,'p','Từ thứ '+e.at+' · “'+e.before+'” → “'+e.after+'”')
+ x.rows.forEach((r,i)=>add(a,'div','Câu '+(i+1)+' · '+({issue:'Cần sửa',match:'Khớp',read:'Cần đọc',context:'Dẫn ý hoặc giới hạn'})[r.level]+' · '+r.reason,['match','context'].includes(r.level)?'ok':'warn'))
+ if(x.audit){add(a,'h3','Phiếu kiểm chứng riêng');for(let q of x.audit)add(a,'p',q.location+' · '+q.finding)}
+ return !x.hold
+}
+$('inspect').onclick=()=>act(inspect)
+async function view(r){let q=await api('product',{run:g.run,role:r});role=r;nav(role,s=>act(()=>view(s)));render(q);show('outputs',true);$('outputs').scrollIntoView()}
+$('run').onclick=()=>act(async()=>{if(blocked)throw Error('Cần xác định lại yêu cầu trước khi chạy.');if(!ok.checked)throw Error('Cần xác nhận căn cứ và bản đang sửa.');if(!await inspect())throw Error('Hãy xem phần đối chiếu. Bản nháp vẫn được giữ.')
+ if(only){put('progress','Đã kiểm chứng riêng. Xem từng câu dưới bản nháp.');ok.checked=false;return}
+ if(!$('choice').hidden&&!$('keep').checked)throw Error('Xem cảnh báo văn phong. Hãy sửa bản nháp hoặc xác nhận giữ cách diễn đạt.')
+ put('progress','Đang chạy 12 skill…');g=await api('run',{seq:doc.seq,approved:true,target:+$('history').value,keep:$('keep').checked});ok.checked=false;await view(role);put('progress','Đã kiểm tra mốc '+doc.seq+' · '+doc.location)})
+setInterval(async()=>{if(busy||!g?.active)return;let prior=g;try{let state=await api('state');if(!busy&&prior===g&&(!state.active||state.epoch!==g.epoch)){invalidate();show('stage',false);if(dirty){note('Quyền đã thay đổi. Sao chép bản chưa lưu dưới đây trước khi tải lại.',true);let copy=add($('status'),'textarea','');copy.value=edit.value;copy.rows=6;copy.readOnly=true;g.active=false;controls(true);return}await act(()=>refresh())}
+ else if(!busy&&prior===g&&state.run!==g.run&&!$('outputs').hidden){invalidate();note('Kết quả đã thay đổi. Hãy mở lại bản nháp.',true)}}catch{show('outputs',false);note('Mất kết nối. Giữ bản sao trước khi đóng.',true)}},2200)
+async function inventory(){projects=await api('projects');let h=$('project');h.replaceChildren();for(let x of projects)add(h,'option',x.code+' · '+x.title).value=x.code;h.value=k}
+function download(b,name){let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+$('csv').onclick=()=>act(async()=>download(await api('csv'),k+'-W4.csv'))
+$('draftcopy').onclick=()=>act(async()=>download(new Blob([doc.text]),k+'-'+doc.seq+'-nguyen-van.txt'))
+$('reviewcopy').onclick=()=>act(async()=>{let x=await api('inspect',{text:doc.text,target:+$('history').value});download(new Blob([JSON.stringify({mode:'simulation',project:k,stamp:doc.seq,location:doc.location,can_publish:false,...x},null,2)]),k+'-'+doc.seq+'-phieu-doc.json')})
+$('createForm').oninput=()=>{confirmation=null;show('create',false);put('specinfo','')}
+function spec(){return {code:$('code').value,title:$('title').value,scope:$('scope').value,roles:$('rolespec').value,action:$('action').value,term:$('term').value,simulation:$('sim').checked,counts:$('counts').value.trim().split(/[,; ]+/).map(Number)}}
+$('preview').onclick=()=>act(async()=>{let x=await api('create',{spec:spec()});confirmation=x.stamp;put('specinfo',x.summary+' '+x.roles);show('create',true)})
+$('create').onclick=()=>act(async()=>{let x=await api('create',{spec:spec(),stamp:confirmation});if(!x.created)throw Error('Hãy xem lại phạm vi.');k=x.project;v=0;role='writing';only=blocked=false;put('run','Chạy 12 skill');$('variant').value='0';await inventory();$('createForm').open=false;$('createForm').oninput();put('plan','Đã tạo đề tài '+k);await refresh()})
+act(async()=>{await inventory();await refresh()})
+</script></html>

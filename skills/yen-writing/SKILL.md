@@ -5,7 +5,7 @@ description: Phân tích bài mẫu của tác giả, đối chiếu văn phong,
 
 # Yen Writing – Trợ lý viết học thuật
 
-Yen Academic Suite · Phiên bản 2.6.15 · Core 0.13.1 · Văn phong học thuật tiếng Việt
+Yen Academic Suite · Phiên bản 2.6.15 · Core 0.14.0 · Văn phong học thuật tiếng Việt
 
 **Phạm vi cá nhân hóa.** Chỉ dùng phần văn phong, học thuật và bối cảnh nghiên cứu liên quan đến bài. Kiểm chứng hoặc nhận xét riêng không nạp hồ sơ. Không đưa sở thích tác giả vào phiên phản biện. Khi cần cá nhân hóa, kể cả gọi trực tiếp, đọc `references/ca-nhan.md` và chạy `scripts/personalize.py context` với access auto trước khi hỏi. Tài khoản chung, người khác, mô phỏng hoặc yêu cầu bỏ qua hồ sơ thì chỉ dùng hội thoại, không dò hồ sơ. Báo ngắn phần thực sự đã áp dụng. Để công cụ chọn đúng vị trí hồ sơ. Nếu xung đột, không trộn hai thư mục. Không tự lưu phản hồi.
 
@@ -114,3 +114,7 @@ Với bài khảo sát, đọc writer.md và phạm vi do đầu mối xác nh�
 ## Nghiệm thu 9.1.1
 
 Giữ bản thử lỗi riêng. So số tổng với thành phần, số viết bằng chữ, mã ví dụ, nguồn và mệnh đề không số trong từng dòng thay đổi. Đọc lại cả câu phủ định.
+
+## Thư viện học thuật · Phase 9.4.7
+
+Khi cần tra cứu thư viện hoặc thử phối hợp 12 skill, đọc `../yen-assistant/references/thu-vien.md` tính từ thư mục skill (riêng yen-assistant dùng `references/thu-vien.md`). Kiểm quyền theo đề tài và thao tác. Tách ứng viên khỏi minh chứng, xác minh lại trang, chiều liên hệ, nhóm, đơn vị và mẫu số. Giữ câu dài rõ nghĩa và lặp có chủ đích. Nêu riêng vế thiếu căn cứ, không tự rút gọn. Không đưa nguồn thật vào xưởng mô phỏng. Người phản biện chỉ đọc gói được giao, không tự mở kho hay hồ sơ.
