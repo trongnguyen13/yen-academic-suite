@@ -1,12 +1,85 @@
-# Sắp xếp thư viện Zotero
+# Tìm và sắp xếp tài liệu trong Zotero
 
-## Bắt đầu trên máy cá nhân
+[Trang chính](README.md) · [Cài Zotero và kiểm tra kết nối](ZOTERO.md) · [Dùng PDF trên máy](THU-VIEN.md)
 
-1. Gửi **$yen-assistant Hãy mở Zotero và kiểm tra kết nối**. Nếu chưa cài, dùng quy trình Zotero tùy chọn. Trên Windows lệnh mở kiểm tra chữ ký của ứng dụng. Nếu không mở được, tìm Zotero trong Start. Vào Settings → Advanced, bật “Allow other applications on this computer to communicate with Zotero” khi đồng ý cho các ứng dụng cục bộ đọc thư viện.
-2. Mở [Zotero Connector](https://www.zotero.org/download/connectors) bằng trình duyệt cần sử dụng. Chọn tiện ích tương ứng và tự xác nhận quyền trong trình duyệt. Với Safari, bật tiện ích của Zotero trong phần Extensions. Mở ứng dụng Zotero và thử lưu một bài được phép từ trang nhà xuất bản. Chọn **15. Tài liệu chờ phân loại** khi lưu, kiểm tra tên, tác giả, năm, DOI và PDF nếu có. Nếu thiếu nút, kiểm tra mục tiện ích trên thanh công cụ. [Hướng dẫn lưu tài liệu](https://www.zotero.org/support/adding_items_to_zotero).
-3. Gửi **$yen-assistant Cho tôi xem trước mẫu thư viện 15 nhóm quản lý giáo dục và tâm lý học đường, có ba nhóm con về giáo dục hòa nhập. Đối chiếu cấu trúc hiện có và chờ tôi duyệt.** Việc này có thể thực hiện trước bước lưu bài. Trùng tên dưới cùng một cấp sẽ được báo để xử lý.
-4. Gửi **$yen-assistant Hãy đề xuất nhóm và từ khóa cho các bài mới trong bộ sưu tập 15. Tôi muốn xem căn cứ trước khi quyết định.** Có thể sửa từng đề xuất, giữ một bài ở nhiều nhóm hoặc bỏ qua. Chỉ các bài được duyệt mới được ghi. Mục chờ vẫn được giữ để tránh tự gỡ tài liệu khỏi bộ sưu tập cũ. Khi chạy lại, xem phần thực sự cần thêm.
-5. Đọc bản xem trước cuối cùng. Chỉ khi đúng phạm vi mới xác nhận trong Codex và cấp quyền **Allow** trực tiếp trên Zotero. Có thể có hai yêu cầu cho nhóm chính và nhóm con. Không gửi khóa vào trò chuyện. Việc sửa bộ sưu tập và từ khóa có thể được Zotero đồng bộ lên các máy khác nếu đã bật đồng bộ của Zotero.
+Bạn có thể tìm và đọc tài liệu trực tiếp trong Zotero mà không cần mở Codex. Chỉ cần kết nối Local API khi muốn bộ skill làm việc với thư viện Zotero.
+
+## Tự tìm tài liệu
+
+1. Trên Windows, nhấn phím **Windows**, gõ **Zotero** và nhấn **Enter**. Muốn mở nhanh lần sau, nhấp chuột phải vào biểu tượng trên thanh tác vụ và chọn **Pin to taskbar**. Nếu chưa có ứng dụng, xem [cách cài](ZOTERO.md).
+2. Chọn **My Library** ở cột trái để tìm trong toàn bộ thư viện cá nhân. Nếu chỉ muốn tìm trong một bộ sưu tập, chọn tên bộ đó.
+3. Trong ô tìm kiếm nhanh, chọn phạm vi rồi gõ từ khóa, chẳng hạn `kế hoạch giáo dục cá nhân`, `teacher burnout` hoặc tên tác giả.
+4. Chọn bài để xem thông tin. Mở tệp PDF đính kèm để đọc và kiểm tra đoạn cần trích.
+
+| Phạm vi tìm kiếm | Khi nào dùng |
+|---|---|
+| **Title, Year, Creator** | Bạn nhớ tên bài, tên tạp chí, năm hoặc tác giả. |
+| **All Fields & Tags** | Bạn nhớ thông tin mô tả, từ khóa hoặc ghi chú. |
+| **Everything** | Bạn nhớ một cụm từ trong nội dung PDF đã được Zotero lập chỉ mục. |
+
+Nếu tìm chưa thấy, thử chọn lại **My Library**, bỏ bộ lọc và rút ngắn cụm từ. Với PDF, thử sao chép một dòng chữ. Nếu sao chép được nhưng tìm vẫn không ra, nhấp chuột phải vào tệp và chọn **Reindex Item**. Bản quét chỉ có hình ảnh có thể cần nhận dạng chữ trước. Xem [hướng dẫn tìm kiếm của Zotero](https://www.zotero.org/support/searching).
+
+## Lưu bài mới từ trình duyệt
+
+1. Mở [trang Zotero Connector](https://www.zotero.org/download/connectors) trên trình duyệt bạn sử dụng. Chọn tiện ích tương ứng và tự xác nhận quyền. Với Safari, bật tiện ích của Zotero trong phần Extensions.
+2. Mở Zotero. Tìm bài trên [Google Scholar](https://scholar.google.com/) hoặc [ERIC](https://eric.ed.gov/), rồi mở trang của bài báo tại nhà xuất bản.
+3. Nhấn biểu tượng **Zotero Connector** trên thanh công cụ. Nếu đã tạo nhóm 15, chọn **15. Tài liệu chờ phân loại**. Nếu chưa, lưu vào thư viện rồi chọn bộ sưu tập sau.
+4. Kiểm tra tên bài, tác giả, năm, DOI và tệp đính kèm. Một mục có thông tin bài báo có thể chưa có PDF. Xem [hướng dẫn lưu bài của Zotero](https://www.zotero.org/support/adding_items_to_zotero).
+
+## Mẫu bộ sưu tập
+
+Mẫu có **15 nhóm chính và 3 nhóm con**. Có thể xem trước mà chưa cài Zotero bằng câu `$yen-assistant Cho tôi xem mẫu thư viện ngoại tuyến. Không mở ứng dụng hoặc đọc dữ liệu cá nhân.`
+
+```text
+My Library
+├── 01. Quản lý nhà nước về giáo dục
+├── 02. Quản lý giáo dục vi mô
+├── 03. Quản lý nhà trường
+├── 04. Phát triển đội ngũ giáo viên
+├── 05. Quản lý hoạt động dạy học
+├── 06. Quản trị trường học
+├── 07. Tâm lý học đường
+├── 08. Sức khỏe tinh thần
+├── 09. Giáo dục hòa nhập
+│   ├── Kế hoạch giáo dục cá nhân
+│   ├── Quản lý giáo dục hòa nhập
+│   └── Giáo dục hòa nhập tiểu học
+├── 10. Áp lực nghề nghiệp và ứng phó
+├── 11. Chuyển đổi số và AI
+├── 12. Chính sách giáo dục và Đồng Nai
+├── 13. Phương pháp nghiên cứu khoa học
+├── 14. Văn bản quy phạm pháp luật
+└── 15. Tài liệu chờ phân loại
+```
+
+## Tạo nhóm lần đầu
+
+Sau khi [kết nối Zotero](ZOTERO.md), mở Codex và gửi
+
+```text
+$yen-assistant Mở Zotero và so sánh mẫu 15 nhóm chính, 3 nhóm con
+với các bộ sưu tập hiện có trong thư viện cá nhân của tôi.
+Cho tôi xem nhóm sẽ dùng lại, nhóm cần tạo và tên nào đang trùng.
+Chờ tôi xác nhận trước khi tạo.
+```
+
+Kiểm tra danh sách. Nếu đồng ý tạo đủ các mục còn thiếu, xác nhận trong Codex rồi chọn **Allow** trong hộp thoại của Zotero cho yêu cầu vừa duyệt. Có thể có hai lượt cấp quyền cho nhóm chính và nhóm con. Không gửi khóa vào chat. Nếu muốn tạo một phần của mẫu, hãy tạo thủ công các nhóm bạn chọn. Khi gặp lỗi giữa hai lượt, xem lại danh sách trước khi thử tiếp.
+
+## Phân loại tài liệu mới
+
+```text
+$yen-assistant Xem trước các bài mới trong bộ sưu tập 15.
+Cho tôi xem từng tiêu đề, nhóm đề xuất, cụm từ làm căn cứ và từ khóa.
+Đánh dấu bài thiếu căn cứ. Chưa ghi thay đổi vào Zotero.
+```
+
+Ví dụ, một bài về quản lý kế hoạch giáo dục cá nhân ở trường tiểu học tại Đồng Nai có thể liên quan đến cả giáo dục hòa nhập và chính sách địa phương. Trước khi gắn nhóm 12, hãy xem Đồng Nai là địa bàn nghiên cứu hay chỉ xuất hiện trong địa chỉ cơ quan của tác giả.
+
+1. Chọn bài muốn xử lý. Bạn có thể sửa nhóm, thêm từ khóa hoặc bỏ qua bài chưa rõ. Ví dụ, gửi `Chỉ chọn bài đầu tiên. Thêm nhóm 09a và 09c, giữ nguyên từ khóa cũ. Cho tôi xem lại thay đổi trước khi ghi.`
+2. Đối chiếu số bài, tên nhóm và từ khóa **thực sự sẽ thêm**. Khi đồng ý, xác nhận trong Codex và cấp quyền trong Zotero.
+3. Kiểm tra kết quả trong Zotero. Các nhóm và từ khóa cũ vẫn còn, kể cả nhóm chờ phân loại. Nếu muốn dọn nhóm chờ, tự kiểm tra và gỡ bài khỏi riêng bộ sưu tập đó. Không chọn xóa bài khỏi thư viện.
+
+Mỗi lượt xem tối đa 50 mục. Công cụ chỉ chạy khi bạn yêu cầu. Nếu muốn tìm lại bài qua bộ skill, hãy [duyệt riêng việc lập chỉ mục PDF](ZOTERO.md). Việc gắn nhóm trong Zotero không tự sao chép nội dung PDF sang chỉ mục.
 
 ## Phạm vi và giới hạn
 

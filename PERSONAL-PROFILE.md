@@ -1,5 +1,15 @@
 # Nhập Personal Profile vào Yen Academic Suite
 
+[Trang chính](README.md) · [Cài bộ skill](INSTALL.md) · [Bổ sung bài mẫu](BAI-MAU.md)
+
+| Tình huống | Bắt đầu từ đâu |
+|---|---|
+| Máy mới đã có bộ skill và ZIP hồ sơ | [Chuẩn bị trên máy nhận](#1-chuẩn-bị-trên-máy-nhận) |
+| Chỉ cập nhật phiên bản trên máy đang dùng | [Cập nhật bộ skill](README.md#cập-nhật-trên-cùng-máy), giữ hồ sơ tại chỗ |
+| Đã nhập nhưng muốn dùng mặc định | [Kiểm tra và bật quyền](#4-dùng-hồ-sơ-trong-những-cuộc-trò-chuyện-sau) |
+
+ZIP hồ sơ cá nhân, ZIP cài 12 skill và thư viện Zotero là ba phần riêng. Nhập hồ sơ không chuyển PDF, bộ sưu tập Zotero hoặc chỉ mục tra cứu sang máy mới.
+
 Dùng hướng dẫn này khi chuyển sang máy mới hoặc khôi phục các thiết lập còn thiếu từ một bản xuất. Nếu chỉ nâng cấp bộ skill trên cùng máy và tài khoản, bạn không cần nhập lại.
 
 ## Chuyển hồ sơ cũ trên cùng máy

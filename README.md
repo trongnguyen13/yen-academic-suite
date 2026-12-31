@@ -1,116 +1,79 @@
 # Yen Academic Suite
 
-12 skill tiếng Việt hỗ trợ nghiên cứu, viết và giảng dạy trong lĩnh vực quản lý giáo dục và tâm lý học đường.
+12 skill tiếng Việt hỗ trợ nghiên cứu, viết và giảng dạy trong lĩnh vực quản lý giáo dục và tâm lý học đường. **Zotero là tùy chọn.** Bạn có thể dùng cả 12 skill khi chưa cài Zotero.
 
-## Cài bằng một tin nhắn
+[**Tải bộ cài Windows x64**](https://github.com/trongnguyen13/yen-academic-suite/releases/latest/download/Yen-Academic-Suite-Windows.zip) · [Xem bản phát hành mới nhất](https://github.com/trongnguyen13/yen-academic-suite/releases/latest) · [Hướng dẫn cài đặt chi tiết](INSTALL.md)
 
-Đăng nhập GitHub bằng tài khoản đã được cấp quyền đọc kho này. Mở **Codex trên máy cần cài**, hoặc dùng Codex trong ứng dụng ChatGPT có quyền truy cập tệp trên máy. Dán nguyên câu sau.
+Đây là kho riêng tư. Nếu thấy lỗi **404**, hãy đăng nhập đúng tài khoản GitHub và kiểm tra xem bạn đã chấp nhận lời mời vào kho chưa. Không gửi mật khẩu hoặc mã truy cập vào chat.
 
-```text
-Hãy cài đủ 12 skill từ https://github.com/trongnguyen13/yen-academic-suite cho tài khoản của tôi trên máy này. Đọc INSTALL.md, kiểm tra Python và jsonschema, giữ nguyên các bản đã chỉnh sửa rồi chạy thử bằng dữ liệu giả lập. Báo số skill đã cài và kết quả kiểm tra.
-```
+| Bạn muốn làm gì? | Mở hướng dẫn |
+|---|---|
+| Cài lần đầu trên máy tính | [Cài mới](#cài-mới) |
+| Đã có bộ skill, muốn giữ thiết lập cũ | [Cập nhật trên cùng máy](#cập-nhật-trên-cùng-máy) |
+| Chuyển sang máy mới hoặc bật hồ sơ cá nhân | [Nhập Personal Profile](PERSONAL-PROFILE.md#1-chuẩn-bị-trên-máy-nhận) |
+| Tự tìm bài, lưu từ trình duyệt hoặc phân loại | [Dùng Zotero từng bước](SAP-XEP.md) |
+| Cho bộ skill tra cứu PDF theo đề tài | [PDF trên máy](THU-VIEN.md) · [PDF từ Zotero](ZOTERO.md) |
+| Bổ sung bài mẫu để đối chiếu văn phong | [Chọn và duyệt bài mẫu](BAI-MAU.md) |
+| Chọn đúng skill cho công việc | [Danh sách 12 skill](#chọn-skill) |
 
-Nếu phiên chat chỉ truy cập được web, hãy mở Codex trên máy hoặc dùng [bộ cài Windows x64](https://github.com/trongnguyen13/yen-academic-suite/releases/download/v0.14.2/Yen-Academic-Suite-Windows.zip). Giải nén toàn bộ, mở `1-CAI-DAT.cmd`. Gói này có sẵn Python và thư viện cần thiết. [Xem hướng dẫn cài đặt](INSTALL.md).
+## Cài mới
 
-## Sắp xếp thư viện · Phase 9.4.9
-
-> $yen-assistant Mở Zotero và cho tôi xem trước bộ sưu tập chuyên ngành quản lý giáo dục và tâm lý học đường. Chỉ tạo các mục còn thiếu sau khi tôi xác nhận.
-
-> $yen-assistant Phân loại tài liệu mới trong bộ sưu tập tôi chọn. Cho tôi xem tên từng bài, nhóm đề xuất, căn cứ và từ khóa. Chờ tôi duyệt trước khi ghi.
-
-[Hướng dẫn mở ứng dụng, cài Connector và duyệt phân loại](SAP-XEP.md). Có thể xem mẫu mà không cần Zotero. Tạo bộ sưu tập hoặc thay đổi tài liệu cần Zotero 10 trở lên và quyền ghi cục bộ.
-
-## Zotero tùy chọn · Phase 9.4.8
-
-> $yen-assistant Kiểm tra tình trạng Zotero, hướng dẫn tôi thiết lập trên máy này và chờ tôi chọn bộ sưu tập trước khi đồng bộ.
-
-[Hướng dẫn cài, kết nối và khắc phục lỗi](ZOTERO.md). Có thể dùng cả 12 skill khi chưa cài Zotero. Đồng bộ từ Zotero 10 trở lên theo từng đề tài sau khi duyệt. Chọn từng PDF cần lập chỉ mục. Không ghi ngược vào Zotero.
-
-## Thư viện học thuật · Phase 9.4.7
-
-Sau khi cài, mở phiên mới và gửi
-
-> $yen-assistant Kiểm tra 12 skill bằng dữ liệu giả lập rồi mở xưởng từ bảng khảo sát đến bài giảng. Giữ nguyên câu dài và lặp có chủ đích. Không dùng hồ sơ thật.
-
-[Hướng dẫn PDF, Zotero và xưởng mô phỏng](THU-VIEN.md). Công cụ chạy cục bộ. Dữ liệu minh họa được tạo khi chạy. Để làm quen, chọn HTR, cấp quyền xem thử, đọc nguồn, xác nhận bản nháp rồi chọn chạy 12 skill. Bản thử không đủ điều kiện để trích dẫn hay công bố.
-
-## Học từ bài viết của tác giả · Phase 9.3.1
-
-Mở Codex trên tài khoản riêng có Personal Profile. Bạn có thể dùng yêu cầu sau.
+**Cách 1 — dùng Codex.** Mở Codex trên máy cần cài, trong phiên có quyền đọc kho GitHub và ghi tệp trên máy. Sao chép cả đoạn sau.
 
 ```text
-$yen-assistant Tôi có thêm một số bài do tôi viết. Hãy giúp tôi chọn đúng bản gốc, tách phần của đồng tác giả hoặc biên tập viên, so sánh văn phong và cho tôi duyệt từng đề xuất trước khi lưu. Không giữ bản chữ.
+Hãy cài đủ 12 skill từ https://github.com/trongnguyen13/yen-academic-suite
+cho tài khoản của tôi trên máy này. Đọc INSTALL.md và dùng bản ổn định mới nhất.
+Kiểm tra Python và jsonschema, giữ nguyên các tệp đã chỉnh sửa.
+Chạy thử bằng dữ liệu giả lập và báo phiên bản, số skill cùng kết quả.
+Chưa cài Zotero và chưa nhập hồ sơ cá nhân.
 ```
 
-[Xem hướng dẫn từng bước và mẫu tin nhắn](BAI-MAU.md). Có thể dùng riêng một bài để đối chiếu sau khi viết thử. Chỉ quy ước đã duyệt đi theo nhóm văn phong khi xuất hồ sơ. Bài gốc và lịch sử lưu riêng trên máy.
+**Cách 2 — dùng bộ cài Windows x64.** [Tải Yen-Academic-Suite-Windows.zip](https://github.com/trongnguyen13/yen-academic-suite/releases/latest/download/Yen-Academic-Suite-Windows.zip), chọn **Extract All** để giải nén toàn bộ, mở `1-CAI-DAT.cmd` và chờ dòng `HOAN TAT 12/12`. Gói có sẵn Python và thư viện cần thiết. Trên macOS hoặc Linux, xem [hướng dẫn cài từ mã nguồn](INSTALL.md#macos-linux-hoặc-cài-trực-tiếp-từ-mã-nguồn).
 
-## Chuyển hồ sơ cũ trên cùng máy · Phase 9.2.1
-
-Hồ sơ mới được lưu ở `~/.yen-academic/profile`, quyền tự động ở `~/.yen-academic/settings`. Cập nhật bộ skill giữ nguyên hồ sơ cũ. Trên máy riêng, chính chủ có thể thay `demo01` trong mẫu sau để xem trước.
+Sau khi cài xong, mở **cuộc trò chuyện mới trong Codex**. Nếu chưa thấy skill, đóng và mở lại Codex. Gửi câu kiểm tra sau.
 
 ```text
-$yen-assistant Đây là máy cá nhân của tôi, bí danh demo01. Hãy kiểm tra vị trí Personal Profile và cho tôi xem trước việc chuyển từ .yen-writing sang .yen-academic/profile, các quyền sẽ giữ cùng bản sao lưu. Chờ tôi xác nhận.
+$yen-assistant Kiểm tra phiên bản, chạy thử đủ 12 skill bằng dữ liệu giả lập
+và báo những bước còn lỗi. Không mở hồ sơ hoặc thư viện thật.
 ```
 
-[Xem hướng dẫn chuyển và khôi phục](PERSONAL-PROFILE.md#chuyển-hồ-sơ-cũ-trên-cùng-máy). Nếu muốn hạ phiên bản sau khi chuyển, hãy khôi phục vị trí hồ sơ trước. Không dùng tài khoản chung để bật quyền tự động.
+## Cập nhật trên cùng máy
 
-## Nhập Personal Profile trên máy mới
-
-Sau khi cài đủ 12 skill, chép tệp ZIP hồ sơ vào thư mục riêng trên máy mới. Giữ nguyên tệp ZIP. Mở cuộc trò chuyện mới trong Codex, thay đường dẫn và `demo01` bằng thông tin của bạn rồi dán yêu cầu sau.
+Nếu đang dùng 0.13.1, 0.14.0 hoặc 0.14.1, bạn có thể cập nhật thẳng lên **0.14.2**. Không cần gỡ bản cũ, phỏng vấn hay nhập lại hồ sơ. Mở Codex và gửi
 
 ```text
-$yen-assistant Tôi muốn nhập Personal Profile của mình từ tệp "D:\HoSo\Yen-Personal-Profile.zip" vào tài khoản cá nhân trên máy này. Bí danh lúc xuất là "demo01". Hãy kiểm tra gói và chỉ cho tôi xem tên các mục mới, đã có và xung đột. Chờ tôi xác nhận trước khi nhập. Không ghi đè thiết lập hiện có.
+$yen-assistant Tôi đồng ý cập nhật Yen Academic Suite lên 0.14.2.
+Kiểm tra bản đang dùng và bản phát hành trên GitHub. Nếu bản mới nhất
+khác 0.14.2, hãy báo tôi trước khi thay đổi. Sao lưu bản hiện tại,
+giữ nguyên Personal Profile, quy ước văn phong, thư viện và tài liệu.
+Kiểm thử bằng dữ liệu giả lập rồi báo phiên bản và vị trí bản sao lưu.
 ```
 
-Nếu danh sách đúng và không có xung đột, trả lời **“Tôi xác nhận nhập các mục mới vừa xem. Sau khi nhập, hãy liệt kê tên các mục đã lưu.”**
+Lệnh cập nhật trực tuyến cần GitHub CLI đã đăng nhập và có quyền đọc kho. Nếu thiếu công cụ này, dùng [bộ cài Windows 0.14.2](https://github.com/trongnguyen13/yen-academic-suite/releases/download/v0.14.2/Yen-Academic-Suite-Windows.zip). Với bản cũ hơn, xem [quy trình nâng cấp](INSTALL.md#nâng-cấp). Mở phiên mới và chạy lại câu kiểm tra ở trên.
 
-[Xem hướng dẫn nhập từng bước, cách tìm bí danh và xử lý xung đột](PERSONAL-PROFILE.md). Nếu chỉ cập nhật bộ skill trên cùng tài khoản và máy, bạn không cần nhập lại hồ sơ.
+Nếu gặp lỗi, gửi `$yen-assistant Hãy kiểm tra bản sao lưu và cho tôi biết có thể quay lại phiên bản nào. Chờ tôi xác nhận trước khi khôi phục.` Bản sao lưu bộ skill chỉ giúp khôi phục các skill. Hãy sao lưu tài liệu và dữ liệu Zotero riêng.
 
-## Kích hoạt Personal Profile trên máy riêng · Phase 9.2
+## Hồ sơ cá nhân trên máy mới
 
-Đã có hồ sơ trên máy? Thay `demo01` bằng bí danh của bạn và chọn những nhóm muốn dùng. Bạn có thể bỏ qua bước này nếu chỉ cần sử dụng hồ sơ theo từng yêu cầu.
+Chuyển riêng tệp ZIP hồ sơ sang máy mới và giữ nguyên tệp ZIP. Gói hồ sơ chưa mã hóa. Không đưa vào GitHub hoặc đính kèm vào cuộc trò chuyện. Dùng [hướng dẫn nhập](PERSONAL-PROFILE.md#1-chuẩn-bị-trên-máy-nhận) để chọn tệp trên máy, kiểm tra bí danh và duyệt mục cần nhập. [Bật quyền dùng hồ sơ](PERSONAL-PROFILE.md#4-dùng-hồ-sơ-trong-những-cuộc-trò-chuyện-sau) là bước riêng, chỉ dành cho chính chủ trên máy cá nhân.
+
+Nếu hồ sơ cũ vẫn nằm ở `.yen-writing`, xem [cách chuyển và khôi phục trên cùng máy](PERSONAL-PROFILE.md#chuyển-hồ-sơ-cũ-trên-cùng-máy).
+
+## Bắt đầu với Zotero
+
+- **Tự tìm và đọc bài.** Trên Windows, nhấn phím Windows, gõ Zotero, nhấn Enter. Chọn **My Library** rồi [tìm theo tiêu đề, tác giả hoặc nội dung PDF](SAP-XEP.md#tự-tìm-tài-liệu). Chưa cần kết nối với bộ skill.
+- **Đưa tài liệu từ Zotero vào chỉ mục trên máy.** [Chọn bộ sưu tập và từng PDF](ZOTERO.md). Thao tác này chỉ đọc Zotero và lưu dữ liệu đã duyệt vào thư viện cục bộ của bộ skill.
+- **Tổ chức tài liệu ngay trong Zotero.** [Xem mẫu 15 nhóm chính và 3 nhóm con](SAP-XEP.md#mẫu-bộ-sưu-tập). Khi tạo nhóm hoặc thêm từ khóa, duyệt danh sách trong Codex rồi cấp quyền trong Zotero. Công cụ không tự chạy ngầm.
 
 ```text
-$yen-assistant Đây là tài khoản cá nhân trên máy riêng của tôi. Bí danh của tôi là demo01. Hãy kiểm tra Personal Profile và cho tôi xem trước việc dùng mặc định các nhóm văn phong, học thuật, nghiên cứu và giảng dạy trên máy này. Chờ tôi xác nhận trước khi bật.
+$yen-assistant Hãy mở Zotero, kiểm tra kết nối và cho tôi xem trước
+cấu trúc thư viện quản lý giáo dục và tâm lý học đường.
+Chỉ tạo các bộ sưu tập còn thiếu sau khi tôi duyệt.
 ```
 
-Sau khi xác nhận, có thể gọi thẳng từng skill trong cuộc trò chuyện mới. Kiểm chứng và phản biện vẫn độc lập. Tắt quyền trước khi cho người khác dùng tài khoản. Xem [cách kiểm tra, đổi nhóm hoặc tắt quyền](PERSONAL-PROFILE.md#4-dùng-hồ-sơ-trong-những-cuộc-trò-chuyện-sau) và [các ví dụ sử dụng theo nhiệm vụ](PHASE-8.6.md).
+## Chọn skill
 
-## Kiểm tra học thuật · Phase 9.1.1
-
-Rà nguồn, câu hỏi, mẫu số, ví dụ và giới hạn diễn giải. Mở academic.md trong hồ sơ mới để xem kết quả. Xem [cách dùng và giới hạn](PHASE-9.1.1.md).
-
-## Hai đề tài mô phỏng · Phase 9.1
-
-Đối chiếu Excel, CSV và JSON, thử phiếu theo đề tài, kiểm tra bản thảo và học liệu khi số liệu thay đổi. Xem [cách dùng và giới hạn](PHASE-9.1.md).
-
-## Hồ sơ đề tài liên kết · Phase 9.0
-
-Một hồ sơ mô phỏng dùng chung cho 12 skill, nối bảng đọc, câu hỏi, thiết kế, thống kê, bản đối chiếu bài báo và bài thực hành. Dùng lệnh dossier để tạo phiên bản mới, dependencies để truy căn cứ hoặc xem tác động. Xem [hướng dẫn và giới hạn](PHASE-9.0.md).
-
-## Đang dùng bản cũ
-
-Từ 0.8.5, có thể yêu cầu $yen-assistant cập nhật lên 0.14.2. Hồ sơ cá nhân v2 tiếp tục dùng được.
-
-Từ 0.7.2, chạy [bộ cài Windows 0.14.2](https://github.com/trongnguyen13/yen-academic-suite/releases/tag/v0.14.2) một lần hoặc nhờ Codex thực hiện [quy trình nâng cấp](INSTALL.md#nâng-cấp). Sau đó có thể dùng các yêu cầu sau.
-
-> $yen-assistant Kiểm tra cập nhật và cho tôi biết bản mới có gì thay đổi.
-
-> $yen-assistant Cập nhật bộ skill. Giữ các thiết lập của tôi và báo lại kết quả.
-
-> $yen-assistant Quay lại phiên bản bộ skill trước khi cập nhật.
-
-> $yen-assistant Chuyển riêng văn phong và nguyên tắc học thuật sang máy khác. Cho tôi xem danh sách trước khi xuất.
-
-Kiểm tra cập nhật trực tuyến cần GitHub CLI có quyền đọc kho. Bộ cài ngoại tuyến vẫn hoạt động sau khi tải về. Hồ sơ chỉ xuất khi chính chủ chọn mục. ZIP hồ sơ **không mã hóa**. Dùng nơi lưu riêng và kênh chuyển an toàn, không đưa ZIP vào Git. Khi nhập, xác nhận bí danh và xem trước, các tệp xung đột được giữ nguyên. Xem [quy trình bảo trì và phạm vi hồ sơ](skills/yen-assistant/references/bao-tri.md).
-
-## Dùng thử
-
-Trong lượt trò chuyện mới, gõ một yêu cầu như sau.
-
-> $yen-assistant Tôi muốn tìm hiểu áp lực công việc của giáo viên mầm non. Dùng dữ liệu giả lập để minh hoạ cách đi từ câu hỏi nghiên cứu đến bảng khảo sát. Ghi rõ đâu là ví dụ.
-
-> $yen-writing Hãy phỏng vấn tôi trước khi viết phần Đặt vấn đề. Chờ tôi xác nhận yêu cầu, giữ câu dài và phép lặp có chủ đích. Đánh dấu chỗ còn thiếu nguồn.
+Nếu chưa biết bắt đầu từ đâu, hãy gọi `$yen-assistant` và mô tả sản phẩm bạn cần.
 
 | Việc cần làm | Skill |
 | --- | --- |
@@ -126,6 +89,20 @@ Trong lượt trò chuyện mới, gõ một yêu cầu như sau.
 | Soạn kế hoạch dạy học | [`$yen-teaching`](skills/yen-teaching/SKILL.md) |
 | Thiết kế bài đánh giá và tiêu chí chấm | [`$yen-assessment`](skills/yen-assessment/SKILL.md) |
 | Chuẩn bị nội dung trình chiếu | [`$yen-slides`](skills/yen-slides/SKILL.md) |
+
+### Thử một công việc
+
+```text
+$yen-writing Hãy phỏng vấn tôi trước khi viết phần Đặt vấn đề.
+Chờ tôi xác nhận yêu cầu, giữ câu dài và phép lặp có chủ đích.
+Đánh dấu những chỗ thiếu minh chứng, không tự tạo nguồn hoặc số liệu.
+```
+
+Để xem cách phối hợp giữa 12 skill, gửi `$yen-assistant Mở xưởng mô phỏng từ bảng khảo sát đến bài giảng. Không dùng hồ sơ thật.` Chọn HTR, cấp quyền xem thử, đọc nguồn, xác nhận bản nháp rồi chạy 12 skill. Kết quả mô phỏng chỉ để thực hành.
+
+### Tài liệu chuyên sâu
+
+[Ví dụ cá nhân hóa](PHASE-8.6.md) · [Hồ sơ đề tài](PHASE-9.0.md) · [Hai đề tài mô phỏng](PHASE-9.1.md) · [Rà soát học thuật](PHASE-9.1.1.md) · [Bảo trì và chuyển máy](skills/yen-assistant/references/bao-tri.md)
 
 ## Phạm vi
 

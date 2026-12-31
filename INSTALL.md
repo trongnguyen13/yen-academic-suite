@@ -1,6 +1,8 @@
 # Cài Yen Academic Suite 0.14.2
 
-Dành cho Codex hoặc trợ lý đang được yêu cầu cài bộ skill trên máy người dùng. Chọn **một** cách cài. Đọc mã trước khi chạy. Giữ nguyên tài liệu và cấu hình của người dùng.
+**Nếu bạn đang dùng Windows x64**, [tải bộ cài 0.14.2](https://github.com/trongnguyen13/yen-academic-suite/releases/download/v0.14.2/Yen-Academic-Suite-Windows.zip), giải nén toàn bộ rồi mở `1-CAI-DAT.cmd`. Sau khi thấy `HOAN TAT 12/12`, mở phiên Codex mới. [Chọn câu lệnh cài mới](README.md#cài-mới) hoặc [cập nhật bản đang dùng](README.md#cập-nhật-trên-cùng-máy) nếu bạn muốn Codex thực hiện.
+
+Phần dưới dành cho Codex hoặc người hỗ trợ cài đặt. Chọn **một** cách cài. Đọc mã trước khi chạy. Giữ nguyên tài liệu và cấu hình của người dùng.
 
 **Dữ liệu cá nhân** — Bộ cài giữ nguyên hồ sơ. Không tự dò, chuyển dữ liệu hay bật quyền khi cài. Khi chính chủ muốn đổi vị trí, mở cuộc trò chuyện mới và làm theo [hướng dẫn chuyển và khôi phục](PERSONAL-PROFILE.md#chuyển-hồ-sơ-cũ-trên-cùng-máy).
 
@@ -83,5 +85,7 @@ Báo số skill đã có, số cài mới, đường dẫn, kết quả kiểm t
 Sau khi cài, dùng [hướng dẫn thêm bài mẫu](BAI-MAU.md) khi chính chủ yêu cầu. Không lập thư viện mẫu khi cài đặt.
 
 ## Zotero tùy chọn
+
+Khi đã cài xong bộ skill, bạn có thể [tự tìm và lưu bài báo](SAP-XEP.md) hoặc [thiết lập kết nối với Zotero](ZOTERO.md).
 
 Không tự cài, chạy Zotero hoặc truy cập thư viện trong quá trình cài bộ skill. Sau khi cài, chỉ thiết lập theo [hướng dẫn](ZOTERO.md) nếu người dùng yêu cầu.

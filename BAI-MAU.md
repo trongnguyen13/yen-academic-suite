@@ -1,8 +1,10 @@
 # Bổ sung bài mẫu cho Yen Academic Suite
 
+[Trang chính](README.md) · [Nhập và kích hoạt hồ sơ](PERSONAL-PROFILE.md)
+
 Từ 0.13.0, bạn có thể cập nhật hồ sơ văn phong trên máy riêng mà không cài lại bộ skill. Bạn quyết định lưu từng quy ước. Hệ thống đối chiếu cách viết bằng các dấu hiệu mô tả và nhận xét của người đọc. Không huấn luyện lại mô hình.
 
-## Dùng bản 0.13.1
+## Đối chiếu bài gần trùng từ phiên bản 0.13.1
 
 Nếu đã lưu mẫu bằng 0.13.0, các quy ước đã duyệt vẫn được giữ. Để đối chiếu gần trùng, khi chính chủ yêu cầu và có tệp phù hợp, hãy nhờ trợ lý làm từng bước.
 

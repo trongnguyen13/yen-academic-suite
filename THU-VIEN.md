@@ -1,4 +1,28 @@
-# Thư viện học thuật · 0.14.0
+# Tra cứu PDF trên máy và thử phối hợp 12 skill
+
+[Trang chính](README.md) · [Lấy PDF từ Zotero](ZOTERO.md) · [Sắp xếp bộ sưu tập](SAP-XEP.md)
+
+## Nếu bạn đã có PDF trên máy
+
+Bạn có thể dùng trực tiếp một tệp PDF mà không cần Zotero. Chọn tệp có văn bản, thay mã đề tài và tên tệp trong ví dụ sau.
+
+```text
+$yen-assistant Tôi muốn tra cứu PDF "D:\TaiLieu\Bai-bao.pdf" cho đề tài QLGD.
+Hãy cho tôi xem trước trang đầu có chữ, báo nơi lưu và chờ tôi duyệt
+trước khi lập chỉ mục. Không quét các thư mục khác.
+```
+
+Sau khi duyệt, thử tìm bằng một cụm từ bạn nhớ trong bài.
+
+```text
+$yen-assistant Trong chỉ mục QLGD, tìm “kế hoạch giáo dục cá nhân”.
+Cho tôi xem tên tài liệu, trang và đoạn liên quan. Đối chiếu lại với tệp
+gốc và đánh dấu những chỗ chưa đủ căn cứ để trích dẫn.
+```
+
+Công cụ lưu văn bản trích xuất và đường dẫn trong SQLite chưa mã hóa. Chỉ dùng tài liệu được phép xử lý. PDF quét dạng ảnh có thể cần nhận dạng chữ trước. Nếu dùng Zotero, xem [quy trình chọn từng PDF](ZOTERO.md#đưa-pdf-đã-chọn-vào-chỉ-mục).
+
+## Thử phối hợp bằng dữ liệu giả lập
 
 Mở Codex trên máy đã cài. Yêu cầu `$yen-assistant Hãy chạy kiểm tra thư viện bằng dữ liệu mô phỏng và mở xưởng 12 skill.` Dùng Python theo SKILL.md, đường dẫn tuyệt đối tới scripts/library.py của yen-assistant và cờ -B -X utf8. Dùng tài khoản riêng. Không cần mở Personal Profile.
 
