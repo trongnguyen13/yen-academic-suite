@@ -1,4 +1,4 @@
-"""Yen Academic Core 0.14.2. Local simulation only. No profile access."""
+"""Yen Academic Core 0.14.3. Local simulation only. No profile access."""
 import hashlib
 import json
 import os

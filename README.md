@@ -39,17 +39,17 @@ và báo những bước còn lỗi. Không mở hồ sơ hoặc thư viện th�
 
 ## Cập nhật trên cùng máy
 
-Nếu đang dùng 0.13.1, 0.14.0 hoặc 0.14.1, bạn có thể cập nhật thẳng lên **0.14.2**. Không cần gỡ bản cũ, phỏng vấn hay nhập lại hồ sơ. Mở Codex và gửi
+Nếu đang dùng 0.13.1, 0.14.0, 0.14.1 hoặc 0.14.2, bạn có thể cập nhật thẳng lên **0.14.3**. Không cần gỡ bản cũ, phỏng vấn hay nhập lại hồ sơ. Mở Codex và gửi
 
 ```text
-$yen-assistant Tôi đồng ý cập nhật Yen Academic Suite lên 0.14.2.
+$yen-assistant Tôi đồng ý cập nhật Yen Academic Suite lên 0.14.3.
 Kiểm tra bản đang dùng và bản phát hành trên GitHub. Nếu bản mới nhất
-khác 0.14.2, hãy báo tôi trước khi thay đổi. Sao lưu bản hiện tại,
+khác 0.14.3, hãy báo tôi trước khi thay đổi. Sao lưu bản hiện tại,
 giữ nguyên Personal Profile, quy ước văn phong, thư viện và tài liệu.
 Kiểm thử bằng dữ liệu giả lập rồi báo phiên bản và vị trí bản sao lưu.
 ```
 
-Lệnh cập nhật trực tuyến cần GitHub CLI đã đăng nhập và có quyền đọc kho. Nếu thiếu công cụ này, dùng [bộ cài Windows 0.14.2](https://github.com/trongnguyen13/yen-academic-suite/releases/download/v0.14.2/Yen-Academic-Suite-Windows.zip). Với bản cũ hơn, xem [quy trình nâng cấp](INSTALL.md#nâng-cấp). Mở phiên mới và chạy lại câu kiểm tra ở trên.
+Lệnh cập nhật trực tuyến cần GitHub CLI đã đăng nhập và có quyền đọc kho. Nếu thiếu công cụ này, dùng [bộ cài Windows 0.14.3](https://github.com/trongnguyen13/yen-academic-suite/releases/download/v0.14.3/Yen-Academic-Suite-Windows.zip). Với bản cũ hơn, xem [quy trình nâng cấp](INSTALL.md#nâng-cấp). Mở phiên mới và chạy lại câu kiểm tra ở trên.
 
 Nếu gặp lỗi, gửi `$yen-assistant Hãy kiểm tra bản sao lưu và cho tôi biết có thể quay lại phiên bản nào. Chờ tôi xác nhận trước khi khôi phục.` Bản sao lưu bộ skill chỉ giúp khôi phục các skill. Hãy sao lưu tài liệu và dữ liệu Zotero riêng.
 
@@ -60,6 +60,8 @@ Chuyển riêng tệp ZIP hồ sơ sang máy mới và giữ nguyên tệp ZIP. 
 Nếu hồ sơ cũ vẫn nằm ở `.yen-writing`, xem [cách chuyển và khôi phục trên cùng máy](PERSONAL-PROFILE.md#chuyển-hồ-sơ-cũ-trên-cùng-máy).
 
 ## Bắt đầu với Zotero
+
+Bản 0.14.3 cho xem căn cứ của từng nhóm, từ khóa và địa bàn nghiên cứu. [Xem cách duyệt từng bài, sửa gợi ý và xử lý khi thư viện thay đổi](SAP-XEP.md#duyệt-theo-nội-dung-nghiên-cứu).
 
 - **Tự tìm và đọc bài.** Trên Windows, nhấn phím Windows, gõ Zotero, nhấn Enter. Chọn **My Library** rồi [tìm theo tiêu đề, tác giả hoặc nội dung PDF](SAP-XEP.md#tự-tìm-tài-liệu). Chưa cần kết nối với bộ skill.
 - **Đưa tài liệu từ Zotero vào chỉ mục trên máy.** [Chọn bộ sưu tập và từng PDF](ZOTERO.md). Thao tác này chỉ đọc Zotero và lưu dữ liệu đã duyệt vào thư viện cục bộ của bộ skill.
@@ -106,6 +108,6 @@ Chờ tôi xác nhận yêu cầu, giữ câu dài và phép lặp có chủ đ�
 
 ## Phạm vi
 
-Bản 0.14.2 gồm 12 thư mục skill và các công cụ đi kèm. Bản thảo gốc, hồ sơ người dùng, dữ liệu nghiên cứu và thư viện SQLite cá nhân được giữ ngoài kho. Không đưa thông tin định danh học sinh vào ví dụ thử.
+Bản 0.14.3 gồm 12 thư mục skill và các công cụ đi kèm. Bản thảo gốc, hồ sơ người dùng, dữ liệu nghiên cứu và thư viện SQLite cá nhân được giữ ngoài kho. Không đưa thông tin định danh học sinh vào ví dụ thử.
 
 Quyền sử dụng skill tùy môi trường. Xem [hướng dẫn về skill trên máy](https://learn.chatgpt.com/docs/build-skills) và [cách thêm skill trong ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt).
