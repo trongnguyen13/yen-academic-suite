@@ -10,7 +10,13 @@
 Hãy cài đủ 12 skill từ https://github.com/trongnguyen13/yen-academic-suite cho tài khoản của tôi trên máy này. Đọc INSTALL.md, kiểm tra Python và jsonschema, giữ nguyên các bản đã chỉnh sửa rồi chạy thử bằng dữ liệu giả lập. Báo số skill đã cài và kết quả kiểm tra.
 ```
 
-Nếu phiên chat chỉ truy cập được web, hãy mở Codex trên máy hoặc dùng [bộ cài Windows x64](https://github.com/trongnguyen13/yen-academic-suite/releases/download/v0.14.0/Yen-Academic-Suite-Windows.zip). Giải nén toàn bộ, mở `1-CAI-DAT.cmd`. Gói này có sẵn Python và thư viện cần thiết. [Xem hướng dẫn cài đặt](INSTALL.md).
+Nếu phiên chat chỉ truy cập được web, hãy mở Codex trên máy hoặc dùng [bộ cài Windows x64](https://github.com/trongnguyen13/yen-academic-suite/releases/download/v0.14.1/Yen-Academic-Suite-Windows.zip). Giải nén toàn bộ, mở `1-CAI-DAT.cmd`. Gói này có sẵn Python và thư viện cần thiết. [Xem hướng dẫn cài đặt](INSTALL.md).
+
+## Zotero tùy chọn · Phase 9.4.8
+
+> $yen-assistant Kiểm tra tình trạng Zotero, hướng dẫn tôi thiết lập trên máy này và chờ tôi chọn bộ sưu tập trước khi đồng bộ.
+
+[Hướng dẫn cài, kết nối và khắc phục lỗi](ZOTERO.md). Có thể dùng cả 12 skill khi chưa cài Zotero. Đồng bộ từ Zotero 10 trở lên theo từng đề tài sau khi duyệt. Chọn từng PDF cần lập chỉ mục. Không ghi ngược vào Zotero.
 
 ## Thư viện học thuật · Phase 9.4.7
 
@@ -76,9 +82,9 @@ Một hồ sơ mô phỏng dùng chung cho 12 skill, nối bảng đọc, câu h
 
 ## Đang dùng bản cũ
 
-Từ 0.8.5, có thể yêu cầu $yen-assistant cập nhật lên 0.14.0. Hồ sơ cá nhân v2 tiếp tục dùng được.
+Từ 0.8.5, có thể yêu cầu $yen-assistant cập nhật lên 0.14.1. Hồ sơ cá nhân v2 tiếp tục dùng được.
 
-Từ 0.7.2, chạy [bộ cài Windows 0.14.0](https://github.com/trongnguyen13/yen-academic-suite/releases/tag/v0.14.0) một lần hoặc nhờ Codex thực hiện [quy trình nâng cấp](INSTALL.md#nâng-cấp). Sau đó có thể dùng các yêu cầu sau.
+Từ 0.7.2, chạy [bộ cài Windows 0.14.1](https://github.com/trongnguyen13/yen-academic-suite/releases/tag/v0.14.1) một lần hoặc nhờ Codex thực hiện [quy trình nâng cấp](INSTALL.md#nâng-cấp). Sau đó có thể dùng các yêu cầu sau.
 
 > $yen-assistant Kiểm tra cập nhật và cho tôi biết bản mới có gì thay đổi.
 
@@ -115,6 +121,6 @@ Trong lượt trò chuyện mới, gõ một yêu cầu như sau.
 
 ## Phạm vi
 
-Bản 0.14.0 gồm 12 thư mục skill và các công cụ đi kèm. Bản thảo gốc, hồ sơ người dùng, dữ liệu nghiên cứu và thư viện SQLite cá nhân được giữ ngoài kho. Không đưa thông tin định danh học sinh vào ví dụ thử.
+Bản 0.14.1 gồm 12 thư mục skill và các công cụ đi kèm. Bản thảo gốc, hồ sơ người dùng, dữ liệu nghiên cứu và thư viện SQLite cá nhân được giữ ngoài kho. Không đưa thông tin định danh học sinh vào ví dụ thử.
 
 Quyền sử dụng skill tùy môi trường. Xem [hướng dẫn về skill trên máy](https://learn.chatgpt.com/docs/build-skills) và [cách thêm skill trong ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt).

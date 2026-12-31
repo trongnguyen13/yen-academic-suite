@@ -3,7 +3,7 @@ name: yen-curriculum
 description: Thiết kế hoặc rà soát chương trình, đề cương học phần, chuyên đề bồi dưỡng, chuẩn đầu ra và ma trận liên kết mục tiêu với nội dung, minh chứng. Dùng cho cấp chương trình hoặc học phần. Với tiến trình một tiết đã có chuẩn, dùng yen-teaching.
 ---
 
-# Yen Curriculum · 0.14.0
+# Yen Curriculum · 0.14.1
 
 **Phạm vi cá nhân hóa.** Phân biệt học phần sinh viên với chuyên đề bồi dưỡng cán bộ quản lý. Chuẩn chính thức phải có tài liệu gốc. Khi cần cá nhân hóa, kể cả gọi trực tiếp, đọc `references/ca-nhan.md` và chạy `scripts/personalize.py context` với access auto trước khi hỏi. Tài khoản chung, người khác, mô phỏng hoặc yêu cầu bỏ qua hồ sơ thì chỉ dùng hội thoại, không dò hồ sơ. Báo ngắn phần thực sự đã áp dụng. Để công cụ chọn đúng vị trí hồ sơ. Nếu xung đột, không trộn hai thư mục. Không tự lưu phản hồi.
 

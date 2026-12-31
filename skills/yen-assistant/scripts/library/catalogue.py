@@ -76,6 +76,11 @@ def query(q,base=None,transport=None):
             if op=='revoke':
                 for table,col in [('terms','src'),('pages','src'),('sources','id')]:
                     db.execute('DELETE FROM '+table+' WHERE '+col+'=?',(key,))
+                if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='zmeta'").fetchone():
+                    for scope_id,raw in db.execute('SELECT scope,payload FROM zmeta').fetchall():
+                        obj=json.loads(raw)
+                        if obj['pdf'].pop(key,None):
+                            db.execute('UPDATE zmeta SET payload=? WHERE scope=?',(json.dumps(obj),scope_id))
                 return dict(removed=key,original_untouched=True)
             def current(file,stamp):
                 try:return digest(local(file))==stamp

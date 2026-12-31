@@ -1,6 +1,6 @@
 {
-  "suite": "0.14.0",
-  "phase": "9.4.7",
+  "suite": "0.14.1",
+  "phase": "9.4.8",
   "contracts": {
     "review": "0.1",
     "literature": "0.5",
@@ -17,7 +17,7 @@
   },
   "skills": {
     "yen-assistant": {
-      "version": "0.14.0",
+      "version": "0.14.1",
       "depends": [
         "yen-writing",
         "yen-verifier",
@@ -40,53 +40,53 @@
       ]
     },
     "yen-reviewer": {
-      "version": "0.14.0",
+      "version": "0.14.1",
       "depends": [
         "yen-verifier"
       ]
     },
     "yen-verifier": {
-      "version": "0.14.0",
+      "version": "0.14.1",
       "depends": []
     },
     "yen-literature": {
-      "version": "0.14.0",
+      "version": "0.14.1",
       "depends": []
     },
     "yen-research": {
-      "version": "0.14.0",
+      "version": "0.14.1",
       "depends": [
         "yen-literature"
       ]
     },
     "yen-methodology": {
-      "version": "0.14.0",
+      "version": "0.14.1",
       "depends": []
     },
     "yen-statistics": {
-      "version": "0.14.0",
+      "version": "0.14.1",
       "depends": [
         "yen-methodology"
       ]
     },
     "yen-curriculum": {
-      "version": "0.14.0",
+      "version": "0.14.1",
       "depends": []
     },
     "yen-teaching": {
-      "version": "0.14.0",
+      "version": "0.14.1",
       "depends": [
         "yen-curriculum"
       ]
     },
     "yen-assessment": {
-      "version": "0.14.0",
+      "version": "0.14.1",
       "depends": [
         "yen-teaching"
       ]
     },
     "yen-slides": {
-      "version": "0.14.0",
+      "version": "0.14.1",
       "depends": [
         "yen-teaching"
       ]
